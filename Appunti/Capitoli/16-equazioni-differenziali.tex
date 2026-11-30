@@ -1,0 +1,128 @@
+\section{Equazioni differenziali ordinarie}
+
+\pencilnote{Una equazione differenziale ordinaria è un'equazione in cui l'incognita è una funzione di una variabile reale e compaiono le sue derivate. Ad esempio $y'(x) = f(x)$, che in genere si scrive $y' = f(x)$ (del $1^\circ$ ordine, in forma normale/esplicitata), oppure la legge di Newton $F = m a = m s''(t)$ (dove $F$ può dipendere da altre grandezze oltre al tempo).}
+
+\begin{definition}[Equazione differenziale ordinaria e Problema di Cauchy]
+Sia $A \subseteq \mathbb{R}^{n+2}$ e sia $F : A \to \mathbb{R}$ una funzione. Si chiama \underline{equazione differenziale ordinaria di ordine $n$} l'equazione
+\[
+F\big(x, y, y', y'', \dots, y^{(n)}\big) = 0
+\]
+dove $y(x)$ è la \underline{funzione incognita} e $y^{(i)}$ indica la sua derivata $i$-esima.
+
+L'equazione si dice in \underline{forma normale} se è possibile esplicitare la derivata di ordine massimo:
+\[
+y^{(n)} = f\big(x, y, y', \dots, y^{(n-1)}\big)
+\]
+con $f : D \subseteq \mathbb{R}^{n+1} \to \mathbb{R}$.
+
+Fissato un punto $(x_0, y_0, y_0^{(1)}, y_0^{(2)}, \dots, y_0^{(n-1)}) \in \mathbb{R}^{n+1}$, si chiama \underline{Problema di Cauchy} il sistema:
+\[
+\begin{cases}
+y^{(n)} = f\big(x, y, y', \dots, y^{(n-1)}\big) \\
+y(x_0) = y_0 \\
+y'(x_0) = y_0^{(1)} \\
+\quad \vdots \\
+y^{(n-1)}(x_0) = y_0^{(n-1)}
+\end{cases}
+\]
+\end{definition}
+
+\begin{esercizio}[EXE -- Problema di Cauchy privo di soluzioni]
+Consideriamo il problema di Cauchy:
+\[
+\begin{cases}
+y'(x) = f(y) \\
+y(0) = 1
+\end{cases}
+\qquad \text{dove } f(y) = \begin{cases}
+0 & \text{se } y \neq 1 \\
+1 & \text{se } y = 1
+\end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[->] (-0.5,0) -- (2.6,0) node[right] {\footnotesize $y$};
+    \draw[->] (0,-0.4) -- (0,1.8) node[above] {\footnotesize $f(y)$};
+    \draw[thick] (-0.4,0) -- (0.93,0);
+    \draw[thick] (1.07,0) -- (2.3,0);
+    \draw[thick] (1.0,0) circle (2pt);
+    \node[below] at (1.0,-0.08) {\footnotesize $1$};
+    \fill (1.0,1.0) circle (1.6pt);
+    \draw[dotted] (0,1.0) node[left] {\footnotesize $1$} -- (1.0,1.0);
+\end{tikzpicture}
+\end{center}
+
+Supponiamo per assurdo che esista una funzione $y(x)$ che risolve il problema (in un intorno di $x_0 = 0$). Allora $y(0) = 1$ e $y$ è derivabile (quindi continua), con
+\[
+y'(0) = f(y(0)) = f(1) = 1
+\]
+Dalla definizione di derivata in $x = 0$:
+\[
+\lim_{x \to 0} \frac{y(x) - y(0)}{x} = 1 > 0
+\]
+Per permanenza del segno, esiste un intorno di $0$ in cui:
+\begin{itemize}
+    \item per $x \to 0^+$: $y(x) > y(0) = 1$ in un intorno destro di $0$;
+    \item per $x \to 0^-$: $y(x) < y(0) = 1$ in un intorno sinistro di $0$.
+\end{itemize}
+Pertanto $y(x) \neq 1$ per ogni $x \neq 0$ in tale intorno, da cui $y'(x) = f(y(x)) = 0$ per $x \neq 0$. Per continuità, $y$ è costante nell'intorno e dovendo soddisfare $y(0) = 1$ risulta $y(x) \equiv 1$ ovunque. Ma allora $y'(0) = 0$, in contraddizione con $y'(0) = 1$ \pencilnote{(assurdo perché $y(x)$ è costante)}.
+\end{esercizio}
+
+\begin{esercizio}[EXE -- Pennello di Peano \pencilnote{(non unicità della soluzione)}]
+Consideriamo il problema di Cauchy:
+\[
+\begin{cases}
+y' = 3\sqrt[3]{y^2} \\
+y(0) = 0
+\end{cases}
+\]
+Osserviamo che:
+\begin{itemize}
+    \item $y(x) \equiv 0$ è ovviamente una soluzione;
+    \item $y(x) = x^3$ è anch'essa una soluzione, poiché $y'(x) = 3x^2 = 3\sqrt[3]{(x^3)^2}$ e $y(0) = 0$.
+\end{itemize}
+Più in generale, per ogni $a > 0$, la funzione definita a tratti
+\[
+y_a(x) = \begin{cases}
+(x - a)^3 & \text{se } x \ge a \\
+0 & \text{se } -a \le x \le a \\
+(x + a)^3 & \text{se } x \le -a
+\end{cases}
+\]
+è continua e derivabile ovunque (con derivata $y_a'(x)$ nulla in $[-a, a]$) e risolve il problema di Cauchy, generando infinite soluzioni (il cosiddetto \underline{pennello di Peano}).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[->] (-2.4,0) -- (2.4,0) node[right] {\footnotesize $x$};
+    \draw[->] (0,-1.6) -- (0,1.9) node[above] {\footnotesize $y$};
+
+    % Soluzione nulla y = 0
+    \draw[thick] (-2.1,0) -- (2.1,0);
+
+    % Soluzione y = x^3
+    \draw[thick, domain=-1.2:1.2, samples=60, smooth] plot (\x, {\x*\x*\x});
+
+    % Soluzione y_a(x) con a = 0.7
+    \draw[thick, dashed, domain=0.7:1.85, samples=40, smooth] plot (\x, {(\x-0.7)*(\x-0.7)*(\x-0.7)});
+    \draw[thick, dashed, domain=-1.85:-0.7, samples=40, smooth] plot (\x, {(\x+0.7)*(\x+0.7)*(\x+0.7)});
+    \fill (0.7,0) circle (1.3pt) node[below] {\footnotesize $a$};
+    \fill (-0.7,0) circle (1.3pt) node[above] {\footnotesize $-a$};
+\end{tikzpicture}
+\end{center}
+\end{esercizio}
+
+\begin{esercizio}[EXE -- Esplosione in tempo finito]
+Consideriamo il problema di Cauchy:
+\[
+\begin{cases}
+y' = y^2 \\
+y(0) = 1
+\end{cases}
+\]
+La funzione
+\[
+y(x) = \frac{1}{1 - x}
+\]
+rispetta entrambe le condizioni ($y(0) = 1$ e $y'(x) = \dfrac{1}{(1 - x)^2} = y(x)^2$), ma non è definita su tutto $\mathbb{R}$.
+\end{esercizio}

@@ -424,3 +424,88 @@ Se $\varphi$ è una superficie orientabile di equazioni parametriche $\varphi = 
 \int_S \langle F, N \rangle\, d\sigma
 \]
 \end{definition}
+
+% 30-11.tex -- Teorema della divergenza in R^3 e Equazioni differenziali ordinarie (30/11/2026)
+
+\subsection{Teorema della divergenza in \texorpdfstring{$\mathbb{R}^3$}{R3}}
+
+\begin{theorem}[Teorema della divergenza in $\mathbb{R}^3$]
+Sia $T \subseteq \mathbb{R}^3$ un \underline{dominio regolare} e sia $F : T \to \mathbb{R}^3$ un campo vettoriale di classe $C^1(T)$ \pencilnote{(quindi $F = (F_1, F_2, F_3)$ con $F_i \in C^1(T)$ $\forall i = 1, 2, 3$)}. Allora:
+\[
+\boxed{\iiint_T \operatorname{div} F\, dx\, dy\, dz = \int_{\partial T} \langle F, N_e \rangle\, d\sigma}
+\]
+dove $\operatorname{div} F = \dfrac{\partial F_1}{\partial x} + \dfrac{\partial F_2}{\partial y} + \dfrac{\partial F_3}{\partial z}$ e $N_e$ è il \underline{versore normale esterno} (uscente) a $\partial T$ \pencilnote{(l'integrale a secondo membro rappresenta il flusso uscente di $F$ attraverso $\partial T$)}.
+\end{theorem}
+
+\begin{esercizio}[EXE]
+Calcolare il flusso di $F(x, y, z) = (y + z,\, y,\, x^2 - z)$ attraverso la superficie $S$ di equazione
+\[
+x^2 + y^2 + 3z^4 = 1, \qquad z \ge 0
+\]
+orientata con versore normale $N_e$ \underline{uscente} (verso l'alto).
+
+Esplicitando $z \ge 0$ dall'equazione di $S$, otteniamo la rappresentazione cartesiana:
+\[
+z = \sqrt[4]{\frac{1 - x^2 - y^2}{3}} = f(x, y)
+\]
+da cui la condizione di realtà $1 - x^2 - y^2 \ge 0$ individua la proiezione sul piano $(x, y)$:
+\[
+D = \{ (x, y) \in \mathbb{R}^2 : x^2 + y^2 \le 1 \}
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \draw[->] (0,0) -- (2.6,0) node[right] {\footnotesize $y$};
+    \draw[->] (0,0) -- (0,2.2) node[above] {\footnotesize $z$};
+    \draw[->] (0,0) -- (-1.0,-0.85) node[below left] {\footnotesize $x$};
+
+    % Base S_b sul piano xy
+    \fill[gray!12] (0.55,-0.32) ellipse (1.25 and 0.42);
+    \draw[thick] (0.55,-0.32) ellipse (1.25 and 0.42);
+    \node[below right] at (1.55,-0.52) {\footnotesize $S_b$};
+
+    % Calotta superiore S
+    \fill[gray!22, opacity=0.7] (-0.70,-0.32)
+        .. controls (-0.70,1.25) and (1.80,1.25) .. (1.80,-0.32)
+        arc (0:-180:1.25 and 0.42) -- cycle;
+    \draw[thick] (-0.70,-0.32) .. controls (-0.70,1.25) and (1.80,1.25) .. (1.80,-0.32);
+    \node[above right] at (1.35,0.68) {\footnotesize $S$};
+    \node at (0.55,0.28) {\footnotesize $T$};
+
+    % Normali uscenti
+    \draw[->, thick] (0.55,0.85) -- (0.55,1.45) node[right] {\footnotesize $N_e$};
+    \draw[->, thick] (0.55,-0.32) -- (0.55,-1.05) node[right] {\footnotesize $N_e = (0, 0, -1)$};
+\end{tikzpicture}
+\end{center}
+
+Chiudiamo il solido $T = \{ (x, y, z) \in \mathbb{R}^3 : (x, y) \in D, \ 0 \le z \le f(x, y) \}$ aggiungendo il disco di base $S_b = \{ (x, y, 0) : (x, y) \in D \}$, cosicché $\partial T = S \cup S_b$. Applicando il teorema della divergenza su $T$:
+\[
+\iiint_T \operatorname{div} F\, dx\, dy\, dz = \int_S \langle F, N_e \rangle\, d\sigma + \int_{S_b} \langle F, N_e \rangle\, d\sigma
+\]
+Parametrizziamo la base $S_b$:
+\[
+\phi(x, y) = \begin{cases}
+x = x \\
+y = y \\
+z = 0
+\end{cases}
+\qquad (x, y) \in D
+\]
+con $\phi_x = (1, 0, 0)$, $\phi_y = (0, 1, 0) \implies |\phi_x \wedge \phi_y| = 1$ e versore normale uscente da $T$ dato da $N_e = (0, 0, -1)$. Pertanto:
+\[
+\int_{S_b} \langle F, N_e \rangle\, d\sigma = \iint_D \langle F, N_e \rangle\big|_{z=0}\, dx\, dy
+\]
+Poiché
+\[
+\operatorname{div} F = \frac{\partial}{\partial x}(y + z) + \frac{\partial}{\partial y}(y) + \frac{\partial}{\partial z}(x^2 - z) = 0 + 1 - 1 = 0
+\]
+l'integrale triplo si annulla: $\displaystyle\iiint_T \operatorname{div} F\, dx\, dy\, dz = 0$. Dunque, valutando $F|_{z=0} = (y, y, x^2)$:
+\[
+\int_S \langle F, N_e \rangle\, d\sigma
+= -\iint_D \langle (y, y, x^2), (0, 0, -1) \rangle\, dx\, dy
+= +\iint_D x^2\, dx\, dy
+= \int_0^{2\pi} \cos^2\theta\, d\theta \int_0^1 \rho^3\, d\rho
+= \frac{\pi}{4}
+\]
+\pencilnote{(Osservazione: calcolando direttamente il flusso con la definizione $\displaystyle\int_S \langle F, N_e \rangle\, d\sigma = \iint_D \langle F, \varphi_x \wedge \varphi_y \rangle\, dx\, dy$, dove $\varphi_x \wedge \varphi_y = (-f_x, -f_y, 1)$, i conti risulterebbero molto difficili.)}
+\end{esercizio}
