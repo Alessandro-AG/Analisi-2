@@ -287,18 +287,32 @@ z(t) = t
 $\varphi : [a, b] \to \mathbb{R}^2$
 
 \begin{center}
-\begin{tikzpicture}[scale=0.9]
-    \draw[->] (-0.3,0) -- (3.3,0) node[right] {$x$};
-    \draw[->] (0,-0.3) -- (0,2.3) node[above] {$y$};
-    \draw (0.5,0.4) .. controls (1.1,1.5) and (2.0,1.7) .. (2.8,1.5);
-    \fill (0.5,0.4) circle (1.2pt) node[right] {\footnotesize $\varphi(a)$};
-    \fill (2.8,1.5) circle (1.2pt) node[right] {\footnotesize $\varphi(b)$};
-    \fill (1.7,1.45) circle (1.3pt) node[above=2pt] {\footnotesize $P = (x(t), y(t)) \implies P = (\rho(\theta), \theta )$};
-    \draw (0,0) -- (1.7,1.45) node[midway, above left=-2pt] {\footnotesize $\rho$};
-    \draw[dotted] (1.7,1.45) -- (1.7,0) node[below] {\footnotesize $x(t)$};
-    \draw[dotted] (1.7,1.45) -- (0,1.45) node[left] {\footnotesize $y(t)$};
-    \draw (0.55,0) arc (0:40:0.55);
-    \node at (0.8,0.25) {\footnotesize $\theta$};
+\begin{tikzpicture}[scale=0.95]
+    % Assi
+    \draw[->] (-0.3,0) -- (3.6,0) node[right] {$x$};
+    \draw[->] (0,-0.3) -- (0,2.7) node[above] {$y$};
+
+    % Punti esatti sulla curva in coordinate polari: r(theta) = 2.1 + 0.45*sin(2*theta)
+    \coordinate (O) at (0,0);
+    \coordinate (A) at ({(2.1 + 0.45*sin(28))*cos(14)}, {(2.1 + 0.45*sin(28))*sin(14)});
+    \coordinate (B) at ({(2.1 + 0.45*sin(152))*cos(76)}, {(2.1 + 0.45*sin(152))*sin(76)});
+    \coordinate (P) at ({(2.1 + 0.45*sin(84))*cos(42)}, {(2.1 + 0.45*sin(84))*sin(42)});
+
+    % Sostegno della curva orientata
+    \draw[thick, ->] plot[domain=14:26, samples=15] ({(2.1 + 0.45*sin(2*\x))*cos(\x)}, {(2.1 + 0.45*sin(2*\x))*sin(\x)});
+    \draw[thick] plot[domain=26:76, samples=40] ({(2.1 + 0.45*sin(2*\x))*cos(\x)}, {(2.1 + 0.45*sin(2*\x))*sin(\x)});
+
+    % Estremi e punto generico P
+    \fill (A) circle (1.3pt) node[right] {\footnotesize $\varphi(a)$};
+    \fill (B) circle (1.3pt) node[above right] {\footnotesize $\varphi(b)$};
+    \fill (P) circle (1.5pt) node[above right=2pt] {\footnotesize $P = (x(t), y(t)) \implies P = (\rho(\theta), \theta)$};
+
+    % Raggio vettore, angolo e proiezioni cartesiane
+    \draw (O) -- (P) node[midway, above left=-1pt] {\footnotesize $\rho$};
+    \draw[dotted] (P) -- (P |- O) node[below] {\footnotesize $x(t)$};
+    \draw[dotted] (P) -- (O |- P) node[left] {\footnotesize $y(t)$};
+    \draw[->] (0.65,0) arc (0:42:0.65);
+    \node at (21:0.88) {\footnotesize $\theta$};
 \end{tikzpicture}
 \end{center}
 
