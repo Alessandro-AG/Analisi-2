@@ -569,9 +569,31 @@ Allora $\exists (\bar{x}, \bar{y}) \in A$ (è sul segmento $\overline{PQ}$):
 \[
 f(Q) - f(P) = \langle \nabla f(\bar{x}, \bar{y}), (x_1 - x_0, y_1 - y_0) \rangle
 \]
-\pencilnote{DIM (\#todo)}
-% #todo: dimostrazione del Teorema di Lagrange nell'ultima pagina
 \end{theorem}
+\begin{proof}
+Si consideri la curva $\gamma : [0, 1] \to \mathbb{R}^2$ che parametrizza il segmento $\overline{PQ}$:
+\[
+\gamma(t) = (x(t), y(t)) = \big(x_0 + t(x_1 - x_0), \, y_0 + t(y_1 - y_0)\big), \qquad t \in [0, 1].
+\]
+Poiché per ipotesi $\overline{PQ} \subseteq A$, la funzione composta
+\[
+F(t) = f(\gamma(t)) = f(x(t), y(t)), \qquad t \in [0, 1],
+\]
+è ben definita. Inoltre $f \in C^1(A) \implies f$ è differenziabile in $A$ \pencilnote{(per il teorema di differenziabilità diretta)}; applicando il teorema di derivazione delle funzioni composte, $F$ è derivabile su $[0, 1]$ e risulta
+\[
+F'(t) = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle = \langle \nabla f(x(t), y(t)), (x_1 - x_0, y_1 - y_0) \rangle.
+\]
+Per la funzione $F(t)$ vale il teorema di Lagrange (in una variabile) sull'intervallo $[0, 1]$, dunque $\exists \bar{t} \in ]0, 1[$ tale che
+\[
+F'(\bar{t}) = \frac{F(1) - F(0)}{1 - 0} = F(1) - F(0) = f(Q) - f(P).
+\]
+Uguagliando le due espressioni per $F'(\bar{t})$ si ottiene
+\[
+f(Q) - f(P) = \langle \nabla f(\gamma(\bar{t})), (x_1 - x_0, y_1 - y_0) \rangle,
+\]
+e ponendo $(\bar{x}, \bar{y}) = \gamma(\bar{t}) \in \overline{PQ} \subseteq A$ si conclude la tesi.
+\end{proof}
+
 
 \subsection{Estremi relativi e condizione necessaria del 1° ordine}
 
