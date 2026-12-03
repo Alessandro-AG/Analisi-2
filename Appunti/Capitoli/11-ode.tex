@@ -271,7 +271,14 @@ La funzione $(x, \underline{y}) \mapsto \left| \nabla_{\underline{y}} f_i(x, \un
 \[
 \exists M_i = \max_{[a, b] \times C} \left| \nabla_{\underline{y}} f_i \right| < +\infty
 \]
-Dunque $\forall (x, \underline{y}_1), (x, \underline{y}_2) \in [a, b] \times C$ si ha $\left| f_i(x, \underline{y}_1) - f_i(x, \underline{y}_2) \right| \le M_i \left| \underline{y}_1 - \underline{y}_2 \right|$, da cui segue la tesi su $\underline{f}$.
+Dunque $\forall (x, \underline{y}_1), (x, \underline{y}_2) \in [a, b] \times C$ si ha $\left| f_i(x, \underline{y}_1) - f_i(x, \underline{y}_2) \right| \le M_i \left| \underline{y}_1 - \underline{y}_2 \right|$, per cui:
+\[
+    \left| \underline{f}(x, \underline{y}_1) - \underline{f}(x, \underline{y}_2) \right|
+    = \sqrt{\sum_{i=1}^n \left| f_i(x, \underline{y}_1) - f_i(x, \underline{y}_2) \right|^2}
+    \le \sqrt{\sum_{i=1}^n M_i^2 \, \left| \underline{y}_1 - \underline{y}_2 \right|^2}
+    = \left(\sqrt{\sum_{i=1}^n M_i^2}\right) \left| \underline{y}_1 - \underline{y}_2 \right| .
+\]
+Posto $L = \sqrt{\sum_{i=1}^n M_i^2} \ge 0$ (indipendente da $x$, $\underline{y}_1$ e $\underline{y}_2$), si ottiene $\left| \underline{f}(x, \underline{y}_1) - \underline{f}(x, \underline{y}_2) \right| \le L \left| \underline{y}_1 - \underline{y}_2 \right|$ per ogni $x \in [a, b]$ e $\underline{y}_1, \underline{y}_2 \in C$, che è la tesi.
 \end{proof}
 
 \subsection{Equazioni a variabili separabili e riconducibili}
