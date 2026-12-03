@@ -127,14 +127,17 @@ Una forma differenziale $\omega$ si dice \underline{esatta} se $\exists$ una pri
 \end{definition}
 
 \begin{oss}
+Suddivisione delle forme differenziali lineari su un aperto $A$:
 \begin{center}
-\begin{tikzpicture}[scale=0.9]
-    \node (F) at (0,1.2) {\footnotesize FORME};
-    \node (E) at (-1.5,0) {\footnotesize ESATTE};
-    \node (NE) at (1.5,0) {\footnotesize NON ESATTE};
-    \node at (-1.5,-0.45) {\footnotesize $=$ I DIFFERENZIALI};
-    \draw[->] (F) -- (E);
-    \draw[->] (F) -- (NE);
+\begin{tikzpicture}[scale=0.95]
+    \node[draw, rounded corners=2pt, inner sep=4pt] (F) at (0,1.4) {\footnotesize Forme differenziali ($\omega = F_1\,dx + F_2\,dy$)};
+    \node[draw, rounded corners=2pt, inner sep=4pt, minimum width=2.5cm] (E) at (-1.9,0) {\footnotesize Forme esatte};
+    \node[draw, rounded corners=2pt, inner sep=4pt, minimum width=2.5cm] (NE) at (1.9,0) {\footnotesize Forme non esatte};
+
+    \draw[->] (F.south) -- (E.north);
+    \draw[->] (F.south) -- (NE.north);
+
+    \node[below=3pt, align=center] at (E.south) {\footnotesize \pencilnote{($\omega = df$, differenziali}\\[-2pt] \footnotesize \pencilnote{di una funzione $f$)}};
 \end{tikzpicture}
 \end{center}
 \end{oss}
@@ -181,7 +184,7 @@ F = \left( \frac{xy}{\sqrt{x^2 + y^2}}, \ -\frac{y}{\sqrt{x^2 + y^2}} \right)
     \draw[->, thick] (0.75,0) arc (0:-45:0.75);
     \node[below right] at (1.5,0) {\footnotesize $2$};
     \node[above right] at (1.1,1.1) {\footnotesize $\gamma_1$};
-    \node[below right] at (0.55,-0.55) {\footnotesize $-\gamma_2$};
+    \node[below right] at (0.30,-0.55) {\footnotesize $-\gamma_2$};
 \end{tikzpicture}
 \end{center}
 \[
@@ -443,22 +446,43 @@ $\omega = \omega_1 + \omega_2$:
     \end{itemize}
     \begin{center}
     \begin{tikzpicture}[scale=0.85]
-        \draw[->] (-1.8,0) -- (1.8,0) node[right] {$x$};
-        \draw[->] (0,-1.8) -- (0,1.8) node[above] {$y$};
-        \draw[thick, domain=0.35:1.6, smooth] plot (\x, {0.55/\x});
-        \draw[thick, domain=-1.6:-0.35, smooth] plot (\x, {0.55/\x});
-        \node[below right] at (0.8,-0.8) {\footnotesize dominio};
+        % Campitura del dominio A = {xy < 1}
+        \begin{scope}
+            \clip (-1.65,-1.65) rectangle (1.65,1.65);
+            \fill[gray!15] (-1.65,-1.65) rectangle (1.65,1.65);
+            \fill[white] (0.33,1.67) -- plot[domain=0.33:1.67, samples=50] (\x, {0.55/\x}) -- (1.67,0.33) -- (1.67,1.67) -- cycle;
+            \fill[white] (-1.67,-0.33) -- plot[domain=-1.67:-0.33, samples=50] (\x, {0.55/\x}) -- (-0.33,-1.67) -- (-1.67,-1.67) -- cycle;
+        \end{scope}
+
+        % Assi
+        \draw[->] (-1.8,0) -- (1.8,0) node[right] {\footnotesize $x$};
+        \draw[->] (0,-1.8) -- (0,1.8) node[above] {\footnotesize $y$};
+
+        % Frontiera esclusa xy = 1
+        \draw[dashed, thick, domain=0.34:1.65, smooth] plot (\x, {0.55/\x});
+        \draw[dashed, thick, domain=-1.65:-0.34, smooth] plot (\x, {0.55/\x});
+        \node[above right] at (0.72,0.76) {\footnotesize $xy = 1$};
+        \node at (0.85,-0.85) {\footnotesize dominio};
     \end{tikzpicture}
     \end{center}
 
     \item Studio $\omega_2$: $x^2 + y^2 \neq 1$.
     \begin{center}
     \begin{tikzpicture}[scale=0.85]
-        \draw[->] (-1.5,0) -- (1.5,0) node[right] {$x$};
-        \draw[->] (0,-1.5) -- (0,1.5) node[above] {$y$};
-        \draw[thick] (0,0) circle (0.9);
-        \node[right] at (1.6,0.2) {\footnotesize dominio: tutto tranne la circonferenza};
+        % Campitura del dominio R^2 \ {x^2 + y^2 = 1}
+        \fill[gray!15] (-1.65,-1.65) rectangle (1.65,1.65);
+
+        % Assi
+        \draw[->] (-1.8,0) -- (1.8,0) node[right] {\footnotesize $x$};
+        \draw[->] (0,-1.8) -- (0,1.8) node[above] {\footnotesize $y$};
+
+        % Circonferenza unitaria esclusa
+        \draw[dashed, thick] (0,0) circle (0.9);
+        \node[below right] at (0.9,0) {\footnotesize $1$};
+        \node[above right] at (0.64,0.64) {\footnotesize $x^2 + y^2 = 1$};
     \end{tikzpicture}
+
+    \pencilnote{(dominio: tutto il piano tranne la circonferenza $x^2 + y^2 = 1$)}
     \end{center}
 \end{itemize}
 $*$
