@@ -104,7 +104,26 @@ f_n(x) = \frac{x}{n}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\textwidth]{./img/succ_funz_1.png}
+    \begin{tikzpicture}[scale=0.95]
+        % Assi cartesiani
+        \draw[->] (-2.7,0) -- (3.2,0) node[right] {$x$};
+        \draw[->] (0,-2.2) -- (0,2.4) node[above] {$y$};
+
+        % Elementi della successione f_n(x) = x/n
+        \draw (-2.0,-2.0) -- (2.0,2.0) node[right] {\footnotesize $f_1(x) = x$};
+        \draw (-2.4,-1.2) -- (2.4,1.2) node[right] {\footnotesize $f_2(x) = \frac{x}{2}$};
+        \draw (-2.4,-0.8) -- (2.4,0.8) node[right] {\footnotesize $f_3(x) = \frac{x}{3}$};
+        \draw (-2.4,-0.4) -- (2.4,0.4);
+        \node[right] at (2.45,0.45) {\footnotesize $\vdots$};
+
+        % Limite puntuale f(x) = 0
+        \draw[very thick, blue!70!black] (-2.4,0) -- (2.4,0);
+        \node[below, blue!70!black] at (2.15,-0.05) {\footnotesize $f(x) = 0$};
+
+        % Freccia di convergenza per n -> +infty
+        \draw[->, gray!80!black] (1.1,0.95) to[bend left=20] (1.1,0.04);
+        \node[below, gray!80!black] at (1.1,-0.03) {\tiny $n \to +\infty$};
+    \end{tikzpicture}
     \caption{Grafico della successione di funzioni
     $f_n(x)=\frac{x}{n}$.}
     \label{fig:succ_funz_1}
@@ -197,11 +216,43 @@ oppure: \(f_{n}(x) \conv{P} f(x)\) in I
     \]
     \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\textwidth]{./img/succ_funz_2.png}
+    \begin{tikzpicture}[x=4.2cm, y=3.2cm]
+        % Assi cartesiani e griglia del quadrato unitario
+        \draw[->] (-0.12,0) -- (1.18,0) node[right] {$x$};
+        \draw[->] (0,-0.12) -- (0,1.18) node[above] {$y$};
+        \node[below left] at (0,0) {\footnotesize $0$};
+        \draw[dotted] (1,0) node[below] {\footnotesize $1$} -- (1,1) -- (0,1) node[left] {\footnotesize $1$};
+
+        % Elementi della successione f_n(x) = x^n su [0, 1]
+        \draw (0,0) -- (1,1);
+        \node[above left=-1pt] at (0.42,0.42) {\footnotesize $f_1(x) = x$};
+
+        \draw plot[domain=0:1, samples=60] (\x, {\x^2});
+        \node[above=-1pt, rotate=38] at (0.55,0.3025) {\footnotesize $f_2(x) = x^2$};
+
+        \draw plot[domain=0:1, samples=60] (\x, {\x^3});
+        \node[above=-1.5pt, rotate=46] at (0.69,0.328) {\footnotesize $f_3(x) = x^3$};
+
+        \draw plot[domain=0:1, samples=70] (\x, {\x^6});
+        \node[above=-1.5pt, rotate=58] at (0.82,0.304) {\footnotesize $f_6(x) = x^6$};
+
+        \draw plot[domain=0:1, samples=80] (\x, {\x^15});
+
+        % Limite puntuale f(x) = 0 su [0, 1) e f(1) = 1
+        \draw[very thick, blue!70!black] (0,0) -- (1,0);
+        \fill[white] (1,0) circle (1.8pt);
+        \draw[thick, blue!70!black] (1,0) circle (1.8pt);
+        \fill[blue!70!black] (1,1) circle (2pt) node[above right, blue!70!black] {\footnotesize $f(1) = 1$};
+        \node[below, blue!70!black] at (0.42,-0.02) {\footnotesize $f(x)$};
+
+        % Freccia di convergenza per n -> +infty
+        \draw[->, gray!80!black] (0.85,0.23) to[bend left=15] (0.95,0.04);
+        \node[below, gray!80!black] at (0.76,-0.02) {\tiny $n \to +\infty$};
+    \end{tikzpicture}
     \caption{Grafico della successione di funzioni
     $f_n(x)=x^n$.}
     \label{fig:succ_funz_2}
-    \end{figure}
+\end{figure}
 
 \end{example}
 
@@ -216,13 +267,45 @@ oppure: \(f_{n}(x) \conv{P} f(x)\) in I
             0, & x =0
         \end{cases}
         \]
-        \begin{figure}[H]
+    \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\textwidth]{./img/succ_funz_3.png}
+    \begin{tikzpicture}[x=4.2cm, y=3.2cm]
+        % Assi cartesiani e griglia del quadrato unitario
+        \draw[->] (-0.12,0) -- (1.18,0) node[right] {$x$};
+        \draw[->] (0,-0.12) -- (0,1.18) node[above] {$y$};
+        \node[below left] at (0,0) {\footnotesize $0$};
+        \draw[dotted] (1,0) node[below] {\footnotesize $1$} -- (1,1) -- (0,1) node[left] {\footnotesize $1$};
+
+        % Elementi della successione f_n(x) = x^(1/n) su [0, 1] (parametrizzati x = t^n)
+        \draw (0,0) -- (1,1);
+        \node[below right=-1pt] at (0.52,0.52) {\footnotesize $f_1(x) = x$};
+
+        \draw plot[domain=0:1, samples=60] ({\x^2}, {\x});
+        \node[below right=-2pt, rotate=26] at (0.58,0.7616) {\footnotesize $f_2(x) = x^{\frac{1}{2}}$};
+
+        \draw plot[domain=0:1, samples=65] ({\x^3}, {\x});
+        \node[above left=-2pt, rotate=38] at (0.262,0.64) {\footnotesize $f_3(x) = x^{\frac{1}{3}}$};
+
+        \draw plot[domain=0:1, samples=75] ({\x^6}, {\x});
+        \node[above left=-2pt, rotate=25] at (0.193,0.76) {\footnotesize $f_6(x) = x^{\frac{1}{6}}$};
+
+        \draw plot[domain=0:1, samples=85] ({\x^15}, {\x});
+
+        % Limite puntuale f(0) = 0 e f(x) = 1 su (0, 1]
+        \draw[very thick, blue!70!black] (0,1) -- (1,1);
+        \fill[white] (0,1) circle (1.8pt);
+        \draw[thick, blue!70!black] (0,1) circle (1.8pt);
+        \fill[blue!70!black] (0,0) circle (2pt) node[below right, blue!70!black] {\footnotesize $f(0) = 0$};
+        \node[above, blue!70!black] at (0.62,1.02) {\footnotesize $f(x) = 1$};
+
+        % Freccia di convergenza per n -> +infty
+        \draw[->, gray!80!black] (0.14,0.77) to[bend left=15] (0.05,0.96);
+        \node[above, gray!80!black] at (0.24,1.02) {\tiny $n \to +\infty$};
+    \end{tikzpicture}
     \caption{Grafico della successione di funzioni
     $f_n(x)=x^\frac{1}{n}$.}
     \label{fig:succ_funz_3}
-    \end{figure}
+\end{figure}
         
     \end{example}
 

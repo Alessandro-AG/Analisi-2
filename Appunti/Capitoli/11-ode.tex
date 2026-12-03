@@ -126,3 +126,174 @@ y(x) = \frac{1}{1 - x}
 \]
 rispetta entrambe le condizioni ($y(0) = 1$ e $y'(x) = \dfrac{1}{(1 - x)^2} = y(x)^2$), ma non è definita su tutto $\mathbb{R}$.
 \end{esercizio}
+
+
+
+% 03-12.tex -- Sistemi differenziali del 1° ordine, Teoremi di Cauchy e Peano,
+%             Equazioni a variabili separabili e riconducibili (03/12/2026)
+
+\section{Sistemi differenziali ed equazioni differenziali ordinarie}
+
+\subsection{Sistemi differenziali del 1° ordine}
+
+\begin{definition}[Sistema differenziale del 1° ordine in forma normale]
+Si chiama \underline{sistema differenziale del 1° ordine} di $n$ equazioni in \underline{forma normale} il seguente:
+\[
+\begin{cases}
+y_1' = f_1(x, y_1, y_2, \dots, y_n) \\
+y_2' = f_2(x, y_1, y_2, \dots, y_n) \\
+\vdots \\
+y_n' = f_n(x, y_1, y_2, \dots, y_n)
+\end{cases}
+\]
+Posti $\underline{y}(x) = (y_1(x), \dots, y_n(x))$ e $\underline{f} = (f_1, \dots, f_n)$, allora possiamo scrivere:
+\[
+\underline{y}'(x) = \underline{f}(x, \underline{y})
+\]
+\end{definition}
+
+Un'equazione differenziale di ordine $n$ normale:
+\[
+y^{(n)} = f(x, y, y', y'', \dots, y^{(n-1)})
+\]
+si può scrivere in forma equivalente come un sistema differenziale del primo ordine, effettuando le sostituzioni:
+\[
+y = y_1, \quad y' = y_2, \quad y'' = y_3, \quad \dots, \quad y^{(n-2)} = y_{n-1}, \quad y^{(n-1)} = y_n
+\]
+Così equivale al sistema differenziale:
+\[
+\begin{cases}
+y_1' = y_2 \\
+y_2' = y_3 \\
+\vdots \\
+y_{n-2}' = y_{n-1} \\
+y_{n-1}' = y_n \\
+y_n' = f(x, y_1, y_2, \dots, y_n) = f(x, \underline{y})
+\end{cases}
+\]
+
+\begin{esercizio}[EXE]
+\[
+y''' = -2y'' + y' - 5y - x \longrightarrow y''' + 2y'' - y' + 5y + x = 0
+\]
+Ponendo $y = y_1$, $y' = y_2$, $y'' = y_3$:
+\[
+\begin{cases}
+y_1' = y_2 \\
+y_2' = y_3 \\
+y_3' = -2y_3 + y_2 - 5y_1 - x
+\end{cases}
+\]
+\end{esercizio}
+
+\begin{esercizio}[EXE]
+\[
+y''' + 2y' - 3x^2 y + 5x^2 \cos x = 0
+\]
+Ponendo $y = y_1$, $y' = y_2$, $y'' = y_3$:
+\[
+\begin{cases}
+y_1' = y_2 = f_1 \\
+y_2' = y_3 = f_2 \\
+y_3' = -2y_2 + 3x^2 y_1 - 5x^2 \cos x = f_3
+\end{cases}
+\]
+\[
+\underline{f}(x, y_1, y_2, y_3) = \big(y_2,\; y_3,\; -2y_2 + 3x^2 y_1 - 5x^2 \cos x\big)
+\]
+\end{esercizio}
+
+\subsection{Problema di Cauchy e teoremi di esistenza e unicità}
+
+\begin{definition}[Problema di Cauchy per un sistema del 1° ordine]
+\[
+(P) \quad \begin{cases}
+\underline{y}'(x) = \underline{f}(x, \underline{y}(x)) \\
+\underline{y}(x_0) = \underline{y}_0
+\end{cases}
+\]
+dove $\underline{y}_0 = (y_{0,1}, y_{0,2}, \dots, y_{0,n})$ con
+\[
+\begin{cases}
+y_1(x_0) = y_{0,1} \\
+y_2(x_0) = y_{0,2} \\
+\vdots \\
+y_n(x_0) = y_{0,n}
+\end{cases}
+\]
+\end{definition}
+
+\begin{theorem}[Teorema di esistenza e unicità globale per il problema di Cauchy (s.d.)]
+\pencilnote{Rimandato (?) (Lo sapremo il 17/12)}
+
+Sia $\underline{f} : [a, b] \times \mathbb{R}^n \to \mathbb{R}^n$:
+\begin{itemize}
+    \item sia $\underline{f}$ continua in $[a, b] \times \mathbb{R}^n$;
+    \item sia $\underline{f}$ \underline{lipschitziana} in $\underline{y}$ uniformemente rispetto a $x$, ovvero:
+    \[
+    \exists L > 0 : \left| \underline{f}(x, \underline{y}_1) - \underline{f}(x, \underline{y}_2) \right|_{\mathbb{R}^n} \le L \left| \underline{y}_1 - \underline{y}_2 \right|_{\mathbb{R}^n} \qquad \forall x \in [a, b], \quad \forall \underline{y}_1, \underline{y}_2 \in \mathbb{R}^n
+    \]
+\end{itemize}
+Allora $\forall (x_0, \underline{y}_0) \in [a, b] \times \mathbb{R}^n$, $\exists! \underline{y}(x) = (y_1(x), y_2(x), \dots, y_n(x))$ che risolve il problema di Cauchy $(P)$ con $\underline{y} : [a, b] \to \mathbb{R}^n$.
+\end{theorem}
+
+\begin{theorem}[Teorema di Peano (s.d.)]
+Sia $\underline{f} : [a, b] \times \mathbb{R}^n \to \mathbb{R}^n$ continua in $[a, b] \times \mathbb{R}^n$.
+
+Allora $\forall (x_0, \underline{y}_0) \in [a, b] \times \mathbb{R}^n$, $\exists \underline{y}(x) = (y_1(x), y_2(x), \dots, y_n(x))$ che risolve il problema di Cauchy $(P)$ con $\underline{y} : [a, b] \to \mathbb{R}^n$.
+\end{theorem}
+
+\begin{prop*}
+Sia $\underline{f} = (f_1, \dots, f_n)$ e sia $\underline{f} : [a, b] \times \mathbb{R}^n \to \mathbb{R}^n$ continua, con
+\[
+\frac{\partial f_i}{\partial y_j} \text{ continue su } [a, b] \times \mathbb{R}^n \qquad \forall i, j = 1, \dots, n.
+\]
+Allora $\underline{f}$ è \underline{localmente lipschitziana} in $\underline{y}$ uniformemente rispetto a $x \in [a, b]$, ovvero:
+\[
+\forall C \subseteq \mathbb{R}^n \text{ compatto e convesso}, \quad \exists L > 0 : \left| \underline{f}(x, \underline{y}_1) - \underline{f}(x, \underline{y}_2) \right| \le L \left| \underline{y}_1 - \underline{y}_2 \right| \qquad \forall x \in [a, b], \quad \forall \underline{y}_1, \underline{y}_2 \in C.
+\]
+\end{prop*}
+
+\begin{proof}
+\pencilnote{Dimostrazione accennata a lezione, qui rielaborata e completata.}
+
+Consideriamo $C \subseteq \mathbb{R}^n$ compatto e convesso, $x \in [a, b]$ e $\underline{y}_1, \underline{y}_2 \in C$.
+
+Poiché $C$ è convesso, il segmento che congiunge $\underline{y}_1$ e $\underline{y}_2$ è contenuto in $C$. Applicando il teorema di Lagrange per ogni componente $i = 1, \dots, n$, esiste $\underline{\xi}_i$ sul segmento tale che:
+\[
+f_i(x, \underline{y}_1) - f_i(x, \underline{y}_2) = \left\langle \nabla_{\underline{y}} f_i(x, \underline{\xi}_i), \underline{y}_1 - \underline{y}_2 \right\rangle \qquad i = 1, \dots, n
+\]
+Passando ai moduli (per Cauchy--Schwarz):
+\[
+\left| f_i(x, \underline{y}_1) - f_i(x, \underline{y}_2) \right| \le \left| \nabla_{\underline{y}} f_i(x, \underline{\xi}_i) \right| \cdot \left| \underline{y}_1 - \underline{y}_2 \right|
+\]
+La funzione $(x, \underline{y}) \mapsto \left| \nabla_{\underline{y}} f_i(x, \underline{y}) \right|$ è continua su $[a, b] \times C \implies$ per Weierstrass
+\[
+\exists M_i = \max_{[a, b] \times C} \left| \nabla_{\underline{y}} f_i \right| < +\infty
+\]
+Dunque $\forall (x, \underline{y}_1), (x, \underline{y}_2) \in [a, b] \times C$ si ha $\left| f_i(x, \underline{y}_1) - f_i(x, \underline{y}_2) \right| \le M_i \left| \underline{y}_1 - \underline{y}_2 \right|$, da cui segue la tesi su $\underline{f}$.
+\end{proof}
+
+\subsection{Equazioni a variabili separabili e riconducibili}
+
+\subsubsection*{Equazioni a variabili separabili}
+
+\[
+y' = f(x) \cdot g(y)
+\]
+Separando le variabili (supponendo $g(y) \neq 0$, e controllando a parte gli zeri di $g$):
+\[
+\frac{dy}{dx} = f(x) \cdot g(y) \implies \frac{dy}{g(y)} = f(x)\, dx \implies \int \frac{dy}{g(y)} = \int f(x)\, dx \implies G(y) = F(x) + c
+\]
+
+\subsubsection*{Equazioni riconducibili a variabili separabili}
+
+\begin{enumerate}
+    \item $y' = f(ax + by)$ \qquad \pencilnote{(EXE: $y' = 2x + y$)}
+
+    Sostituisco $z = ax + by \implies z' = a + by' \implies \dfrac{z' - a}{b} = f(z) \implies z' = b f(z) + a \implies \dfrac{z'}{b f(z) + a} = 1$.
+
+    \item $y' = f\!\left(\dfrac{y}{x}\right)$ \qquad \pencilnote{(EXE: $y' = \dfrac{y + x}{y - x}$)}
+
+    Sostituisco $y = zx \implies y' = z' x + z \implies z' x + z = f(z) \implies z' x = f(z) - z \implies \dfrac{dz}{f(z) - z} = \dfrac{dx}{x}$.
+\end{enumerate}
