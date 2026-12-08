@@ -4,22 +4,24 @@
 
 \subsection{Definizione di forma differenziale lineare}
 
-Sia $F : A \subseteq \mathbb{R}^3 \to \mathbb{R}^3$, $A$ aperto, $A \neq \emptyset$, $F$ continua:
+Sia $F : A \subseteq \mathbb{R}^3 \to \mathbb{R}^3$, con $A$ aperto, $A \neq \emptyset$ e $F$ continua:
 \[
-\underbrace{F(x, y, z)}_{\text{campo vett.}} = (F_1(x, y, z), F_2(x, y, z), F_3(x, y, z)) \qquad \text{($F$ continuo $\iff F_1, F_2, F_3$ continue)}
+\underbrace{F(x, y, z)}_{\text{campo vettoriale}} = (F_1(x, y, z), F_2(x, y, z), F_3(x, y, z)) \qquad \text{($F$ continua $\iff F_1, F_2, F_3$ continue)}
 \]
-Sia $\gamma(t)$ la curva in $\mathbb{R}^3$ che individua la ``traiettoria'' di $(x, y, z)$ in $t$:
+Sia $\gamma$ la curva in $A$ che individua la ``traiettoria'' di $(x, y, z)$ al variare di $t$:
 \[
-\gamma : [a, b] \to (x(t), y(t), z(t)) \in A \subseteq \mathbb{R}^3
+\gamma : [a, b] \to A \subseteq \mathbb{R}^3, \qquad t \mapsto \gamma(t) = (x(t), y(t), z(t))
 \]
-Il lavoro elementare è:
+Detto $d\vec{r} = (dx, dy, dz) = dx\,\hat{\imath} + dy\,\hat{\jmath} + dz\,\hat{k}$ lo spostamento elementare, il lavoro elementare e il lavoro lungo $\gamma$ sono:
+\begin{align*}
+dL &:= \langle \vec{F}, d\vec{r} \rangle = F_1(x, y, z)\, dx + F_2(x, y, z)\, dy + F_3(x, y, z)\, dz \\[4pt]
+L &= \int_\gamma dL = \int_a^b \Big( F_1(\gamma(t))\, x'(t) + F_2(\gamma(t))\, y'(t) + F_3(\gamma(t))\, z'(t) \Big) dt
+\end{align*}
+\pencilnote{Confronto con il differenziale: se $f \in C^1(A)$, il suo gradiente $\nabla f = (f_x, f_y, f_z)$ è un campo continuo e, fissato $(x_0, y_0, z_0)$,
 \[
-dL := \langle \vec{F}, \underbrace{d\vec{r}}_{\substack{\text{spostamento elementare} \\ d\vec{r} = (dx, dy, dz) = dx\,\hat{\imath} + dy\,\hat{\jmath} + dz\,\hat{k}}} \rangle = F_1(x, y, z)\, dx + F_2(x, y, z)\, dy + F_3(x, y, z)\, dz
+df(x_0, y_0, z_0) = \langle \nabla f(x_0, y_0, z_0), d\vec{r} \rangle = f_x(x_0, y_0, z_0)\, dx + f_y(x_0, y_0, z_0)\, dy + f_z(x_0, y_0, z_0)\, dz
 \]
-\[
-L = \int_\gamma dL = \int_a^b \left( F_1(\gamma(t))\, x'(t) + F_2(\gamma(t))\, y'(t) + F_3(\gamma(t))\, z'(t) \right) dt
-\]
-\pencilnote{Ricordando: $f \in C^1 \to \nabla f$. Confronto: $df(x_0, y_0, z_0) = f_x(x_0, y_0, z_0)\, dx + f_y(x_0, y_0, z_0)\, dy + f_z(x_0, y_0, z_0)\, dz =$ differenziale.}
+ha la stessa struttura di $dL$ (che è il differenziale di una funzione $f$ solo quando $\vec{F} = \nabla f$).}
 
 \begin{definition}[Forma differenziale lineare]
 Sia $F$ un campo vettoriale continuo, $F : A \subseteq \mathbb{R}^n \to \mathbb{R}^n$, $A \neq \emptyset$, aperto.
@@ -52,15 +54,17 @@ Se $\gamma$ è una curva \underline{chiusa}, il seg.:
 \]
 \end{definition}
 
-Considero $\dfrac{|\gamma'(t)|}{|\gamma'(t)|} \cdot (\text{integrando})$. Quindi:
+Supponendo $\gamma$ regolare ($|\gamma'(t)| \neq 0$), moltiplico e divido l'integrando per $|\gamma'(t)|$:
 \[
-\int_a^b \left( F_1(\gamma(t)) \frac{x_1'(t)}{|\gamma'(t)|} + \dots + F_n(\gamma(t)) \frac{x_n'(t)}{|\gamma'(t)|} \right) |\gamma'(t)|\, dt = \int_\gamma \langle F, T_\gamma \rangle\, ds
+\int_a^b \left( F_1(\gamma(t)) \frac{x_1'(t)}{|\gamma'(t)|} + \dots + F_n(\gamma(t)) \frac{x_n'(t)}{|\gamma'(t)|} \right) |\gamma'(t)|\, dt
+= \int_a^b \langle F(\gamma(t)), T_\gamma(t) \rangle |\gamma'(t)|\, dt
+= \int_\gamma \langle F, T_\gamma \rangle\, ds
 \]
-\pencilnote{È un integrale curvilineo ($\displaystyle\int_\gamma f\, ds$).}
+\pencilnote{È un integrale curvilineo ($\int_\gamma f\, ds$, con $f = \langle F, T_\gamma \rangle$).}
 \[
-\implies \int_\gamma \omega \text{ dip. dal verso} \implies
+\implies \int_\gamma \omega \text{ dipende dal verso} \implies
 \begin{cases}
-\gamma \stackrel{\circ}{\sim} \varphi \implies \displaystyle\int_\gamma \omega = \int_\varphi \omega \\[8pt]
+\gamma \stackrel{\circ}{\sim} \varphi \implies \displaystyle\int_\gamma \omega = \int_\varphi \omega \\[10pt]
 \displaystyle\int_{-\gamma} \omega = -\int_\gamma \omega
 \end{cases}
 \]

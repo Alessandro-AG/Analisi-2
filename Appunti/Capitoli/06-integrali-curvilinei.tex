@@ -4,14 +4,14 @@
 
 \subsection{Definizione e proprietà}
 
-\begin{definition}
-Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, $A$ aperto, $f$ continua.
+\begin{definition}[Integrale curvilineo]
+Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, con $A \neq \emptyset$, $A$ aperto e $f$ continua.
 
-Sia $\gamma : [a, b] \to \gamma([a, b]) \subseteq A \subseteq \mathbb{R}^2$, regolare.
+Sia $\gamma : [a, b] \to A \subseteq \mathbb{R}^2$ una curva regolare (dunque $\gamma([a, b]) \subseteq A$).
 
-Si chiama \underline{integrale curvilineo} di $f$ lungo $\gamma$ il seguente
+Si chiama \underline{integrale curvilineo} di $f$ lungo $\gamma$ il seguente:
 \[
-\int_\gamma f \, ds = \int_a^b f(\gamma(t)) \vert \gamma'(t) \vert \, dt
+\int_\gamma f \, ds = \int_a^b f(\gamma(t)) |\gamma'(t)| \, dt
 \]
 \end{definition}
 
@@ -50,11 +50,11 @@ Si chiama \underline{integrale curvilineo} di $f$ lungo $\gamma$ il seguente
 
     % Richiamo alla quota f(gamma(t)) in zona libera sopra la superficie
     \draw[->, gray!80!black] (1.46,1.24) -- (1.35,1.88);
-    \node[right] at (0.35,1.98) {\footnotesize \pencilnote{$f(x(t), y(t)) = F(t)$, $f(\gamma(t))$}};
+    \node[right] at (0.35,1.98) {\footnotesize \pencilnote{$z = f(\gamma(t)) = f(x(t), y(t)) =: F(t)$}};
 \end{tikzpicture}
 \end{center}
 
-\pencilnote{$\gamma$ può essere reg. a tratti.}
+\pencilnote{($\gamma$ può essere anche regolare a tratti, spezzando l'integrale sui singoli tratti regolari.)}
 
 \begin{prop}[Es. obbligatorio]
 Se $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$ e aperto e se $\gamma$ e $\psi$ sono 2 curve regolari con sostegno in $A$ t.c. $\gamma \sim \psi$ \pencilnote{($\gamma : [a, b] \to \mathbb{R}^2$, $\psi : [c, d] \to \mathbb{R}^2$)} allora
@@ -102,7 +102,7 @@ $\psi'(t) = \gamma'(g(t)) \cdot g'(t) \implies \vert \psi'(t) \vert = \vert \gam
 
 \subsection{Baricentro di una curva}
 
-\begin{definition}
+\begin{definition}[Baricentro di una curva]
 Sia $\gamma : [a, b] \to \mathbb{R}^2$ regolare e semplice e indichiamo con $\Gamma$ il suo sostegno; si chiama \underline{baricentro di $\Gamma$} è il punto $B = (x_B, y_B)$ dove
 \[
 x_B = \frac{1}{l(\gamma)} \int_\gamma x \, ds, \qquad y_B = \frac{1}{l(\gamma)} \int_\gamma y \, ds

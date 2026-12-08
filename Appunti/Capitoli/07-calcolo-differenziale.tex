@@ -15,7 +15,7 @@ e si denota con uno dei seguenti:
 \[
 D_x f(x_0, y_0), \quad f_x(x_0, y_0), \quad \frac{\partial f}{\partial x}(x_0, y_0)
 \]
-Si chiama \underline{der. parz.} di $f$ rispetto a $y$ nel pto $(x_0, y_0)$ il seguente se $\exists$ finito
+Si chiama \underline{derivata parziale} di $f$ rispetto a $y$ nel pto $(x_0, y_0)$ il seguente se $\exists$ finito
 \[
 \lim_{h \to 0} \frac{f(x_0, y_0 + h) - f(x_0, y_0)}{h}
 \]
@@ -25,13 +25,15 @@ D_y f(x_0, y_0), \quad f_y(x_0, y_0), \quad \frac{\partial f}{\partial y}(x_0, y
 \]
 \end{definition}
 
-$f$ si dice \underline{derivabile in $(x_0, y_0)$} se $\exists$ il vettore
+\begin{definition}[Derivabilità e gradiente]
+La funzione $f$ si dice \underline{derivabile in $(x_0, y_0)$} se esistono (finite) entrambe le derivate parziali $f_x(x_0, y_0)$ e $f_y(x_0, y_0)$; in tal caso, il vettore
 \[
 \nabla f(x_0, y_0) = (f_x(x_0, y_0), f_y(x_0, y_0))
 \]
-\pencilnote{($\nabla$ nabla)} che si chiama \underline{gradiente di $f$ in $(x_0, y_0)$}.
+si chiama \underline{gradiente di $f$ in $(x_0, y_0)$} \pencilnote{($\nabla$: simbolo ``nabla'')}.
 
-$f$ si dice \underline{derivabile in $A$} se $\exists$ il gradiente in ogni pto.
+La funzione $f$ si dice \underline{derivabile in $A$} se è derivabile (ovvero esiste il gradiente) in ogni punto $(x_0, y_0) \in A$.
+\end{definition}
 
 \begin{example}
 \begin{enumerate}
@@ -148,25 +150,23 @@ Sia $\pi$ il piano generato da $r$ e $t$, ovvero
 \]
 \end{oss}
 
-\begin{definition}
-Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, $A$ aperto, e sia $(x_0, y_0) \in A$.
+\begin{definition}[Differenziabilità]
+Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, con $A \neq \emptyset$, $A$ aperto, e sia $(x_0, y_0) \in A$.
 
-$f$ si dice \underline{differenziabile} in $(x_0, y_0)$ se:
+La funzione $f$ si dice \underline{differenziabile} in $(x_0, y_0)$ se:
 \begin{enumerate}
     \item $f$ è derivabile in $(x_0, y_0)$, cioè $\exists \nabla f(x_0, y_0)$;
-    \item \[
-    \lim_{(h, k) \to (0, 0)} \frac{f(x_0 + h, y_0 + k) - f(x_0, y_0) - f_x(x_0, y_0)\, h - f_y(x_0, y_0)\, k}{\sqrt{h^2 + k^2}} = 0
-    \]
+    \item $\displaystyle \lim_{(h, k) \to (0, 0)} \frac{f(x_0 + h, y_0 + k) - f(x_0, y_0) - f_x(x_0, y_0)\, h - f_y(x_0, y_0)\, k}{\sqrt{h^2 + k^2}} = 0.$
 \end{enumerate}
 \end{definition}
 
-La condizione 2) si può riscrivere in modo equivalente:
+Ponendo $(x, y) = (x_0 + h, y_0 + k)$, la condizione 2) si può riscrivere in modo equivalente:
 \begin{align*}
-&\iff \lim_{(x, y) \to (x_0, y_0)} \frac{f(x, y) - \left( f(x_0, y_0) + f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0) \right)}{\sqrt{(x - x_0)^2 + (y - y_0)^2}} = 0 \quad \text{\pencilnote{(piano $\pi$)}} \\[6pt]
-&\iff \lim_{(x, y) \to (x_0, y_0)} \frac{f(x, y) - \left[ f(x_0, y_0) + \langle \nabla f(x_0, y_0), (x - x_0, y - y_0) \rangle \right]}{\sqrt{(x - x_0)^2 + (y - y_0)^2}} = 0 \\[6pt]
-&\iff f(x, y) - f(x_0, y_0) - \langle \nabla f(x_0, y_0), (x - x_0, y - y_0) \rangle = o\left( \sqrt{(x - x_0)^2 + (y - y_0)^2} \right)
+&\iff \lim_{(x, y) \to (x_0, y_0)} \frac{f(x, y) - \overbrace{\big( f(x_0, y_0) + f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0) \big)}^{\text{\pencilnote{quota $z$ del piano $\pi$ per $(x_0, y_0, f(x_0, y_0))$}}}}{\sqrt{(x - x_0)^2 + (y - y_0)^2}} = 0 \\[6pt]
+&\iff \lim_{(x, y) \to (x_0, y_0)} \frac{f(x, y) - \big[ f(x_0, y_0) + \langle \nabla f(x_0, y_0), (x - x_0, y - y_0) \rangle \big]}{\sqrt{(x - x_0)^2 + (y - y_0)^2}} = 0 \\[6pt]
+&\iff f(x, y) - f(x_0, y_0) - \langle \nabla f(x_0, y_0), (x - x_0, y - y_0) \rangle = o\Big( \sqrt{(x - x_0)^2 + (y - y_0)^2} \Big) \quad \text{per } (x, y) \to (x_0, y_0)
 \end{align*}
-\pencilnote{$\implies f(x, y) = f(x_0, y_0) + \langle \nabla f(x_0, y_0), (x - x_0, y - y_0) \rangle + o\left( \sqrt{(x - x_0)^2 + (y - y_0)^2} \right)$, cioè
+\pencilnote{$\implies f(x, y) = f(x_0, y_0) + \langle \nabla f(x_0, y_0), (x - x_0, y - y_0) \rangle + o\big( \sqrt{(x - x_0)^2 + (y - y_0)^2} \big)$, dove
 $\pi : z = f(x_0, y_0) + f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$.}
 
 \begin{definition}[Piano tangente]
@@ -178,38 +178,38 @@ z = f(x_0, y_0) + f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)
 
 \subsubsection*{Il differenziale}
 
-Per la differenziabilità si ha
+Per la differenziabilità di $f$ in $(x_0, y_0)$ si ha
 \[
-\underbrace{f(x, y) - f(x_0, y_0)}_{\Delta f} = f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0) + o\left( \sqrt{(x - x_0)^2 + (y - y_0)^2} \right)
+\underbrace{f(x, y) - f(x_0, y_0)}_{\Delta f} = f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0) + o\Big( \sqrt{(x - x_0)^2 + (y - y_0)^2} \Big)
 \]
-ovvero, ponendo $x = x_0 + h$, $y = y_0 + k$,
+ovvero, ponendo $x = x_0 + h$ e $y = y_0 + k$,
 \[
-\underbrace{f(x_0 + h, y_0 + k) - f(x_0, y_0)}_{\Delta f(x_0, y_0)} = df(x_0, y_0) + o\left( \sqrt{h^2 + k^2} \right)
+\underbrace{f(x_0 + h, y_0 + k) - f(x_0, y_0)}_{\Delta f(x_0, y_0)} = df(x_0, y_0) + o\Big( \sqrt{h^2 + k^2} \Big) \quad \text{per } (h, k) \to (0, 0),
 \]
 dove
 \[
 df(x_0, y_0) = f_x(x_0, y_0)\, h + f_y(x_0, y_0)\, k
 \]
-è il \underline{differenziale} di $f$ in $(x_0, y_0)$ \pencilnote{(è una funzione lineare $g(h, k) = ah + bk$ di $(h, k)$)}.
+è il \underline{differenziale} di $f$ in $(x_0, y_0)$ \pencilnote{(fissato $(x_0, y_0)$, è un'applicazione lineare $\mathbb{R}^2 \to \mathbb{R}$ negli incrementi $(h, k)$, del tipo $(h, k) \mapsto ah + bk$ con $a, b \in \mathbb{R}$)}.
 
 \begin{example}
 Sia $f(x, y) = x$. Allora $\nabla f(x_0, y_0) = (1, 0)$ $\forall (x_0, y_0) \in \mathbb{R}^2$ e
 \[
 df(x_0, y_0) = h \implies dx = h \quad \text{\pencilnote{(non dipende dal punto)}}
 \]
-Analogamente, se $f(x, y) = y$ allora $dy = k$ \pencilnote{(funzioni proiezione)}.
+Analogamente, se $f(x, y) = y$ allora $\nabla f(x_0, y_0) = (0, 1)$, da cui $dy = k$ \pencilnote{(funzioni proiezione)}.
 
-Allora
+Sostituendo $h = dx$ e $k = dy$, si ottiene
 \[
-\Delta f(x_0, y_0) = f_x(x_0, y_0)\, dx + f_y(x_0, y_0)\, dy + o\left( \sqrt{h^2 + k^2} \right)
+\Delta f(x_0, y_0) = f_x(x_0, y_0)\, dx + f_y(x_0, y_0)\, dy + o\Big( \sqrt{h^2 + k^2} \Big)
 \]
 cioè
 \[
-\Delta f(x_0, y_0) = df(x_0, y_0) + o\left( \sqrt{dx^2 + dy^2} \right)
+\Delta f(x_0, y_0) = df(x_0, y_0) + o\Big( \sqrt{(dx)^2 + (dy)^2} \Big).
 \]
 \end{example}
 
-\pencilnote{($df$, $dx$ e $dy$ sono funzionali lineari: $dx$ e $dy$ sono la base canonica dello spazio duale.)}
+\pencilnote{($df$, $dx$ e $dy$ sono funzionali lineari: $dx$ e $dy$ formano la base canonica dello spazio duale.)}
 
 \subsection{Differenziabilità e continuità}
 
@@ -233,25 +233,29 @@ mentre l'$o(\cdot)$ tende a $0$ per definizione.
 
 \begin{oss}
 \begin{itemize}
-    \item $f$ diff. $\implies$ $f$ der. \quad ($\impliedby$ non vale)
-    \item $f$ diff. $\implies$ $f$ cont. \quad ($\impliedby$ non vale)
-    \item $f$ diff. $\implies$ $\exists \dfrac{\partial f}{\partial v}$ \quad \pencilnote{(?)} \quad ($\impliedby$ non vale)
+    \item $f$ differenziabile $\implies$ $f$ derivabile \quad ($\impliedby$ non vale)
+    \item $f$ differenziabile $\implies$ $f$ continua \quad ($\impliedby$ non vale)
+    \item $f$ differenziabile $\implies$ $\exists \frac{\partial f}{\partial v}$ $\forall v$ versore \quad \pencilnote{(?)} \quad ($\impliedby$ non vale)
 \end{itemize}
 \end{oss}
 
 \subsection{Derivazione delle funzioni composte}
 
-\textbf{Recap:} $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, aperto e $f$ diff. e derivabile in $(x_0, y_0)$.
+\textbf{Recap:} $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, con $A \neq \emptyset$ aperto, $f$ differenziabile (quindi derivabile) in $(x_0, y_0) \in A$. Posto $(h, k) = (x - x_0, y - y_0)$, si ha:
 \[
-\underbrace{df(x_0, y_0)(h, k)}_{\text{\pencilnote{è un'app. lin.}}} : (h, k) \in \mathbb{R}^2 \to f_x(x_0, y_0)\overbrace{dx}^{h} + f_y(x_0, y_0)\overbrace{dy}^{k} = \Delta f(x_0, y_0) + o\left(\sqrt{(x - x_0)^2 + (y - y_0)^2}\right)
+\begin{aligned}
+\underbrace{df(x_0, y_0)}_{\text{\pencilnote{app. lineare}}} : (h, k) \in \mathbb{R}^2 \mapsto \;
+& f_x(x_0, y_0)\overbrace{dx}^{h} + f_y(x_0, y_0)\overbrace{dy}^{k} \\
+&= \Delta f(x_0, y_0) + o\Big(\sqrt{(x - x_0)^2 + (y - y_0)^2}\Big) \quad \text{per } (x, y) \to (x_0, y_0).
+\end{aligned}
 \]
 
-\pencilnote{Si chiamerà ``forma differenziale'' il seguente:
+\pencilnote{Si chiamerà ``forma differenziale'' la seguente espressione:
 \[
-\omega : F_1(x, y)\, dx + F_2(x, y)\, dy
+\omega = F_1(x, y)\, dx + F_2(x, y)\, dy
 \]}
 
-\begin{theorem}[Der. delle funz. composte]
+\begin{theorem}[Derivazione delle funzioni composte]
 Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$ e aperto e sia $\gamma : [a, b] \to A \subseteq \mathbb{R}^2$ e sia $\gamma$ regolare di eq. param. $\gamma(t) = (x(t), y(t))$ e sia $\Gamma$ il suo sostegno ovvero $\gamma([a, b]) = \Gamma \subseteq A$.
 
 Consideriamo $F(t) = f(\gamma(t)) = f(x(t), y(t)) : [a, b] \to \mathbb{R}$.
@@ -265,28 +269,29 @@ Allora se $f$ è differenziabile, si ha che $F$ è derivabile e risulta:
 \begin{proof}
 \[
 \begin{aligned}
-F'(t) &= \lim_{h \to 0} \frac{F(t + h) - F(t)}{h} = \\
-&= \lim_{h \to 0} \frac{\overbrace{f(x(t + h), y(t + h)) - f(x(t), y(t))}^{\Delta f}}{h} = \quad \text{\pencilnote{($(x(t), y(t)) = (x_0, y_0)$)}} \\
-&= \lim_{h \to 0} \frac{f_x(x(t), y(t))\overbrace{(x(t + h) - x(t))}^{\to x'(t)}}{h} + \\
-&\quad + \frac{f_y(x(t), y(t))\overbrace{(y(t + h) - y(t))}^{\to y'(t)}}{h} + \frac{o\left(\sqrt{(x(t + h) - x(t))^2 + (y(t + h) - y(t))^2}\right)}{h} =
+F'(t) &= \lim_{h \to 0} \frac{F(t + h) - F(t)}{h} \\
+&= \lim_{h \to 0} \frac{\overbrace{f(x(t + h), y(t + h)) - f(x(t), y(t))}^{\Delta f}}{h} \qquad \text{\pencilnote{($(x(t), y(t)) = (x_0, y_0)$)}} \\
+&= \lim_{h \to 0} \Bigg[ f_x(x(t), y(t))\overbrace{\frac{x(t + h) - x(t)}{h}}^{\to x'(t)} + f_y(x(t), y(t))\overbrace{\frac{y(t + h) - y(t)}{h}}^{\to y'(t)} \\
+&\qquad\quad + \frac{o\Big(\sqrt{(x(t + h) - x(t))^2 + (y(t + h) - y(t))^2}\Big)}{h} \Bigg]
 \end{aligned}
 \]
-Devo dim. che $\lim_{h \to 0} \frac{o(\sqrt{u})}{h} = 0 \implies$
+Devo dimostrare che $\lim_{h \to 0} \frac{o(\sqrt{u})}{h} = 0$ \pencilnote{(posto $u = (x(t + h) - x(t))^2 + (y(t + h) - y(t))^2$)}:
 \[
-\implies \lim_{h \to 0} \underbrace{\frac{o(\sqrt{u})}{\sqrt{u}}}_{\text{\pencilnote{$\to 0$ per def. di $o(u)$}}} \cdot \underbrace{\frac{\sqrt{u}}{h}}_{\text{\pencilnote{devo dim. che sia limitata}}}
+\lim_{h \to 0} \frac{o(\sqrt{u})}{h} = \lim_{h \to 0} \underbrace{\frac{o(\sqrt{u})}{\sqrt{u}}}_{\text{\pencilnote{$\to 0$ per def. di $o(\sqrt{u})$}}} \cdot \underbrace{\frac{\sqrt{u}}{h}}_{\text{\pencilnote{devo dim. che sia limitata}}}
 \]
 Si può scrivere:
 \[
-\pm \sqrt{\left(\frac{x(t + h) - x(t)}{h}\right)^2 + \left(\frac{y(t + h) - y(t)}{h}\right)^2} \to \pm \sqrt{x'(t)^2 + y'(t)^2} = \pm \vert \gamma'(t) \vert \implies
+\begin{aligned}
+\frac{\sqrt{u}}{h} &= \pm \sqrt{\left(\frac{x(t + h) - x(t)}{h}\right)^2 + \left(\frac{y(t + h) - y(t)}{h}\right)^2} \xrightarrow{h \to 0} \pm \sqrt{(x'(t))^2 + (y'(t))^2} = \pm |\gamma'(t)| \\
+&\implies \lim_{h \to 0} \underbrace{\frac{o(\sqrt{u})}{\sqrt{u}}}_{\text{infinitesima}} \cdot \underbrace{\frac{\sqrt{u}}{h}}_{\text{limitata}} = 0
+\end{aligned}
 \]
-\[
-\implies \lim_{h \to 0} \underbrace{\frac{o(\sqrt{u})}{\sqrt{u}}}_{\text{inf.}} \cdot \underbrace{\frac{\sqrt{u}}{h}}_{\text{limitata}} = 0
-\]
+Dunque $F'(t) = f_x(x(t), y(t))\, x'(t) + f_y(x(t), y(t))\, y'(t)$.
 \end{proof}
 
 \subsection{Conseguenze e prima interpretazione geometrica del gradiente}
 
-$f$ diff. in $A \subseteq \mathbb{R}^2$, $\vert \nabla f \vert \neq 0$ \pencilnote{(sulla linea di livello)}.
+$f$ diff. in $A \subseteq \mathbb{R}^2$, $\vert \nabla f \vert \neq 0$ \pencilnote{(sulla curva di livello)}.
 
 Considero il paraboloide $z = f(x, y) = x^2 + y^2$, $f$ è diff.
 
@@ -308,7 +313,7 @@ Sia $\{ f(x, y) = c \}$ una linea di livello:
 \[
 F(t) = f(\gamma(t)) = c \to F'(t) = 0 \implies \langle \nabla f(\gamma(t)), \gamma'(t) \rangle = 0
 \]
-Dunque \underline{il gradiente è ortogonale al vett. tang.} \pencilnote{(opp. uno dei due è nullo)}:
+Dunque \underline{il gradiente è ortogonale al vett. tang.} \pencilnote{(oppure uno dei due è nullo)}:
 \[
 \nabla f(\gamma(t)) \perp \gamma'(t)
 \]
@@ -338,26 +343,26 @@ Quindi $\langle \nabla f(x_0, y_0), \gamma'(0) \rangle = \langle \nabla f(x_0, y
 \end{proof}
 
 \begin{oss}
-Dunque:
+Dunque (fissato $(x_0, y_0) \in A$):
 \begin{itemize}
     \item $f \text{ diff.} \underset{\not\Longleftarrow}{\implies} f \text{ cont.}$
     \item $f \text{ diff.} \underset{\not\Longleftarrow}{\implies} f \text{ der.}$
-    \item $f \text{ diff.} \underset{\not\Longleftarrow}{\implies} \exists \frac{\partial f}{\partial v} \quad \forall v$
-    \item $f \text{ diff.} \underset{\not\Longleftarrow}{\implies} \text{form. del gradiente}$
+    \item $f \text{ diff.} \underset{\not\Longleftarrow}{\implies} \exists \frac{\partial f}{\partial v} \quad \forall v \text{ versore}$
+    \item $f \text{ diff.} \underset{\not\Longleftarrow}{\implies} \text{formula del gradiente}$
     \item $f \text{ diff.} \underset{\not\Longleftarrow}{\implies} \exists \text{ piano tangente}$
 \end{itemize}
 \end{oss}
 
-\begin{example*}
+\begin{example}
 \pencilnote{
 \[
 f(x, y) = \begin{cases}
-\frac{x^3 y}{x^4 + y^2} & (x, y) \neq (0, 0) \\
-0 & \text{altrove}
+\frac{x^3 y}{x^4 + y^2} & \text{se } (x, y) \neq (0, 0) \\
+0 & \text{se } (x, y) = (0, 0)
 \end{cases}
 \]
-Dim. che vale f. del grad. ma non è diff.}
-\end{example*}
+Dimostra che in $(0, 0)$ vale la formula del gradiente, ma $f$ non è differenziabile.}
+\end{example}
 
 \subsection{Seconda interpretazione geometrica del gradiente}
 
@@ -383,9 +388,9 @@ Dunque
 \[
 \frac{\partial f}{\partial (-v_g)}(x_0, y_0) \le \frac{\partial f}{\partial v}(x_0, y_0) \le \frac{\partial f}{\partial v_g}(x_0, y_0) \implies
 \]
-$\implies$ \underline{La dir. del gradiente è la dir. di massima pendenza}.
+$\implies$ \underline{La direzione del gradiente è la direzione di massima pendenza}.
 
-\begin{example*}
+\begin{example}
 \pencilnote{
 \[
 f(x, y) = \begin{cases}
@@ -399,7 +404,7 @@ Verifica che se è diff. etc.
     \item $\frac{\partial f}{\partial v}(0, 0) = \lim_{h \to 0} \frac{f(h v_1, h v_2) - f(0, 0)}{h} = \lim_{h \to 0} \frac{h^3 v_1^2 v_2}{h^2 \cdot h} = v_1^2 v_2 \implies f_x(0, 0) = 0 = f_y(0, 0)$ (se $v = (1, 0)$ o $(0, 1)$).
 \end{enumerate}
 Controlla che la f.d.g. non vale $\implies$ non è diff.}
-\end{example*}
+\end{example}
 
 \subsection{Teorema del differenziale totale}
 
@@ -412,7 +417,7 @@ Sia $f$ derivabile in $A$. Sia $(x_0, y_0) \in A$:
 \]
 \end{theorem}
 
-\begin{example*}[Controesempio]
+\begin{example}[Controesempio]
 \pencilnote{
 \[
 f(x, y) = \begin{cases}
@@ -421,7 +426,7 @@ y^2 \cos\frac{x}{y} & \text{se } y \neq 0 \\
 \end{cases}
 \]
 non è $C^1$ ma è diff.}
-\end{example*}
+\end{example}
 
 \subsection{Teorema di differenziabilità diretta}
 
@@ -540,7 +545,7 @@ Poiché $F'$ è sempre $= 0 \implies F(0) = F(1) \implies f(V_0) = f(V_1)$, cio�
 Ma se con l'Hp che $V_0$ ha un certo val. di $f \implies V_1$ ha lo stesso val. di $f$. Allora con l'Hp che $V_1$ ha una certa $f \implies V_2$ ha la stessa $f \implies \dots \implies$ anche $V$ ha la stessa $f$.
 \end{proof}
 
-\begin{example*}[Controesempio]
+\begin{example}[Controesempio]
 \[
 f(x, y) = \operatorname{arctg} \frac{x}{y} + \operatorname{arctg} \frac{y}{x}
 \]
@@ -558,7 +563,7 @@ f(x, y) = \operatorname{arctg} \frac{x}{y} + \operatorname{arctg} \frac{y}{x}
 A = A_1 \cup A_2 \cup A_3 \cup A_4 \implies \text{sconnesso}
 \]
 $\implies$ non si applica il teorema, anche se $\nabla f(x, y) = (0, 0)$.
-\end{example*}
+\end{example}
 
 \begin{theorem}[Teo di Lagrange]
 Sia $f \in C^1(A)$, $A \subseteq \mathbb{R}^2$, $A \neq \emptyset$, aperto.
@@ -690,36 +695,40 @@ f_y(x_0, y_0) = 0
 \]
 \end{theorem}
 
-\begin{example*}[Controesempio]
+\begin{example}[Controesempio]
 \[
 f(x, y) = x^2 - y^2
 \]
-Troviamo i pti critici:
+Troviamo i punti critici:
 \[
-\nabla f(x, y) = 0 \iff \begin{cases} f_x = 0 \\ f_y = 0 \end{cases} \iff \begin{cases} 2x = 0 \\ -2y = 0 \end{cases} \to (0, 0)
+\nabla f(x, y) = (0, 0) \iff \begin{cases} f_x = 0 \\ f_y = 0 \end{cases} \iff \begin{cases} 2x = 0 \\ -2y = 0 \end{cases} \iff (x, y) = (0, 0).
 \]
-È un estremo rel.?
+È un estremo relativo?
 \[
-\Delta f(0, 0) = \underbrace{x^2 - y^2}_{f} - \underbrace{0}_{f(0, 0)} = x^2 - y^2 \ge 0 \implies y^2 \le x^2 \implies |y| \le |x|
+\Delta f(0, 0) = \underbrace{x^2 - y^2}_{f(x, y)} - \underbrace{0}_{f(0, 0)} = x^2 - y^2,
+\]
+e quindi:
+\[
+\Delta f(0, 0) \ge 0 \iff x^2 - y^2 \ge 0 \iff y^2 \le x^2 \iff |y| \le |x|.
 \]
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
-    \draw[->] (-1.8,0) -- (1.8,0) node[right] {$x$};
-    \draw[->] (0,-1.6) -- (0,1.6) node[above] {$y$};
+    \draw[->] (-1.8,0) -- (1.8,0) node[right] {\footnotesize $x$};
+    \draw[->] (0,-1.6) -- (0,1.6) node[above] {\footnotesize $y$};
     \draw (-1.4,-1.4) -- (1.4,1.4);
     \draw (-1.4,1.4) -- (1.4,-1.4);
-    \draw[dashed] (0,0) circle (0.45);
-    \node[above right] at (0.3,0.3) {\footnotesize $I_\delta$};
-    \node at (1.1,0.35) {\footnotesize $+$};
-    \node at (-1.1,0.35) {\footnotesize $+$};
-    \node at (0.35,1.1) {\footnotesize $-$};
-    \node at (0.35,-1.1) {\footnotesize $-$};
+    \draw[dashed] (0,0) circle (0.5);
+    \node[below right=-1pt] at (0.46,-0.18) {\footnotesize $I_\delta$};
+    \node at (1.15,0.38) {\footnotesize $+$};
+    \node at (-1.15,0.38) {\footnotesize $+$};
+    \node at (0.38,1.15) {\footnotesize $-$};
+    \node at (0.38,-1.15) {\footnotesize $-$};
 \end{tikzpicture}
 \end{center}
-In un qualunque $I_\delta(0, 0)$ non ho segno $\implies (0, 0)$ non è né un max né un min rel.
+In un qualunque intorno $I_\delta(0, 0)$ la funzione $\Delta f(0, 0)$ non ha segno costante $\implies (0, 0)$ non è né un massimo né un minimo relativo.
 
-\pencilnote{(Blocco 1 comp.: per $f(x, 0) \to f(x) = x^2 \implies (0, 0)$ è minimo rel.; per $f(0, y) \to f(y) = -y^2 \implies (0, 0)$ è max rel. Assurdo.)}
-\end{example*}
+\pencilnote{(Bloccando una componente: lungo l'asse $x$ si ha $f(x, 0) = x^2 \implies x = 0$ è minimo relativo; lungo l'asse $y$ si ha $f(0, y) = -y^2 \implies y = 0$ è massimo relativo. Assurdo se $(0, 0)$ fosse un estremo relativo di $f$.)}
+\end{example}
 
 \begin{esercizio}[EXE in $\mathbb{R}$]
 $f(x) : [a, b] \to \mathbb{R}$ deriv. in $[a, b]$:
@@ -909,7 +918,7 @@ Ovvero $f \in C^2 \implies D^2 f$ simmetrica! \quad ($\centernot\impliedby$)
 \underline{Non} è vero che se le miste coincidono allora $f_{xy}$ e $f_{yx}$ sono continue.
 \end{oss}
 
-\begin{example*}[Controesempio]
+\begin{example}[Controesempio]
 \[
 f(x, y) = \begin{cases}
 \dfrac{x^3 y - x y^3}{x^2 + y^2} & \text{se } (x, y) \neq (0, 0) \\
@@ -920,7 +929,7 @@ Provare che:
 \begin{itemize}
     \item $f$ è derivabile 2 volte in $(0, 0)$ e che $f_{xy}(0, 0) \neq f_{yx}(0, 0)$ e $f_{xy}$ e $f_{yx}$ non sono continue.
 \end{itemize}
-\end{example*}
+\end{example}
 
 \subsubsection*{Conseguenze}
 
@@ -933,32 +942,35 @@ in $\mathbb{R}^3$: $F(x, y, z) = (F_1(x, y, z), F_2(x, y, z), F_3(x, y, z))$.
 \begin{itemize}
     \item La \underline{divergenza} è per definizione:
     \[
-    \underbrace{\operatorname{div} F(x, y, z)}_{\text{è uno scalare}} = \frac{\partial F_1}{\partial x}(x, y, z) + \frac{\partial F_2}{\partial y}(x, y, z) + \frac{\partial F_3}{\partial z}(x, y, z) \qquad (\nabla \cdot F)
+    \underbrace{\operatorname{div} F}_{\text{scalare}} = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z} \qquad \text{\pencilnote{($\nabla \cdot F$)}}
     \]
-    \pencilnote{(confezionata nell'Hp che $F_i$ siano derivabili)}
+    \pencilnote{(definita nell'ipotesi che le componenti $F_i$ siano derivabili)}
 
     Nel caso di $n$ variabili:
     \[
     \operatorname{div} F = \sum_{k=1}^n \frac{\partial F_k}{\partial x_k} = \frac{\partial F_1}{\partial x_1} + \frac{\partial F_2}{\partial x_2} + \dots + \frac{\partial F_n}{\partial x_n}
     \]
 
-    \item Il \underline{rotore} è per def.:
+    \item Il \underline{rotore} è per definizione:
     \[
-    \underbrace{\operatorname{rot} F}_{\text{è un vettore}} = \begin{vmatrix}
-    \mathbf{i} & \mathbf{j} & \mathbf{k} \\
-    \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\
+    \begin{aligned}
+    \underbrace{\operatorname{rot} F}_{\text{vettore}} &= \begin{vmatrix}
+    \mathbf{i} & \mathbf{j} & \mathbf{k} \\[3pt]
+    \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\[6pt]
     F_1 & F_2 & F_3
-    \end{vmatrix} = \left( \frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z}, \ \frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x}, \ \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} \right)
+    \end{vmatrix} \\[6pt]
+    &= \left( \frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z}, \ \frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x}, \ \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} \right)
+    \end{aligned}
     \]
 \end{itemize}
 
-\begin{prop*}[Conseguenza di Schwarz]
+\begin{prop}[Conseguenza di Schwarz]
 Come conseguenza di Schwarz, otteniamo: sia $f \in C^2(A)$, $A \subseteq \mathbb{R}^3$, aperto, $A \neq \emptyset$.
 \begin{enumerate}
     \item $\operatorname{rot}(\nabla f) = 0 \quad (\text{I})$
     \item $\operatorname{div}(\operatorname{rot} F) = 0 \quad (\text{II}) \quad \text{\pencilnote{($F \in C^2$)}}$
 \end{enumerate}
-\end{prop*}
+\end{prop}
 
 \begin{proof}
 \begin{align*}
@@ -1417,15 +1429,16 @@ Mi metto sulla bisettrice $\implies (x - y)^2 = 0 \implies y^3 \ge 0 \implies$ i
 \subsection{Teorema del Dini (o delle funzioni implicite)}
 
 \begin{example}[ES 1]
-Considero $F(x, y) = 0$, ovvero $x^2 + y^2 = 0$.
+Considero $F(x, y) = x^2 + y^2$ e l'equazione $F(x, y) = 0$, ovvero $x^2 + y^2 = 0$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
-    \draw[->] (-1.5,0) -- (1.8,0) node[right] {$x$};
-    \draw[->] (0,-0.4) -- (0,2.2) node[above] {$z$};
-    \draw[->] (0,0) -- (-0.9,-0.7) node[below left] {$y$};
+    \draw[->] (-1.5,0) -- (1.8,0) node[right] {\footnotesize $x$};
+    \draw[->] (0,-0.4) -- (0,2.2) node[above] {\footnotesize $z$};
+    \draw[->] (0,0) -- (-0.9,-0.7) node[below left] {\footnotesize $y$};
     \draw[thick] (-0.9,1.5) parabola bend (0,0) (0.9,1.5);
     \draw (0,1.5) ellipse (0.9 and 0.25);
+    \node[right] at (0.95,1.5) {\footnotesize $z = F(x, y)$};
     \fill (0,0) circle (1.5pt);
 \end{tikzpicture}
 \end{center}
@@ -1433,9 +1446,9 @@ Considero $F(x, y) = 0$, ovvero $x^2 + y^2 = 0$.
 \[
 Z = \{ (x, y) \in \mathbb{R}^2 : F(x, y) = 0 \} = \{ (0, 0) \}
 \]
-Il problema è: $\exists g(x) : Z = \gamma(x) = (x, g(x))$? \pencilnote{($Z$ è il sostegno di una curva cartesiana?)}
+Il problema è: $\exists\, g : I \to \mathbb{R}$ tale che $Z = \gamma(I)$, con $\gamma(x) = (x, g(x))$? \pencilnote{($Z$ è il sostegno di una curva cartesiana?)}
 
-In questo caso, non ha senso porsi questa domanda \pencilnote{(perché ho un solo punto)}.
+In questo caso non ha senso porsi questa domanda \pencilnote{(perché $Z$ è formato da un solo punto)}.
 \end{example}
 
 \begin{example}[ES 2]
@@ -1443,27 +1456,28 @@ $F(x, y) = x^2 - y^2$, \qquad $F(x, y) = 0$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
-    \draw[->] (-1.7,0) -- (1.7,0) node[right] {$x$};
-    \draw[->] (0,-1.5) -- (0,1.5) node[above] {$y$};
+    \draw[->] (-1.7,0) -- (1.7,0) node[right] {\footnotesize $x$};
+    \draw[->] (0,-1.5) -- (0,1.5) node[above] {\footnotesize $y$};
     \draw[thick] (-1.3,-1.3) -- (1.3,1.3) node[right] {\footnotesize $Z$};
     \draw[thick] (-1.3,1.3) -- (1.3,-1.3);
 \end{tikzpicture}
 \end{center}
 
-$Z$ non è un grafico, ma se considero punto per punto (in un intorno) ho un grafico, ma nell'origine no!
+$Z$ non è globalmente un grafico, ma punto per punto (in un opportuno intorno) ottengo un grafico locale — tranne che nell'origine $(0, 0)$.
 
-Cosa li distingue?
+Cosa distingue $(0, 0)$ dagli altri punti di $Z$?
 \end{example}
 
-\begin{example}[ESE 3]
+\begin{example}[ES 3]
 $F(x, y) = x^2 + y^2 - 1$, \qquad $F(x, y) = 0$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
-    \draw[->] (-1.6,0) -- (1.6,0) node[right] {$x$};
-    \draw[->] (0,-1.5) -- (0,1.5) node[above] {$y$};
+    \draw[->] (-1.6,0) -- (1.6,0) node[right] {\footnotesize $x$};
+    \draw[->] (0,-1.5) -- (0,1.5) node[above] {\footnotesize $y$};
     \draw[thick] (0,0) circle (1.0);
-    \node[above right] at (0.72,0.72) {\footnotesize $Z$};
+    \node[above left=-1pt] at (-0.707,0.707) {\footnotesize $Z$};
+    \fill (0.707,0.707) circle (1.4pt) node[above right=-1pt] {\footnotesize $P$};
     \fill (1,0) circle (1.4pt);
     \fill (-1,0) circle (1.4pt);
     \fill (0,1) circle (1.4pt);
@@ -1471,7 +1485,7 @@ $F(x, y) = x^2 + y^2 - 1$, \qquad $F(x, y) = 0$.
 \end{tikzpicture}
 \end{center}
 
-Anche qui $Z$ non è un grafico, ma localmente posso. Ad esempio in $P$ (nel 1° quadrante) potevo vedere il grafico (locale) sia come $g(x)$ che come $g(y)$; qui posso tranne nelle intersezioni con gli assi poiché ``fissata'' una variabile ottengo $2$ valori dell'altra.
+Anche qui $Z$ non è globalmente un grafico, ma localmente posso rappresentarlo come tale. Ad esempio in $P$ (nel 1° quadrante) posso vedere il grafico locale sia come $y = g(x)$ sia come $x = h(y)$; questo vale ovunque tranne che nelle intersezioni con gli assi, dove una delle due esplicitazioni viene meno \pencilnote{(in $(\pm 1, 0)$ non posso scrivere $y = g(x)$ perché, fissata $x$ nell'intorno, ottengo $2$ valori di $y$; analogamente in $(0, \pm 1)$ non posso scrivere $x = h(y)$)}.
 \end{example}
 
 \begin{theorem}[Teorema del Dini (o delle funzioni implicite)]
@@ -1488,7 +1502,7 @@ F(x_0, y_0) = 0 & \text{(ovvia)} \\
 
 Allora $\exists I_\delta(x_0), I_\sigma(y_0)$ t.c. l'insieme
 \[
-Z = \underbrace{\{ (x, y) \in I_\delta(x_0) \times I_\sigma(y_0) : F(x, y) = 0 \}}_{Q}
+Z = \{ (x, y) \in \underbrace{I_\delta(x_0) \times I_\sigma(y_0)}_{Q} : F(x, y) = 0 \}
 \]
 coincide con il grafico di una funzione:
 
@@ -1509,7 +1523,7 @@ coincide con il grafico di una funzione:
     \item Se $F_x(x_0, y_0) \neq 0$ allora $\exists! x = h(y)$ t.c. $F(h(y), y) = 0$ $\forall y \in I_\sigma(y_0) \implies Z$ è il grafico di $h$ nell'intorno.
     \item Se $F_y(x_0, y_0) \neq 0$ allora $\exists! y = g(x)$ t.c. $F(x, g(x)) = 0$ $\forall x \in I_\delta(x_0) \implies Z$ è il grafico di $g$ nell'intorno.
 \end{enumerate}
-\pencilnote{(Es. $F = ax + by + c$, $\nabla F = (a, b)$, se $b = F_y = 0 \implies$ non posso scrivere $y = g(x) = mx + q$. Ogni cosa sai già ma adesso è chiaro.)}
+\pencilnote{(Es. $F(x, y) = ax + by + c$, $\nabla F = (a, b)$: se $b = F_y = 0 \implies$ non posso scrivere $y = g(x) = mx + q$, ma poiché $\nabla F \neq (0, 0)$ ho $a = F_x \neq 0$ e posso scrivere $x = h(y) = -\tfrac{c}{a}$. Tutte cose che sai già, ma adesso è chiaro il perché.)}
 
 $h$ e $g$ si dicono definite ``implicitamente'' da $F(x, y) = 0$ al punto $(x_0, y_0)$, e si dicono \underline{funzioni implicite}.
 

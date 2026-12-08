@@ -55,69 +55,71 @@ Una curva $\varphi : [a, b] \to \mathbb{R}^n$ si dice \underline{semplice} se $\
 Le chiuse possono essere semplici.
 \end{oss}
 
-\begin{definition}
+\begin{definition}[Curva regolare]
 Una curva $\varphi : [a, b] \to \mathbb{R}^n$ si dice \underline{regolare} se:
 \begin{enumerate}
-    \item $\varphi \in C^1([a, b])$
-    \item posto $\varphi'(t) = (x'_1(t), \dots, x'_n(t)) \neq (0, \dots, 0)$ ovvero $\vert \varphi'(t) \vert > 0 \quad \forall t \in ]a, b[$
+    \item $\varphi \in C^1([a, b])$;
+    \item $\varphi'(t) = (x'_1(t), \dots, x'_n(t)) \neq (0, \dots, 0)$, ovvero $|\varphi'(t)| > 0 \quad \forall t \in ]a, b[$.
 \end{enumerate}
 \end{definition}
 
-$\varphi'(t)$ si chiama vettore tangente alla curva ed il versore tangente è:
+\begin{definition}[Vettore e versore tangente]
+Sia $\varphi : [a, b] \to \mathbb{R}^n$ una curva regolare. Il vettore $\varphi'(t)$ si dice \underline{vettore tangente} alla curva in $\varphi(t)$, mentre si definisce \underline{versore tangente} il vettore unitario
 \[
-T(t) = \frac{\varphi'(t)}{\vert \varphi'(t) \vert}
+T(t) = \frac{\varphi'(t)}{|\varphi'(t)|}, \qquad t \in ]a, b[.
 \]
+\end{definition}
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
     \draw[->] (-0.3,0) -- (3.5,0);
     \draw[->] (0,-0.3) -- (0,2.3);
     \draw (0.4,0.4) .. controls (0.9,1.4) and (2.0,1.5) .. (3.0,1.8);
-    \fill (0.4,0.4) circle (1.3pt) node[below right] {\footnotesize $\varphi(a)$};
+    \fill (0.4,0.4) circle (1.3pt) node[right] {\footnotesize $\varphi(a)$};
     \fill (3.0,1.8) circle (1.3pt) node[right] {\footnotesize $\varphi(b)$};
-    \fill (1.45,1.32) circle (1.3pt);
-    \draw[->, thick] (1.45,1.32) -- (2.3,1.65) node[above left] {\footnotesize $\varphi'(t)$};
+    \fill (1.51,1.36) circle (1.3pt);
+    \draw[->, thick] (1.51,1.36) -- (2.41,1.73) node[above] {\footnotesize $\varphi'(t)$};
 \end{tikzpicture}
 \end{center}
 
-\pencilnote{Oss.: posso vedere le funz. come curve $\varphi = (x, f(x))$.}
-
+\begin{oss}
+    Posso vedere le funzioni come curve $\varphi(x) = (x, f(x))$.
+\end{oss}
 \begin{example}[Curve cartesiane]
-Sia $f : [a, b] \to \mathbb{R}$, $f \in C^1([a, b])$.
-
-Si chiama curva cartesiana la seg.:
+Sia $f : [a, b] \to \mathbb{R}$ con $f \in C^1([a, b])$ ($a < b$). Si chiama \underline{curva cartesiana} la curva
 \[
-\varphi : t \in [a, b] \to \varphi(t) = (t, f(t)) \in \mathbb{R}^2
-\]
-\[
+\varphi : [a, b] \to \mathbb{R}^2, \quad t \mapsto \varphi(t) = (t, f(t)),
+\qquad\text{ovvero}\qquad
 \varphi : \begin{cases}
 x = t \\
-y = f(x)
-\end{cases}
+y = f(t)
+\end{cases} \quad t \in [a, b],
 \]
-Osserviamo che il sostegno è il grafico di $f$.
+il cui sostegno coincide con il grafico di $f$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
-    \draw[->] (-0.3,0) -- (3.2,0);
-    \draw[->] (0,-0.3) -- (0,2.2);
-    \draw (0.7,1.2) .. controls (1.2,1.6) and (1.8,0.8) .. (2.4,1.5);
-    \fill (0.7,1.2) circle (1.3pt) node[above] {\footnotesize $f(a)$};
-    \fill (2.4,1.5) circle (1.3pt) node[above] {\footnotesize $f(b)$};
-    \draw[dotted] (0.7,1.2) -- (0.7,0) node[below] {\footnotesize $a$};
-    \draw[dotted] (2.4,1.5) -- (2.4,0) node[below] {\footnotesize $b$};
+    \draw[->] (-0.3,0) -- (3.2,0) node[right] {\footnotesize $x$};
+    \draw[->] (0,-0.3) -- (0,2.2) node[above] {\footnotesize $y$};
+    \draw (0.7,0.9) .. controls (1.2,1.55) and (1.8,0.85) .. (2.4,1.65);
+    \fill (0.7,0.9) circle (1.3pt);
+    \fill (2.4,1.65) circle (1.3pt);
+    \draw[dotted] (0.7,0.9) -- (0.7,0) node[below] {\footnotesize $a$};
+    \draw[dotted] (0.7,0.9) -- (0,0.9) node[left] {\footnotesize $f(a)$};
+    \draw[dotted] (2.4,1.65) -- (2.4,0) node[below] {\footnotesize $b$};
+    \draw[dotted] (2.4,1.65) -- (0,1.65) node[left] {\footnotesize $f(b)$};
 \end{tikzpicture}
 \end{center}
 
-Oss.:
+In particolare, ogni curva cartesiana:
 \begin{enumerate}
-    \item non è chiusa
-    \item è semplice
-    \item è regolare:
+    \item non è chiusa, poiché $\varphi(a) = (a, f(a)) \neq (b, f(b)) = \varphi(b)$;
+    \item è semplice, poiché $t_1 \neq t_2 \implies \varphi(t_1) \neq \varphi(t_2)$;
+    \item è regolare, in quanto
     \[
     \begin{cases}
     \varphi'(t) = (1, f'(t)) \\
-    \vert \varphi'(t) \vert = \sqrt{1 + f'^2(t)} > 0 \quad \forall t \in [a, b]
+    |\varphi'(t)| = \sqrt{1 + (f'(t))^2} \ge 1 > 0 \quad \forall t \in [a, b].
     \end{cases}
     \]
 \end{enumerate}
@@ -381,13 +383,13 @@ Allora $\varphi$ è regolare se
 \end{enumerate}
 \end{prop}
 
-\begin{example*}
+\begin{example}
 \pencilnote{Exe: circonferenza in $[0, 2\pi]$
 
 $\varphi \in C^1([0, 2\pi])$
 
 $\rho' = 0, \ \rho^2 = R^2 \to \vert \varphi'(\theta) \vert^2 = \rho^2 \implies \vert \varphi'(\theta) \vert = \rho \implies$ è regolare}
-\end{example*}
+\end{example}
 
 \begin{example}[Cardioide]
 $\rho(\theta) = a(1 + \cos\theta)$ dove $a > 0$ fissato
@@ -690,42 +692,53 @@ Allora $l(\mathcal{P}) > \sum_{i=1}^{k} \frac{1}{i}$
 \end{center}
 \end{example}
 
-$\gamma : [a, b] \to \mathbb{R}^2$ regolare
+\begin{definition}[Ascissa curvilinea]
+Sia $\gamma : [a, b] \to \mathbb{R}^2$ una curva regolare. Si definisce \underline{ascissa curvilinea} (o \underline{lunghezza d'arco}) la funzione
 \[
-s(t) : t \in [a, b] \to \int_a^t \vert \gamma'(\tau) \vert \, d\tau = s(t) \in [0, l(\gamma)]
+s : [a, b] \to [0, l(\gamma)], \qquad t \mapsto s(t) = \int_a^t |\gamma'(\tau)| \, d\tau
 \]
+\pencilnote{($s$ è un diffeomorfismo tra $]a, b[$ e $]0, l(\gamma)[$).}
+\end{definition}
 
 \begin{center}
 \begin{tikzpicture}[scale=0.95]
     \draw (0,0.2) .. controls (0.9,1.2) and (1.8,0.6) .. (2.8,1.0);
+    \draw[very thick] (0.68,0.69) .. controls (0.95,0.80) and (1.22,0.82) .. (1.50,0.83);
     \fill (0,0.2) circle (1.2pt) node[below] {\footnotesize $\gamma(a)$};
     \fill (2.8,1.0) circle (1.2pt) node[right] {\footnotesize $\gamma(b)$};
-    \fill (0.65,0.75) circle (1.2pt) node[above left=-1pt] {\footnotesize $\gamma(t_1)$};
-    \fill (1.35,0.88) circle (1.2pt) node[above] {\footnotesize $\gamma(t_2)$};
-    \draw[thick] (0.65,0.75) .. controls (0.9,0.88) and (1.15,0.9) .. (1.35,0.88);
-    \node[below right] at (0.85,0.65) {\footnotesize $s(t_2) - s(t_1)$};
+    \fill (0.68,0.69) circle (1.3pt) node[above left=-1pt] {\footnotesize $\gamma(t_1)$};
+    \fill (1.50,0.83) circle (1.3pt) node[above] {\footnotesize $\gamma(t_2)$};
+    \node[below right] at (0.95,0.68) {\footnotesize $s(t_2) - s(t_1)$};
 \end{tikzpicture}
 \end{center}
 
+La funzione $s$ gode delle seguenti proprietà:
 \begin{enumerate}
-    \item $s(t) : [a, b] \to [0, l(\gamma)]$ \pencilnote{($c = 0, \ d = l(\gamma)$)}
-    \item $s(t) \in C^1([a, b])$ e $s'(t) = \vert \gamma'(t) \vert$ \pencilnote{(teo fond. c. int.)}
-    \item $s'(t) \neq 0 \quad t \in ]a, b[$ \pencilnote{($\leftarrow$ per regolarità)}
+    \item $s : [a, b] \to [0, l(\gamma)]$ è ben definita e suriettiva \pencilnote{($c = 0, \ d = l(\gamma)$)};
+    \item $s \in C^1([a, b])$ e $s'(t) = |\gamma'(t)| \quad \forall t \in [a, b]$ \pencilnote{(teo. fond. del calcolo integrale)};
+    \item $s'(t) > 0 \quad \forall t \in ]a, b[$ \pencilnote{($\leftarrow$ per regolarità)}.
 \end{enumerate}
 
-\underline{Definisco} $\psi : [0, l(\gamma)] \to \mathbb{R}^2$, $\psi(\tau) = \gamma(s^{-1}(\tau))$
-
-Per costruzione $\gamma \sim \psi$
-
-$s$ si chiama \underline{ascissa curvilinea} o \underline{lunghezza d'arco} \pencilnote{(è un diffeomorfismo)}.
+\underline{Definisco} la riparametrizzazione $\psi : [0, l(\gamma)] \to \mathbb{R}^2$ mediante
 \[
-\psi'(\tau) = \gamma'(s^{-1}(\tau)) \cdot \frac{1}{s'(s^{-1}(\tau))} = \frac{\gamma'(s^{-1}(\tau))}{\vert \gamma'(s^{-1}(\tau)) \vert} \quad \text{\pencilnote{è un versore}}
+\psi(\tau) = \gamma(s^{-1}(\tau)), \qquad \tau \in [0, l(\gamma)].
 \]
-Posso dire che $\underbrace{\vert \gamma'(t) \vert}_{\frac{ds}{dt}} \, dt = ds$
-
+Per costruzione $\gamma \sim \psi$, e derivando si ottiene:
+\[
+\psi'(\tau) = \gamma'(s^{-1}(\tau)) \cdot \frac{1}{s'(s^{-1}(\tau))} = \frac{\gamma'(s^{-1}(\tau))}{|\gamma'(s^{-1}(\tau))|} \qquad \text{\pencilnote{(è un versore: $|\psi'(\tau)| = 1$)}}
+\]
+In forma differenziale, posso dire che:
+\[
+\underbrace{|\gamma'(t)|}_{\frac{ds}{dt}} \, dt = ds
+\]
 \subsection{Versore normale}
 
-Vers. tang. ruotato di $\frac{\pi}{2}$ in verso \underline{orario}.
+\begin{definition}[Versore normale]
+Sia $\gamma : [a, b] \to \mathbb{R}^2$, $\gamma(t) = (x(t), y(t))$, una curva regolare. Si definisce \underline{versore normale} $N(t)$ il versore tangente $T(t)$ ruotato di $\frac{\pi}{2}$ in verso \underline{orario}:
+\[
+N(t) = \frac{(y'(t), -x'(t))}{|\gamma'(t)|} = \frac{(y'(t), -x'(t))}{\sqrt{(x'(t))^2 + (y'(t))^2}}, \qquad t \in ]a, b[.
+\]
+\end{definition}
 
 \underline{Per le superfici lo prendiamo che punta verso ``fuori''}.
 
@@ -733,19 +746,17 @@ Vers. tang. ruotato di $\frac{\pi}{2}$ in verso \underline{orario}.
 \begin{tikzpicture}[scale=0.9]
     % Curva con versore tangente e normale
     \draw (0,0.4) .. controls (0.8,1.1) and (1.6,0.9) .. (2.4,0.4);
-    \coordinate (P) at (1.35,0.88);
+    \coordinate (P) at (1.35,0.834);
     \fill (P) circle (1.2pt);
-    \draw[->, thick] (P) -- (2.15,0.62);
-    \draw[->, thick] (P) -- (1.09,0.08);
+    \draw[->, thick] (P) -- (2.19,0.705) node[above right=-1pt] {\footnotesize $T(t)$};
+    \draw[->, thick] (P) -- (1.221,-0.006) node[right] {\footnotesize $N(t)$};
+    \draw[gray!80!black] (1.488,0.813) -- (1.470,0.695) -- (1.332,0.716);
 
     % Superficie A con normale esterna
-    \begin{scope}[xshift=4.5cm, yshift=0.1cm]
-        \filldraw[fill=gray!20, draw=black] plot[smooth cycle, tension=0.8] coordinates {(0.2,0.3) (1.2,0.1) (1.7,0.7) (1.1,1.3) (0.3,1.0)};
+    \begin{scope}[xshift=4.6cm, yshift=0.1cm]
+        \filldraw[fill=gray!15, draw=black] plot[smooth cycle, tension=0.8] coordinates {(0.2,0.3) (1.2,0.1) (1.7,0.7) (1.1,1.3) (0.3,1.0)};
         \node at (0.95,0.7) {\footnotesize $A$};
-        \draw[->, thick] (1.55,0.95) -- (2.1,1.35);
+        \draw[->, thick] (1.54,0.94) -- (2.06,1.32) node[above right=-1pt] {\footnotesize $N$};
     \end{scope}
 \end{tikzpicture}
 \end{center}
-\[
-N(t) = \frac{(y'(t), -x'(t))}{\sqrt{x'(t)^2 + y'(t)^2}}
-\]
