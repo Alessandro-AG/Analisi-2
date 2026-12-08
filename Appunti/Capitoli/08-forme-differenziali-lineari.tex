@@ -328,21 +328,22 @@ $1) \overset{\text{a}}{\implies} 2) \overset{\text{b}}{\implies} 3) \overset{\te
     \]
     \begin{center}
     \begin{tikzpicture}[scale=0.95]
-        \draw[dashed] (1.5,1.0) ellipse (1.8 and 1.1);
-        \node[right] at (3.3,1.0) {\footnotesize $A$};
-        \coordinate (X0) at (0.6,0.7);
-        \coordinate (A1) at (1.0,1.2);
-        \coordinate (A2) at (1.5,0.9);
-        \coordinate (X) at (1.9,1.2);
-        \coordinate (XH) at (2.7,1.2);
-        \draw (X0) -- (A1) -- (A2) -- (X);
-        \draw[thick, ->] (X) -- (XH) node[midway, above] {\footnotesize $\varphi$};
-        \fill (X0) circle (1.3pt) node[below] {\footnotesize $x_0$};
-        \fill (X) circle (1.3pt) node[above] {\footnotesize $x$};
-        \fill (XH) circle (1.3pt) node[right] {\footnotesize $x + h e_1$};
-        \node[below right] at (1.1,0.85) {\footnotesize $\gamma_{[x_0, x]}$};
+    \draw[dashed, black!70] (1.5,1.0) ellipse (1.8 and 1.1);
+    \node[right] at (3.3,1.0) {\footnotesize $A$};
+    \coordinate (X0) at (0.6,0.7);
+    \coordinate (A1) at (1.0,1.2);
+    \coordinate (A2) at (1.5,0.9);
+    \coordinate (X)  at (1.9,1.2);
+    \coordinate (XH) at (2.6,1.2);
+    \draw[thick, blue!75!black] (X0) -- (A1) -- (A2) -- (X);
+    \draw[thick, red!75!black, ->] (X) -- (XH) node[midway, above] {\footnotesize $\varphi$};
+    \fill (X0) circle (1.4pt) node[below] {\footnotesize $x_0$};
+    \fill (X)  circle (1.4pt) node[above] {\footnotesize $x$};
+    \fill (XH) circle (1.4pt) node[below] {\footnotesize $x + h e_1$};
+    \node[below right, blue!75!black] at (1.0,0.78) {\footnotesize $\gamma_{[x_0, x]}$};
     \end{tikzpicture}
     \end{center}
+    
     Se scelgo $\gamma_{[x_0, x + h e_1]} = \gamma_{[x_0, x]} \cup \varphi$ con $\varphi$ segmento che congiunge $x$ con $x + h e_1$, allora si ha:
 
     $\implies$ uso additività nel limite $\implies$ rimane solo:
@@ -599,11 +600,17 @@ Se $\displaystyle\oint_{\gamma_0} \omega = 0 \implies \oint_\gamma \omega = 0$.
 \subsection{Forme radiali}
 
 \begin{definition}[Forma radiale]
-Una forma si dice \underline{radiale} se è in questa forma:
+Una forma differenziale $\omega$ su $A \subseteq \mathbb{R}^2 \setminus \{(0, 0)\}$ aperto si dice \underline{radiale} se si scrive come:
 \[
 \omega = \frac{x}{r} \varphi(r)\, dx + \frac{y}{r} \varphi(r)\, dy, \qquad r = \sqrt{x^2 + y^2}
 \]
-\pencilnote{($dr = \dfrac{x}{r}\, dx + \dfrac{y}{r}\, dy$)}
-
-Posta $\Psi(r) = \displaystyle\int \varphi(r)\, dr \to f(x, y) = \Psi\left(\sqrt{x^2 + y^2}\right)$.
+con $\varphi$ continua \pencilnote{($dr = \dfrac{x}{r}\, dx + \dfrac{y}{r}\, dy \implies \omega = \varphi(r)\, dr$)}.
 \end{definition}
+
+\begin{oss}
+Ogni forma radiale è \underline{esatta} \pencilnote{(anche se $\mathbb{R}^2 \setminus \{(0, 0)\}$ non è semplicemente connesso)}: infatti, detta $\Psi(r)$ una primitiva di $\varphi(r)$ (cioè $\Psi'(r) = \varphi(r)$), una primitiva di $\omega$ è
+\[
+f(x, y) = \Psi\left(\sqrt{x^2 + y^2}\right)
+\]
+\pencilnote{(negli esercizi compare spesso come $g(r)(x\, dx + y\, dy) \implies$ basta porre $\varphi(r) = r\, g(r)$)}.
+\end{oss}
