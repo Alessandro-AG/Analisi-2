@@ -67,7 +67,7 @@ La risposta sta nel lavorare con insiemi del piano di un tipo particolare, che p
     \end{enumerate}
 \end{definition}
 
-\begin{lemma*}[senza dimostrazione]
+\begin{lemma*}[s. d.]
     Sia $D$ un dominio normale. Allora esiste una partizione di $D$ in domini normali (fitta quanto si vuole).
 \end{lemma*}
 
@@ -166,7 +166,7 @@ Per il lemma, $A$ e $B$ sono \textbf{separati}.
 
 \subsection{Formule di riduzione}
 
-\begin{theorem*}[Formule di riduzione (senza dimostrazione)]
+\begin{theorem*}[Formule di riduzione (s. d.)]
     Sia $D$ normale e sia $f \colon D \sube \R^2 \rarr \R$ continua.
 
     Se $D$ è normale rispetto a $x$, ovvero $D = \{ a \le x \le b,\ \alpha(x) \le y \le \beta(x) \}$, risulta
@@ -180,8 +180,41 @@ Per il lemma, $A$ e $B$ sono \textbf{separati}.
     \]
 \end{theorem*}
 
-\pencilnote{Fissata una $x$, la zona colorata è un rettangoloide.}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    % Assi cartesiani
+    \draw[->] (0,0) -- (0,2.6) node[above] {\footnotesize $z$};
+    \draw[->] (0,0) -- (3.8,0) node[right] {\footnotesize $y$};
+    \draw[->] (0,0) -- (-1.4,-1.1) node[below left] {\footnotesize $x$};
 
+    % Dominio D sul piano xy
+    \draw[thick] (1.18,-0.17) -- (2.58,-0.17);
+    \draw[thick] (0.40,-0.84) -- (1.60,-0.84);
+    \draw[thick] (1.18,-0.17) .. controls (0.88,-0.32) .. (0.69,-0.50) .. controls (0.52,-0.67) .. (0.40,-0.84);
+    \draw[thick] (2.58,-0.17) .. controls (2.42,-0.33) .. (2.19,-0.50) .. controls (1.92,-0.68) .. (1.60,-0.84);
+    \node at (1.42,-0.68) {\footnotesize $D$};
+
+    % Cilindroide superiore (profilo leggero)
+    \draw[dashed, black!40] (1.18,-0.17) -- (1.18,1.15);
+    \draw[dashed, black!40] (2.58,-0.17) -- (2.58,1.35);
+    \draw[dashed, black!40] (0.40,-0.84) -- (0.40,0.55);
+    \draw[dashed, black!40] (1.60,-0.84) -- (1.60,0.80);
+    \draw[black!45] (1.18,1.15) .. controls (1.65,1.55) and (2.15,1.10) .. (2.58,1.35) node[right, black] {\footnotesize $z = f(x, y)$};
+    \draw[black!45] (0.40,0.55) .. controls (0.80,0.95) and (1.20,0.50) .. (1.60,0.80);
+    \draw[black!40] (1.18,1.15) .. controls (0.88,1.05) .. (0.69,0.95) .. controls (0.52,0.75) .. (0.40,0.55);
+    \draw[black!40] (2.58,1.35) .. controls (2.42,1.30) .. (2.19,1.25) .. controls (1.92,1.02) .. (1.60,0.80);
+
+    % Sezione a x = x_0 fissata (rettangoloide colorato)
+    \fill[blue!18] (0.69,-0.50) -- (2.19,-0.50) -- (2.19,1.25) .. controls (1.70,0.90) and (1.15,1.45) .. (0.69,0.95) -- cycle;
+    \draw[thick, blue!75!black] (0.69,-0.50) -- (2.19,-0.50) -- (2.19,1.25) .. controls (1.70,0.90) and (1.15,1.45) .. (0.69,0.95) -- cycle;
+
+    % Quota x_0 sull'asse x
+    \fill (-0.66,-0.50) circle (1.4pt) node[above left=-1pt] {\footnotesize $x_0$};
+    \draw[dotted] (-0.66,-0.50) -- (0.69,-0.50);
+\end{tikzpicture}
+\end{center}
+
+\pencilnote{Fissata $x = x_0$, la zona colorata è un rettangoloide di area $\displaystyle\int_{\alpha(x_0)}^{\beta(x_0)} f(x_0, y)\,dy$.}
 \begin{esercizio}
     Calcolare
     \[
@@ -399,9 +432,9 @@ D = \bigcup_{i=1}^n D_i, \qquad \text{con } D_i \text{ normali regolari con } \m
 % qui sotto il testo dell'esercizio
 \end{esercizio}
 
-Sia $T$ un dominio regolare e siano $(u, v)$ le sue coordinate.
+Sia $T \subseteq \mathbb{R}^2$ un dominio regolare e siano $(u, v)$ le sue coordinate.
 
-Sia $\Phi : (u, v) \in T \to (x(u, v), y(u, v)) \in \mathbb{R}^2$, dove $x$ e $y$ sono $C^1(T)$ e sia $D = \Phi(T) \subseteq \mathbb{R}^2$ \pencilnote{(Immagine di $\Phi$, la prof l'ha chiamato immagine di $T$)}.
+Sia $\Phi : T \to \mathbb{R}^2$, $(u, v) \mapsto (x(u, v), y(u, v))$, dove $x, y \in C^1(T)$, e sia $D = \Phi(T) \subseteq \mathbb{R}^2$ \pencilnote{(immagine di $T$ tramite $\Phi$, che coincide con $\operatorname{Im}(\Phi)$ poiché $T$ è tutto il dominio)}.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
@@ -412,7 +445,7 @@ Sia $\Phi : (u, v) \in T \to (x(u, v), y(u, v)) \in \mathbb{R}^2$, dove $x$ e $y
         \draw (0.4,0.4) rectangle (1.3,1.2);
         \node at (0.85,0.8) {\footnotesize $T$};
     \end{scope}
-    \draw[->] (-0.1,0.8) -- (0.8,0.8) node[midway, above] {\footnotesize $\Phi$};
+    \draw[->] (-0.15,0.8) -- (0.75,0.8) node[midway, above] {\footnotesize $\Phi$};
     % Piano (x, y)
     \begin{scope}[shift={(1.2,0)}]
         \draw[->] (-0.2,0) -- (1.8,0) node[right] {\footnotesize $x$};
@@ -428,9 +461,9 @@ Poniamo
 \frac{\partial(x, y)}{\partial(u, v)} = \begin{pmatrix}
 \dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v} \\[10pt]
 \dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v}
-\end{pmatrix} \qquad \text{che si chiama \underline{matrice jacobiana}.}
+\end{pmatrix},
 \]
-Il suo determinante si chiama \underline{Jacobiano}. Allora vale il seguente teorema:
+che si chiama \underline{matrice jacobiana}. Il suo determinante si chiama \underline{Jacobiano}. Allora vale il seguente teorema:
 
 \begin{theorem}[Teo (s.d.)]
 Siano $T, D \subseteq \mathbb{R}^2$ tali che $\exists \Phi : T \to D$ (entrambi regolari).
@@ -645,40 +678,41 @@ Ora calcoliamo $\displaystyle\oint_{+\partial D} f(x, y)\, dy$ parametrizzando $
 \end{itemize}
 Sostituendo otteniamo:
 \[
-* = \int_{\gamma_1} f\, dy - \int_{-\gamma_3} f\, dy = \underbrace{\int_c^d \big[ f(\delta(t), t) - f(\gamma(t), t) \big]\, dt}_{\text{II}}
+- = \int_{\gamma_1} f\, dy - \int_{-\gamma_3} f\, dy = \underbrace{\int_c^d \big[ f(\delta(t), t) - f(\gamma(t), t) \big]\, dt}_{\text{II}}
 \]
 Le espressioni I e II risultano uguali.
 
 Dimostriamo la (2):
-Supponiamo $D$ normale rispetto all'asse $x$, ossia
+
+Possiamo guardare $D$ come dominio normale rispetto a $x$:
 \[
-D = \left\{ (x,y) \in \mathbb{R}^2 : a \le x \le b,\ \alpha(x) \le y \le \beta(x) \right\},
+D = \{ (x, y) \in \mathbb{R}^2 : a \le x \le b, \ \alpha(x) \le y \le \beta(x) \}
 \]
-con $\alpha, \beta \in C^1([a,b])$. Applicando la formula di riduzione per gli integrali doppi, si ottiene:
+
+Calcoliamo l'integrale doppio usando le formule di riduzione:
 \[
-\iint_D \frac{\partial f}{\partial y}(x,y) \, dx \, dy 
-= \int_a^b \left[ \int_{\alpha(x)}^{\beta(x)} \frac{\partial f}{\partial y}(x,y) \, dy \right] dx 
-= \int_a^b \big( f(x, \beta(x)) - f(x, \alpha(x)) \big) \, dx = \mathrm{I}
+\iint_D \frac{\partial f}{\partial y}(x, y)\, dx\, dy
+= \int_a^b \left[ \int_{\alpha(x)}^{\beta(x)} \frac{\partial f}{\partial y}(x, y)\, dy \right] dx
+= \underbrace{\int_a^b \big[ f(x, \beta(x)) - f(x, \alpha(x)) \big]\, dx}_{\text{I}}
 \]
-Calcoliamo ora l'integrale curvilineo lungo il bordo orientato positivamente $+\partial D$. Decomponendo $+\partial D$ nei quattro tratti regolari $\gamma_1, \gamma_2, \gamma_3, \gamma_4$ percorsi in senso antiorario (rispettivamente il segmento verticale destro $x=b$, il grafico superiore $y=\beta(x)$ percorso da $b$ ad $a$, il segmento verticale sinistro $x=a$ e il grafico inferiore $y=\alpha(x)$ percorso da $a$ a $b$), abbiamo:
+
+Ora calcoliamo $\displaystyle\oint_{+\partial D} f(x, y)\, dx$ parametrizzando $+\partial D = \gamma_1 \cup \gamma_2 \cup \gamma_3 \cup \gamma_4$ ($\gamma_1, \gamma_3$ tratti verticali e $\gamma_2, \gamma_4$ grafici superiore e inferiore):
 \[
-\mathrm{II} = \oint_{+\partial D} f(x,y) \, dx 
-= \int_{\gamma_1} f \, dx + \int_{\gamma_2} f \, dx + \int_{\gamma_3} f \, dx + \int_{\gamma_4} f \, dx.
+\oint_{+\partial D} f\, dx = \int_{\gamma_1} f\, dx + \int_{\gamma_2} f\, dx + \int_{\gamma_3} f\, dx + \int_{\gamma_4} f\, dx = *
 \]
-Sui tratti verticali $\gamma_1$ e $\gamma_3$ la variabile $x$ è costante, per cui $dx = 0$ e i relativi integrali si annullano. Parametrizzando $-\gamma_2$ e $\gamma_4$ per $t \in [a,b]$ come
+\begin{itemize}
+    \item Su $\gamma_1$ e $\gamma_3$ la variabile $x$ è costante ($x = b$ e $x = a$), quindi $dx = 0$ e $\displaystyle\int_{\gamma_1} f\, dx = \int_{\gamma_3} f\, dx = 0$.
+    \item Parametrizziamo $-\gamma_2$ e $\gamma_4$ (da sinistra verso destra):
+    \[
+    -\gamma_2 : \begin{cases} x = t \\ y = \beta(t) \end{cases} \quad t \in [a, b], \qquad
+    \gamma_4 : \begin{cases} x = t \\ y = \alpha(t) \end{cases} \quad t \in [a, b] \qquad (x'(t) = 1)
+    \]
+\end{itemize}
+Sostituendo otteniamo:
 \[
--\gamma_2 : \begin{cases} x = t \\ y = \beta(t) \end{cases} \quad t \in [a,b], 
-\qquad 
-\gamma_4 : \begin{cases} x = t \\ y = \alpha(t) \end{cases} \quad t \in [a,b],
+* = -\int_{-\gamma_2} f\, dx + \int_{\gamma_4} f\, dx = \underbrace{\int_a^b \big[ -f(t, \beta(t)) + f(t, \alpha(t)) \big]\, dt}_{\text{II}}
 \]
-da cui $x'(t) = 1$, risulta:
-\[
-\oint_{+\partial D} f(x,y) \, dx 
-= -\int_{-\gamma_2} f \, dx + \int_{\gamma_4} f \, dx 
-= \int_a^b \big( -f(t, \beta(t)) + f(t, \alpha(t)) \big) \, dt 
-= -\mathrm{I}.
-\]
-Pertanto $\mathrm{I} = -\mathrm{II}$, ovvero $\iint_D \frac{\partial f}{\partial y}(x,y) \, dx \, dy = -\oint_{+\partial D} f(x,y) \, dx$.
+Le espressioni I e II risultano opposte ($\text{I} = -\text{II}$).
 
 Nel caso generale, sia $D = \displaystyle\bigcup_{i=1}^N D_i$ con ciascun $D_i$ normale regolare rispetto a entrambi gli assi e $\mathring{D}_i \cap \mathring{D}_j = \emptyset$ per $i \neq j$. Allora:
 \[
