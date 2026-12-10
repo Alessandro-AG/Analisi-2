@@ -54,7 +54,7 @@ Se $\gamma$ è una curva \underline{chiusa}, il seg.:
 \]
 \end{definition}
 
-Supponendo $\gamma$ regolare ($|\gamma'(t)| \neq 0$), moltiplico e divido l'integrando per $|\gamma'(t)|$:
+Poichè $\gamma$ è regolare ($|\gamma'(t)| \neq 0$), moltiplico e divido l'integrando per $|\gamma'(t)|$:
 \[
 \int_a^b \left( F_1(\gamma(t)) \frac{x_1'(t)}{|\gamma'(t)|} + \dots + F_n(\gamma(t)) \frac{x_n'(t)}{|\gamma'(t)|} \right) |\gamma'(t)|\, dt
 = \int_a^b \langle F(\gamma(t)), T_\gamma(t) \rangle |\gamma'(t)|\, dt
@@ -146,30 +146,7 @@ Suddivisione delle forme differenziali lineari su un aperto $A$:
 \end{center}
 \end{oss}
 
-\begin{theorem}[Integra. forme esatte]
-Sia $\omega = F_1\, dx_1 + \dots + F_n\, dx_n$ definita in $A \subseteq \mathbb{R}^n$, aperto, $A \neq \emptyset$.
-
-Sia $\gamma$ una curva regolare a tratti con sostegno contenuto in $A$ e siano $P = \gamma(a)$ e $Q = \gamma(b)$ i suoi punti iniziale e finale rispettivamente.
-
-Se $\omega$ è esatta, detta $f$ una primitiva allora:
-\[
-\boxed{\int_\gamma \omega = f(Q) - f(P) = f(\gamma(b)) - f(\gamma(a))}
-\]
-\begin{center}
-\begin{tikzpicture}[scale=0.95]
-    \coordinate (P) at (0,0);
-    \coordinate (Q) at (3.2,0.2);
-    \draw (P) .. controls (0.8,0.9) and (2.2,-0.6) .. (Q);
-    \draw (P) .. controls (1.0,-0.8) and (2.4,0.9) .. (Q);
-    \draw (P) .. controls (1.1,0.3) and (2.1,0.35) .. (Q);
-    \draw (P) .. controls (0.9,-0.3) and (2.3,-0.25) .. (Q);
-    \fill (P) circle (1.5pt) node[left] {\footnotesize $P$};
-    \fill (Q) circle (1.5pt) node[right] {\footnotesize $Q$};
-\end{tikzpicture}
-\end{center}
-\end{theorem}
-
-\begin{esercizio}[EXE 2 della scorsa]
+\begin{esercizio}[EXE 2 alla pag precedente]
 Calcolare
 \[
 \int_\gamma \underbrace{\frac{xy}{\sqrt{x^2 + y^2}}\, dx - \frac{y}{\sqrt{x^2 + y^2}}\, dy}_{\omega}
@@ -206,45 +183,62 @@ F = \left( \frac{xy}{\sqrt{x^2 + y^2}}, \ -\frac{y}{\sqrt{x^2 + y^2}} \right)
 \]
 \end{esercizio}
 
-\begin{theorem}[Integrale di forme esatte (già scritto)]
-Sia $\omega = F_1\, dx_1 + \dots + F_n\, dx_n$, $F_i : A \subseteq \mathbb{R}^n \to \mathbb{R}$, $A \neq \emptyset$, $A$ aperto.
+\begin{theorem}[Integrale di forme esatte]
+Sia $\omega = F_1\, dx_1 + \dots + F_n\, dx_n$ definita in $A \subseteq \mathbb{R}^n$, aperto, $A \neq \emptyset$.
 
-Assumiamo $\omega$ esatta e sia $f$ una primitiva.
+Sia $\gamma$ una curva regolare a tratti con sostegno contenuto in $A$ e siano $P = \gamma(a)$ e $Q = \gamma(b)$ i suoi punti iniziale e finale rispettivamente.
 
-Se $\gamma : [a, b] \to \mathbb{R}^n$ è una curva regolare a tratti con $\gamma([a, b]) \subseteq A$ allora
+Se $\omega$ è esatta, detta $f$ una primitiva allora:
 \[
-\boxed{\int_\gamma \omega = f(\gamma(b)) - f(\gamma(a)) = f(Q) - f(P)}
+\boxed{\int_\gamma \omega = f(Q) - f(P) = f(\gamma(b)) - f(\gamma(a))}
 \]
-\end{theorem}
-
-\begin{proof}
-Sia $\gamma(t) = (x_1(t), \dots, x_n(t))$, $t \in [a, b]$ regolare.
-
-\pencilnote{(Per curve reg. a tratti: applico sui tratti e poi elido tipo $f(P_2) - f(P_1)$)}
 \begin{center}
-\begin{tikzpicture}[scale=0.85]
-    \coordinate (P0) at (0,0);
-    \coordinate (P1) at (0.8,0.6);
-    \coordinate (P2) at (1.6,0.1);
-    \coordinate (P3) at (2.4,0.7);
-    \draw (P0) -- (P1) -- (P2) -- (P3);
-    \fill (P0) circle (1.3pt) node[below] {\footnotesize $P_0$};
-    \fill (P1) circle (1.3pt) node[above] {\footnotesize $P_1$};
-    \fill (P2) circle (1.3pt) node[below] {\footnotesize $P_2$};
-    \fill (P3) circle (1.3pt) node[above] {\footnotesize $P_3$};
+\begin{tikzpicture}[scale=0.95]
+    \coordinate (P) at (0,0);
+    \coordinate (Q) at (3.2,0.2);
+    \draw (P) .. controls (0.8,0.9) and (2.2,-0.6) .. (Q);
+    \draw (P) .. controls (1.0,-0.8) and (2.4,0.9) .. (Q);
+    \draw (P) .. controls (1.1,0.3) and (2.1,0.35) .. (Q);
+    \draw (P) .. controls (0.9,-0.3) and (2.3,-0.25) .. (Q);
+    \fill (P) circle (1.5pt) node[left] {\footnotesize $P$};
+    \fill (Q) circle (1.5pt) node[right] {\footnotesize $Q$};
 \end{tikzpicture}
 \end{center}
+\end{theorem}
 
-\[
-\int_\gamma \omega \underset{\text{def}}{=} \int_a^b \left( F_1(\gamma(t))\, x_1'(t) + F_2(\gamma(t))\, x_2'(t) + \dots + F_n(\gamma(t))\, x_n'(t) \right) dt =
-\]
-$\omega$ esatta $\implies F_1(\gamma(t)) = f_{x_1}(\gamma(t)), \ \dots, \ F_n(\gamma(t)) = f_{x_n}(\gamma(t)) \implies$
-\[
-= \int_a^b \langle \nabla f(\gamma(t)), \gamma'(t) \rangle \, dt \overset{?}{=} \int_a^b \frac{d}{dt} G(t) \, dt = *
-\]
-Pongo $G(t) = f(\gamma(t))$. \pencilnote{Teo di der. funz. comp. ($f$ è diff.?)}
 
-Essendo $f$ una primitiva, per def. essa è $C^1$, quindi per il teo del diff. totale è diff. $\implies * = G(b) - G(a)$.
+\begin{proof}
+Sia $\gamma(t) = (x_1(t), \dots, x_n(t))$, $t \in [a, b]$, una curva regolare.
+\[
+\int_\gamma \omega \underset{\text{def}}{=} \int_a^b \left( F_1(\gamma(t))\, x_1'(t) + F_2(\gamma(t))\, x_2'(t) + \dots + F_n(\gamma(t))\, x_n'(t) \right) dt
+\]
+$\omega$ esatta $\implies \exists\, f \in C^1(A) : F_1(\gamma(t)) = f_{x_1}(\gamma(t)), \ \dots, \ F_n(\gamma(t)) = f_{x_n}(\gamma(t)) \implies$
+\[
+\int_\gamma \omega = \int_a^b \langle \nabla f(\gamma(t)), \gamma'(t) \rangle \, dt \overset{?}{=} \int_a^b \frac{d}{dt} \big[ f(\gamma(t)) \big] \, dt = *
+\]
+Pongo $G(t) = f(\gamma(t))$. \pencilnote{(Teo. di derivazione delle funzioni composte: $f$ è differenziabile?)}
+
+Essendo $f$ una primitiva, per definizione $f \in C^1(A)$, quindi per il teorema del differenziale totale $f$ è differenziabile. Pertanto $G$ è derivabile con $G'(t) = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle$ continua su $[a, b]$ \pencilnote{(perché $\nabla f$ e $\gamma'$ sono continue)} $\implies * = G(b) - G(a) = f(\gamma(b)) - f(\gamma(a))$.
+
+\pencilnote{(Per curve regolari a tratti $\gamma = \gamma_1 \cup \dots \cup \gamma_k$: applico il risultato su ogni tratto $\gamma_i$ e sommo i contributi; si elidono così i valori nei vertici intermedi, $[f(P_1) - f(P_0)] + [f(P_2) - f(P_1)] + \dots + [f(P_k) - f(P_{k-1})] = f(P_k) - f(P_0)$.)}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \coordinate (P0) at (0,0);
+    \coordinate (P1) at (0.9,0.65);
+    \coordinate (P2) at (1.8,0.15);
+    \coordinate (P3) at (2.7,0.75);
+    \draw[thick] (P0) .. controls (0.3,0.45) and (0.6,0.6) .. (P1);
+    \draw[thick] (P1) .. controls (1.2,0.55) and (1.5,0.2) .. (P2);
+    \draw[thick] (P2) .. controls (2.1,0.3) and (2.4,0.65) .. (P3);
+    \fill (P0) circle (1.4pt) node[below] {\footnotesize $P_0$};
+    \fill (P1) circle (1.4pt) node[above] {\footnotesize $P_1$};
+    \fill (P2) circle (1.4pt) node[below] {\footnotesize $P_2$};
+    \fill (P3) circle (1.4pt) node[above] {\footnotesize $P_3$};
+    \node[above left=-1pt] at (0.45,0.42) {\footnotesize $\gamma_1$};
+    \node[above right=-1pt] at (1.35,0.42) {\footnotesize $\gamma_2$};
+    \node[below right=-1pt] at (2.25,0.42) {\footnotesize $\gamma_3$};
+\end{tikzpicture}
+\end{center}
 \end{proof}
 
 \begin{esercizio}[EXE]
@@ -429,7 +423,7 @@ Sia $A \subseteq \mathbb{R}^2$, $A \neq \emptyset$ e connesso.
 $A$ si dice \underline{semplicemente connesso} se ogni curva chiusa e semplice con sostegno in $A$, racchiude un insieme che è tutto contenuto in $A$.
 \end{definition}
 
-\begin{theorem}[Rimandato]
+\begin{theorem}[Rimandato a pag.~\pageref{thm:semplicemente_connessi}]
 Sia $\omega \in C^1(A)$, $A \subseteq \mathbb{R}^2$, $A$ sempl. connesso.
 
 Se $\omega$ è chiusa, allora $\omega$ è esatta.
