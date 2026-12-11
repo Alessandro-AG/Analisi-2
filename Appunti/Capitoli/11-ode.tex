@@ -238,6 +238,7 @@ Allora $\forall (x_0, \underline{y}_0) \in [a, b] \times \mathbb{R}^n$, $\exists
 \end{theorem}
 
 \begin{theorem}[Teorema di Peano (s.d.)]
+\pencilnote{(Da controllare)}
 Sia $\underline{f} : [a, b] \times \mathbb{R}^n \to \mathbb{R}^n$ continua in $[a, b] \times \mathbb{R}^n$.
 
 Allora $\forall (x_0, \underline{y}_0) \in [a, b] \times \mathbb{R}^n$, $\exists \underline{y}(x) = (y_1(x), y_2(x), \dots, y_n(x))$ che risolve il problema di Cauchy $(P)$ con $\underline{y} : [a, b] \to \mathbb{R}^n$.
@@ -255,7 +256,7 @@ Allora $\underline{f}$ è \underline{localmente lipschitziana} in $\underline{y}
 \end{prop*}
 
 \begin{proof}
-\pencilnote{Dimostrazione accennata a lezione, qui rielaborata e completata.}
+\pencilnote{Accennata a lezione, qui rielaborata e completata.}
 
 Consideriamo $C \subseteq \mathbb{R}^n$ compatto e convesso, $x \in [a, b]$ e $\underline{y}_1, \underline{y}_2 \in C$.
 
@@ -570,3 +571,263 @@ y_1'(x_0) & y_2'(x_0)
 \]
 poiché $y_1$ e $y_2$ sono linearmente indipendenti. Pertanto (per il teorema di Cramer) il sistema ammette un'unica soluzione $(c_1, c_2) \in \mathbb{R}^2$. Poiché entrambe $v(x)$ e $c_1 y_1(x) + c_2 y_2(x)$ risolvono lo stesso problema di Cauchy, per l'unicità della soluzione si conclude che $v(x) = c_1 y_1(x) + c_2 y_2(x)$.
 \end{proof}
+
+% Lezione dell'11/12/2026
+\subsection{Equazioni lineari complete del II ordine a coefficienti costanti (in forma normale)}
+
+\[
+y'' + a_1 y' + a_0 y = f(x), \qquad a_1, a_0 \in \mathbb{R}
+\]
+L'integrale generale sarà della forma:
+\[
+y_G(x) = \underbrace{y_0(x)}_{\substack{\text{int. gen.} \\ \text{omog.}}} + \underbrace{y_p(x)}_{\substack{\text{int. gen.} \\ \text{part.}}}
+\]
+
+
+\subsubsection*{Omogenee}
+
+\[
+y'' + a_1 y' + a_0 y = 0
+\]
+Provo a cercare $2$ soluzioni lin. ind. provando con le esponenziali:
+\[
+y(x) = e^{\lambda x}, \qquad y'(x) = \lambda e^{\lambda x}, \qquad y''(x) = \lambda^2 e^{\lambda x}.
+\]
+Sostituendo nell'equazione ottengo l'\underline{equazione caratteristica associata}:
+\[
+\lambda^2 + a_1 \lambda + a_0 = 0 \qquad \text{\pencilnote{($\Delta = b^2 - 4ac$: $\Delta > 0,\ \Delta = 0,\ \Delta < 0$)}}
+\]
+
+\begin{itemize}
+    \item \textbf{Caso $\Delta > 0$:} $\exists\, \lambda_1, \lambda_2 \in \mathbb{R}$, $\lambda_1 \neq \lambda_2 \implies y_1(x) = e^{\lambda_1 x}, \ y_2(x) = e^{\lambda_2 x}$.
+    \[
+    \begin{aligned}
+    W(x) = \begin{vmatrix} y_1 & y_2 \\ y_1' & y_2' \end{vmatrix} 
+    &\implies W(0) = \begin{vmatrix} 1 & 1 \\ \lambda_1 & \lambda_2 \end{vmatrix} = \lambda_2 - \lambda_1 \neq 0 \\
+    &\implies W(x) \neq 0 \quad \forall x \implies y_0(x) = c_1 e^{\lambda_1 x} + c_2 e^{\lambda_2 x}
+    \end{aligned}
+    \]
+
+    \item \textbf{Caso $\Delta = 0$:} $\exists\, \lambda_0 \in \mathbb{R} : \underbrace{e^{\lambda_0 x}}_{y_1(x)} \text{ risolve}$. Cerco una seconda soluzione:
+    \[
+    y_2(x) \overset{?}{=} x e^{\lambda_0 x} \implies y_2'(x) = e^{\lambda_0 x} + \lambda_0 x e^{\lambda_0 x}, \qquad y_2''(x) = 2\lambda_0 e^{\lambda_0 x} + \lambda_0^2 x e^{\lambda_0 x}
+    \]
+    Sostituendo nell'equazione \pencilnote{($\lambda_0 = -\tfrac{a_1}{2} \implies 2\lambda_0 + a_1 = 0$)}:
+    \[
+    y_2'' + a_1 y_2' + a_0 y_2 = x e^{\lambda_0 x} \underbrace{(\lambda_0^2 + a_1 \lambda_0 + a_0)}_{= 0} + e^{\lambda_0 x} \underbrace{(2\lambda_0 + a_1)}_{= 0} = 0
+    \]
+    \[
+    \begin{aligned}
+    W(x) = \begin{vmatrix} e^{\lambda_0 x} & x e^{\lambda_0 x} \\ \lambda_0 e^{\lambda_0 x} & e^{\lambda_0 x} + \lambda_0 x e^{\lambda_0 x} \end{vmatrix} 
+    &\implies W(0) = \begin{vmatrix} 1 & 0 \\ \lambda_0 & 1 \end{vmatrix} = 1 \neq 0 \\
+    &\implies W(x) \neq 0 \quad \forall x \implies y_0(x) = c_1 e^{\lambda_0 x} + c_2 x e^{\lambda_0 x}
+    \end{aligned}
+    \]
+    \[
+    \begin{aligned}
+    W(x) = \begin{vmatrix} e^{\lambda_0 x} & x e^{\lambda_0 x} \\ \lambda_0 e^{\lambda_0 x} & e^{\lambda_0 x} + \lambda_0 x e^{\lambda_0 x} \end{vmatrix} 
+    &\implies W(0) = \begin{vmatrix} 1 & 0 \\ \lambda_0 & 1 \end{vmatrix} = 1 \neq 0 \\
+    &\implies W(x) \neq 0 \quad \forall x \implies y_0(x) = c_1 e^{\lambda_0 x} + c_2 x e^{\lambda_0 x}
+    \end{aligned}
+    \]
+
+    \item \textbf{Caso $\Delta < 0$:} $\exists\, \lambda = \alpha \pm i\beta$.
+    \[
+    \begin{aligned}
+    y_1(x) &= e^{\alpha x} \cos(\beta x) \quad \implies \quad y_1'(x) = \alpha e^{\alpha x} \cos(\beta x) - e^{\alpha x} \beta \sin(\beta x) \\
+    y_2(x) &= e^{\alpha x} \sin(\beta x) \quad \implies \quad y_2'(x) = \alpha e^{\alpha x} \sin(\beta x) + e^{\alpha x} \beta \cos(\beta x)
+    \end{aligned}
+    \]
+    \[
+    W(0) = \begin{vmatrix} 1 & 0 \\ \alpha & \beta \end{vmatrix} = \beta \neq 0 \implies W(x) \neq 0 \quad \forall x \implies y_0(x) = e^{\alpha x} \big[ c_1 \cos(\beta x) + c_2 \sin(\beta x) \big]
+    \]
+\end{itemize}
+
+\begin{example}
+$y'' + 2y' + y = 0$
+\[
+\lambda^2 + 2\lambda + 1 = 0 \implies (\lambda + 1)^2 = 0 \implies \lambda = -1
+\]
+\[
+\implies y_0(x) = c_1 e^{-x} + c_2 x e^{-x}
+\]
+\end{example}
+
+\begin{example}
+$y''' + y' = 0$
+\[
+\begin{aligned}
+y' = z &\implies z'' + z = 0 \implies \lambda^2 = -1 \implies \lambda = \pm i \\
+&\implies z(x) = c_1 \cos x + c_2 \sin x = y'(x) \\
+&\implies y(x) = c_1 \int \cos x \, dx + c_2 \int \sin x \, dx \\
+&\phantom{{}\implies y(x)} = c_1 \sin x + c_2 \cos x + c_3 \qquad \text{\pencilnote{(si assorbe il ``$-$'' in $c_2$)}}
+\end{aligned}
+\]
+\end{example}
+
+\begin{example}
+$y'' + 3y' + 2y = 0$
+\[
+\lambda^2 + 3\lambda + 2 = 0 \implies \lambda = -2, \ \lambda = -1
+\]
+\[
+y_0(x) = c_1 e^{-2x} + c_2 e^{-x}
+\]
+\end{example}
+
+\subsubsection*{Complete}
+
+\[
+\begin{aligned}
+& y'' + a_1 y' + a_0 y = \underbrace{f(x)}_{\substack{\text{alcuni tipi} \\ \text{di } f(x)}} \\
+& y_G(x) = \underbrace{y_0(x)}_{\substack{\text{omogenea} \\ \text{associata}}} + y_p(x)
+\end{aligned}
+\]
+
+\textbf{Steps:}
+\begin{enumerate}
+    \item[1°] omogenea associata;
+    \item[2°] vedere com'è fatta $f(x)$;
+    \item[3°] imporre la forma di $y_p(x)$;
+    \item[4°] imporre $y_p$ come soluzione e determinare le costanti.
+\end{enumerate}
+
+
+\textbf{1° caso:} $f(x) = \underbrace{P_n(x)}_{\text{polinomio di ordine } n} e^{\mu x}$
+
+\begin{itemize}
+    \item \textbf{Se $\mu$ non risolve l'eq. caratt.:}
+    \[
+    y_p(x) = Q_n(x) e^{\mu x} \qquad \text{\pencilnote{(dove $Q_n(x)$ è un pol. di ordine $n$ da determinare)}}
+    \]
+    \begin{example}
+    $y'' + 3y' + 2y = e^x \qquad \big(y_0(x) = c_1 e^{-x} + c_2 e^{-2x}\big)$
+    \[
+    \begin{aligned}
+    \mu = 1, \ n = 0 &\implies y_p(x) = A e^x \implies y_p'(x) = A e^x, \quad y_p''(x) = A e^x \\
+    &\overset{\text{sost.}}{\implies} 6A = 1 \implies A = \frac{1}{6} \\
+    &\implies y_G(x) = c_1 e^{-x} + c_2 e^{-2x} + \frac{1}{6} e^x
+    \end{aligned}
+    \]
+    \end{example}
+
+    \item \textbf{Se $\mu$ risolve l'eq. caratt.:}
+    \[
+    y_p(x) = x^h Q_n(x) e^{\mu x} \qquad \text{\pencilnote{($h$ è la molteplicità, $h \in \{1, 2\}$)}}
+    \]
+    \begin{example}
+    $y'' + 3y' + 2y = x e^{-x}$
+    \[
+    \begin{aligned}
+    n = 1, \ \mu = -1 &\implies h = 1 \implies y_p(x) = x^1 (Ax + B) e^{-x} = (Ax^2 + Bx) e^{-x} \\
+    &\implies \begin{cases}
+    y_p'(x) = -e^{-x}(Ax^2 + Bx) + (2Ax + B)e^{-x} \\
+    y_p''(x) = e^{-x}(Ax^2 + Bx) - 2(2Ax + B)e^{-x} + 2A e^{-x}
+    \end{cases} \\
+    &\overset{\text{sost.}}{\implies} y_p'' + 3y_p' + 2y_p = x e^{-x} \implies 2Ax + B + 2A = x \\
+    &\implies \begin{cases} 2A + B = 0 \\ 2A = 1 \end{cases} \implies \begin{cases} B = -1 \\ A = \frac{1}{2} \end{cases} \\
+    &\implies y_G(x) = c_1 e^{-x} + c_2 e^{-2x} + \left[ \frac{1}{2} x^2 - x \right] e^{-x}
+    \end{aligned}
+    \]
+    \end{example}
+\end{itemize}
+
+
+\textbf{2° caso:}
+\[
+\begin{aligned}
+y'' + a_1 y' + a_0 y = f(x) &= P_n(x) e^{\alpha x} \cos(\beta x) + Q_m(x) e^{\alpha x} \sin(\beta x) \\
+&= e^{\alpha x} \big( P_n(x) \cos(\beta x) + Q_m(x) \sin(\beta x) \big)
+\end{aligned}
+\]
+
+\begin{itemize}
+    \item \textbf{Se $\alpha \pm i\beta$ non risolve l'eq. caratt.:}
+    \[
+    y_p(x) = e^{\alpha x} \big[ R_s(x) \cos(\beta x) + T_s(x) \sin(\beta x) \big] \qquad \text{\pencilnote{($s = \max\{n, m\}$ e $R_s, T_s$ sono polinomi di ordine $s$)}}
+    \]
+
+    \item \textbf{Se $\alpha \pm i\beta$ risolve l'eq. caratt.:}
+    \[
+    y_p(x) = x e^{\alpha x} \big[ R_s(x) \cos(\beta x) + T_s(x) \sin(\beta x) \big]
+    \]
+\end{itemize}
+
+\begin{example}
+$y'' + 3y' + 2y = x \sin x \qquad \big(n = 0, \ m = 1, \ \alpha = 0, \ \beta = 1 \implies s = \max\{0, 1\} = 1\big)$
+\[
+\begin{aligned}
+y_p(x) &= (Ax + B) \cos x + (Cx + D) \sin x \\
+y_p'(x) &= -(Ax + B) \sin x + A \cos x + (Cx + D) \cos x + C \sin x \\
+y_p''(x) &= -(Ax + B) \cos x - A \sin x - A \sin x - (Cx + D) \sin x + 2C \cos x
+\end{aligned}
+\]
+\[
+\overset{\text{sostituisco}}{\implies} \begin{cases}
+C - 3A = 1 \\
+A + 3C = 0 \\
+D - 3B + 3C - 2A = 0 \\
+B + 3A + 3D + 2C = 0
+\end{cases}
+\]
+\end{example}
+
+\begin{example}
+$y'' + 3y' + 2y = x e^x + \sin x$
+\[
+\text{Uso la linearità} \implies y_p(x) = \underbrace{y_{p_1}(x)}_{\text{dove ignoro } \sin x} + \underbrace{y_{p_2}(x)}_{\text{dove ignoro } x e^x}
+\]
+\end{example}
+
+\subsubsection{Metodo di Lagrange (metodo della variazione delle costanti)}
+
+Si usa quando gli altri non funzionano.
+
+\begin{example}
+$y'' + y = \log(\cos x)$
+\end{example}
+
+
+\[
+\begin{aligned}
+y_0(x) &= c_1 y_1(x) + c_2 y_2(x) \\
+y_p(x) &= \gamma_1(x) y_1(x) + \gamma_2(x) y_2(x) \\
+y_p'(x) &= \gamma_1'(x) y_1(x) + \gamma_2'(x) y_2(x) + \gamma_1(x) y_1'(x) + \gamma_2(x) y_2'(x)
+\end{aligned}
+\]
+Avendo $2$ incognite ($\gamma_1, \gamma_2$) per $1$ equazione, impongo che la somma con le derivate di $\gamma_1, \gamma_2$ sia nulla \pencilnote{(come se $\gamma_1, \gamma_2$ fossero costanti, così da evitare $\gamma_1'', \gamma_2''$)}:
+\[
+\gamma_1' y_1 + \gamma_2' y_2 = 0 \qquad (\text{I})
+\]
+Allora $y_p'(x) = \gamma_1 y_1' + \gamma_2 y_2'$, da cui:
+\[
+y_p''(x) = \gamma_1' y_1' + \gamma_2' y_2' + \gamma_1 y_1'' + \gamma_2 y_2''
+\]
+Sostituendo $y_p, y_p', y_p''$ nell'equazione completa (in forma normale) $y_p'' + a_1 y_p' + a_0 y_p = f(x)$:
+\[
+\gamma_1' y_1' + \gamma_2' y_2' + \gamma_1 \underbrace{(y_1'' + a_1 y_1' + a_0 y_1)}_{= 0} + \gamma_2 \underbrace{(y_2'' + a_1 y_2' + a_0 y_2)}_{= 0} = f(x) \implies \gamma_1' y_1' + \gamma_2' y_2' = f(x) \qquad (\text{II})
+\]
+Ottengo così il sistema \pencilnote{(sempre risolubile poiché il determinante dei coefficienti è il Wronskiano $W(x) \neq 0$)}:
+\[
+\begin{cases}
+\gamma_1' y_1 + \gamma_2' y_2 = 0 \\
+\gamma_1' y_1' + \gamma_2' y_2' = f(x)
+\end{cases}
+\]
+
+\begin{example}
+$y'' - y = \dfrac{1}{e^x + 1}$
+\[
+\begin{aligned}
+\lambda^2 - 1 = 0 &\implies y_0(x) = c_1 e^x + c_2 e^{-x} \\
+&\implies y_p(x) = \gamma_1(x) e^x + \gamma_2(x) e^{-x} \\
+&\implies \begin{cases}
+\gamma_1' e^x + \gamma_2' e^{-x} = 0 \\
+\gamma_1' e^x - \gamma_2' e^{-x} = \dfrac{1}{e^x + 1}
+\end{cases} \\[6pt]
+&\implies 2 \gamma_1' e^x = \frac{1}{e^x + 1} \\
+&\implies \gamma_1' = \frac{1}{2 e^x (e^x + 1)} \implies \text{integro per fratti semplici} \implies \text{sostituisco}
+\end{aligned}
+\]
+\end{example}
+
