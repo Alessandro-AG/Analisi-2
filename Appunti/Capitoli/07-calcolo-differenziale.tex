@@ -1774,9 +1774,9 @@ Inoltre $\left(-\dfrac{1}{4}, 0\right) \notin C$, $\left(-\dfrac{1}{4}, 0\right)
 \subsection{Estremi vincolati e moltiplicatori di Lagrange}
 
 \begin{definition}
-Sia $(\bar{x}, \bar{y}) \in Z = \{ (x, y) \in A : F(x, y) = 0 \}$, dove $F : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, aperto, $F \in C^1$.
+Sia $(\bar{x}, \bar{y}) \in Z = \{ (x, y) \in A : F(x, y) = 0 \}$, dove $F : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, aperto, $F \in C^1(A)$.
 
-$(\bar{x}, \bar{y})$ si dice \underline{estremo vincolato} per $f : A \to \mathbb{R}$, $f \in C^1(A)$ \pencilnote{(serve dopo)} se $\exists I_\delta(\bar{x}, \bar{y})$ t.c.:
+$(\bar{x}, \bar{y})$ si dice \underline{estremo vincolato} per $f : A \to \mathbb{R}$, $f \in C^1(A)$ \pencilnote{(serve dopo)} se $\exists\, I_\delta(\bar{x}, \bar{y}) :$
 \begin{itemize}
     \item $f(\bar{x}, \bar{y}) \le f(x, y) \quad \forall (x, y) \in I_\delta(\bar{x}, \bar{y}) \cap Z$ \quad (min vincolato)
     \item $f(\bar{x}, \bar{y}) \ge f(x, y) \quad \forall (x, y) \in I_\delta(\bar{x}, \bar{y}) \cap Z$ \quad (max vincolato)
@@ -1792,29 +1792,32 @@ $(\bar{x}, \bar{y})$ si dice \underline{estremo vincolato} per $f : A \to \mathb
     \node[above right] at (2.05,1.65) {\footnotesize $I_\delta$};
 \end{tikzpicture}
 \end{center}
-\pencilnote{OSS: può non essere estremo relativo.}
 \end{definition}
 
+\begin{oss}
+Un estremo vincolato non è necessariamente un estremo relativo.
+\end{oss}
+
 \begin{oss}[Deduzione dei moltiplicatori di Lagrange]
-Sia $f(x, y) : A \to \mathbb{R}$, $f \in C^1(A)$, $\{ F(x, y) = 0 \} = Z$.
+Sia $f : A \to \mathbb{R}$, $f \in C^1(A)$, $Z = \{ (x, y) \in A : F(x, y) = 0 \}$.
 
-Sia $(\bar{x}, \bar{y})$ un estremo vincolato \pencilnote{e che sia regolare} $\implies (\bar{x}, \bar{y}) \in Z$ e $f(x, y) - f(\bar{x}, \bar{y})$ ha segno in $I_\delta \cap Z$.
+Sia $(\bar{x}, \bar{y})$ un estremo vincolato \pencilnote{e che sia regolare, cioè $\nabla F(\bar{x}, \bar{y}) \neq (0, 0)$} $\implies (\bar{x}, \bar{y}) \in Z$ e $f(x, y) - f(\bar{x}, \bar{y})$ ha segno costante in $I_\delta(\bar{x}, \bar{y}) \cap Z$.
 
-$\implies \text{Dini} \implies \exists y = g(x)$ funz. implicita t.c. $F(x, g(x)) = 0$ in $I_\delta(\bar{x})$ \pencilnote{($g(\bar{x}) = \bar{y}$)}.
+Supponendo $F_y(\bar{x}, \bar{y}) \neq 0$ \pencilnote{(altrimenti $F_x(\bar{x}, \bar{y}) \neq 0$ e si esplicita $x = h(y)$)} $\implies \text{Dini} \implies \exists\, y = g(x)$ funz. implicita $: F(x, g(x)) = 0$ in $I_\delta(\bar{x})$ \pencilnote{($g(\bar{x}) = \bar{y}$)}.
 
-$H(x) = f(x, g(x))$ ha in $\bar{x}$ un pto di estremo relativo $\implies H'(\bar{x}) = 0 \to$ Teo der. funz. comp. $\implies$
+$H(x) = f(x, g(x))$ ha in $\bar{x}$ un punto di estremo relativo $\implies H'(\bar{x}) = 0 \to$ Teo. der. funz. comp. $\implies$
 \[
 H'(\bar{x}) = \langle \nabla f(\bar{x}, \bar{y}), (1, g'(\bar{x})) \rangle = 0, \qquad g'(\bar{x}) = -\frac{F_x(\bar{x}, \bar{y})}{F_y(\bar{x}, \bar{y})}
 \]
 \[
-\implies \boxed{f_x(\bar{x}, \bar{y}) \cdot F_y(\bar{x}, \bar{y}) - f_y(\bar{x}, \bar{y}) F_x(\bar{x}, \bar{y}) = 0}
+\implies \boxed{f_x(\bar{x}, \bar{y}) \cdot F_y(\bar{x}, \bar{y}) - f_y(\bar{x}, \bar{y}) \cdot F_x(\bar{x}, \bar{y}) = 0}
 \]
 Ovvero:
 \[
 \begin{vmatrix}
 f_x(\bar{x}, \bar{y}) & f_y(\bar{x}, \bar{y}) \\
 F_x(\bar{x}, \bar{y}) & F_y(\bar{x}, \bar{y})
-\end{vmatrix} = 0 \iff \text{i due gradienti sono lin. dip.} \iff \exists \bar{\lambda} \text{ t.c. } \nabla f(\bar{x}, \bar{y}) = \bar{\lambda} \nabla F(\bar{x}, \bar{y})
+\end{vmatrix} = 0 \iff \text{i due gradienti sono lin. dip.} \overset{\nabla F(\bar{x}, \bar{y}) \neq \mathbf{0}}{\iff} \exists\, \bar{\lambda} \in \mathbb{R} : \nabla f(\bar{x}, \bar{y}) = \bar{\lambda} \nabla F(\bar{x}, \bar{y})
 \]
 \[
 \implies \begin{cases}
@@ -1830,7 +1833,7 @@ Ponendo
 \]
 $\implies (\bar{x}, \bar{y}, \bar{\lambda})$ è punto critico di $\mathcal{L}(x, y, \lambda)$ \pencilnote{(le soluzioni del sistema sono i punti critici di $\mathcal{L}(x, y, \lambda)$)}.
 
-$\mathcal{L}$ è detta \underline{Lagrangiana} \pencilnote{(il sistema è il gradiente di $\mathcal{L}$: $\nabla \mathcal{L}$)}.
+$\mathcal{L}$ è detta \underline{Lagrangiana} \pencilnote{(il sistema corrisponde a $\nabla \mathcal{L}(x, y, \lambda) = \mathbf{0}$)}.
 \end{oss}
 
 \begin{theorem}[Teorema dei moltiplicatori di Lagrange]
@@ -1838,14 +1841,13 @@ Sia $f \in C^1(A)$, $F \in C^1(A)$, $A \subseteq \mathbb{R}^2$, $A$ aperto.
 
 Sia $(\bar{x}, \bar{y})$ un estremo vincolato per $f$ con vincolo $F(x, y) = 0$ e sia regolare.
 
-Allora $\exists \bar{\lambda} \in \mathbb{R} : (\bar{x}, \bar{y}, \bar{\lambda})$ è un punto critico \pencilnote{(vero)} per la funzione $\mathcal{L}(x, y, \lambda)$ e $\lambda$ viene detto \underline{moltiplicatore di Lagrange}.
+Allora $\exists\, \bar{\lambda} \in \mathbb{R} : (\bar{x}, \bar{y}, \bar{\lambda})$ è un punto critico \pencilnote{(vero)} per la funzione $\mathcal{L}(x, y, \lambda)$ e $\bar{\lambda}$ viene detto \underline{moltiplicatore di Lagrange}.
 \end{theorem}
 
 \begin{esercizio}[EXE]
-$F(x, y) = x^2 - xy + y^2 - 1 = 0$, \qquad $f(x, y) = xy$.
+$F(x, y) = x^2 - xy + y^2 - 1 = 0, \qquad f(x, y) = xy$.
 
-Trovare gli estremi vincolati \pencilnote{(è chiuso e compatto, quindi su di esso esiste max e min per Weierstrass; è un'ellisse ruotata)}.
-
+Trovare gli estremi vincolati \pencilnote{($Z$ è chiuso e limitato, quindi compatto: su di esso esistono max e min per Weierstrass; è un'ellisse ruotata)}.
 \[
 \nabla F(x, y) = (0, 0) \iff \begin{cases} F_x = 0 \\ F_y = 0 \end{cases} \iff \begin{cases} 2x - y = 0 \\ -x + 2y = 0 \end{cases} \to (0, 0) \notin Z \implies \text{tutti gli zeri sono regolari.}
 \]
@@ -1866,5 +1868,8 @@ x^2 - xy + y^2 - 1 = 0
 &\left( -\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, -\frac{1}{3} \right)
 \end{aligned}
 \]
-Trovo i valori valutando $f(1, 1)$, $f(-1, -1)$, $f\left(\frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}\right)$ e $f\left(-\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right)$.
+Valutando $f$ nei punti candidati:
+\[
+f(1, 1) = f(-1, -1) = 1 \quad (\text{max}), \qquad f\!\left(\frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}\right) = f\!\left(-\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right) = -\frac{1}{3} \quad (\text{min}).
+\]
 \end{esercizio}
