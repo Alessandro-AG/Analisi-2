@@ -221,9 +221,44 @@ y_n(x_0) = y_{0,n}
 \]
 \end{definition}
 
-\begin{theorem}[Teorema di esistenza e unicità globale per il problema di Cauchy (s.d.)]
-\pencilnote{Rimandato (?) (Lo sapremo il 17/12)}
+\begin{theorem}[Teorema di esistenza e unicità locale per il problema di Cauchy]
+Si consideri il seguente problema di Cauchy:
+\begin{equation*}
+\begin{cases}
+\underline{y}' = \underline{f}(x, \underline{y}) \\
+\underline{y}(x_0) = \underline{y}_0
+\end{cases} \tag{$P$}
+\end{equation*}
+dove $x_0 \in \mathbb{R}$, $\underline{y}_0 \in \mathbb{R}^n$ e $\underline{f} : I \times J \to \mathbb{R}^n$, dove $I$ è un intorno di $x_0$ e $J$ è un intorno di $\underline{y}_0$. In particolare:
+\[
+I = \{ x \in \mathbb{R} : |x - x_0| \le a,\ a > 0 \}, \qquad J = \{ \underline{y} \in \mathbb{R}^n : |\underline{y} - \underline{y}_0| \le b,\ b > 0 \}
+\]
+Per $n = 1$:
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[->] (-0.4,0) -- (3.4,0) node[right] {\footnotesize $x$};
+    \draw[->] (0,-0.4) -- (0,2.6) node[above] {\footnotesize $y$};
+    \draw[thick] (0.9,0.7) rectangle (2.7,1.9);
+    \node at (1.8,1.3) {\footnotesize $I \times J$};
+    \draw (0.9,0.06) -- (0.9,-0.06) node[below] {\footnotesize $x_0 - a$};
+    \draw (1.8,0.06) -- (1.8,-0.06) node[below] {\footnotesize $x_0$};
+    \draw (2.7,0.06) -- (2.7,-0.06) node[below] {\footnotesize $x_0 + a$};
+    \draw (0.06,0.7) -- (-0.06,0.7) node[left] {\footnotesize $y_0 - b$};
+    \draw (0.06,1.3) -- (-0.06,1.3) node[left] {\footnotesize $y_0$};
+    \draw (0.06,1.9) -- (-0.06,1.9) node[left] {\footnotesize $y_0 + b$};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+    \item $\underline{f}$ è continua in $I \times J$;
+    \item sia $\underline{f}$ lipschitziana in $\underline{y} \in J$ uniformemente rispetto a $x \in I$, ovvero:
+    \[
+    \exists L > 0 : \left| \underline{f}(x, \underline{y}_1) - \underline{f}(x, \underline{y}_2) \right| \le L \left| \underline{y}_1 - \underline{y}_2 \right| \qquad \forall x \in I, \quad \forall \underline{y}_1, \underline{y}_2 \in J
+    \]
+\end{itemize}
+Allora $\exists \delta > 0 :$ il problema $(P)$ ha un'unica soluzione definita in $I_\delta = \{ x \in \mathbb{R} : |x - x_0| \le \delta \}$.
+\end{theorem}
 
+\begin{theorem}[Teorema di esistenza e unicità globale per il problema di Cauchy]
 Sia $\underline{f} : [a, b] \times \mathbb{R}^n \to \mathbb{R}^n$:
 \begin{itemize}
     \item sia $\underline{f}$ continua in $[a, b] \times \mathbb{R}^n$;
@@ -235,11 +270,82 @@ Sia $\underline{f} : [a, b] \times \mathbb{R}^n \to \mathbb{R}^n$:
 Allora $\forall (x_0, \underline{y}_0) \in [a, b] \times \mathbb{R}^n$, $\exists! \underline{y}(x) = (y_1(x), y_2(x), \dots, y_n(x))$ che risolve il problema di Cauchy $(P)$ con $\underline{y} : [a, b] \to \mathbb{R}^n$.
 \end{theorem}
 
+\begin{proof}
+\pencilnote{($n = 1$, si dimostra solo l'esistenza)}
+
+\textbf{Step 1 -- Passaggio alla formulazione integrale}
+
+\textbf{Claim:}
+\[
+\exists \text{ soluzione di } \begin{cases} y' = f(x, y) \\ y(x_0) = y_0 \end{cases} \text{ di classe } C^1 \ (y \in C^1) \iff \exists\, y = y(x) \text{ continua in } [a, b] : y(x) = y_0 + \int_{x_0}^x f(t, y(t))\, dt \quad (\text{P.I.})
+\]
+Si dimostra così:
+\begin{itemize}
+    \item[$(\implies)$] $\displaystyle\int_{x_0}^x y'(t)\, dt = \int_{x_0}^x f(t, y(t))\, dt \xrightarrow{\text{T.F.d.C.I.}} y(x) = y_0 + \int_{x_0}^x f(t, y(t))\, dt$
+    \item[$(\Longleftarrow)$] nell'altro verso posso derivare (applicando il T.F.d.C.I.).
+\end{itemize}
+Quindi ora devo dimostrare $\exists$ del problema $(\text{P.I.})$.
+
+\textbf{Step 2 -- Applico: Metodo delle approssimazioni successive (costruzione della successione approssimante)}
+
+Pongo:
+\[
+\begin{aligned}
+y_0(x) &= y_0 \\
+y_1(x) &= y_0 + \int_{x_0}^x f(t, y_0(t))\, dt \\
+&\;\;\vdots \\
+y_n(x) &= y_0 + \int_{x_0}^x f(t, y_{n-1}(t))\, dt
+\end{aligned}
+\qquad x \in [a, b]
+\]
+Chiamo $M = \max_{[a, b]} |f(x, y_0)|$:
+\[
+\begin{aligned}
+|y_1(x) - y_0(x)| &= \left| \int_{x_0}^x f(t, y_0(t))\, dt \right| \le \left| \int_{x_0}^x |f(t, y_0(t))|\, dt \right| \le M |x - x_0| \\
+|y_2(x) - y_1(x)| &\le \left| \int_{x_0}^x |f(t, y_1(t)) - f(t, y_0(t))|\, dt \right| \le L \left| \int_{x_0}^x |y_1(t) - y_0(t)|\, dt \right| \le L M \left| \int_{x_0}^x |t - x_0|\, dt \right| \le L M \frac{|x - x_0|^2}{2}
+\end{aligned}
+\]
+In generale:
+\[
+\underbrace{|y_{n+1}(x) - y_n(x)|}_{|b_n(x)|} \le \frac{M L^n}{(n+1)!} |x - x_0|^{n+1}
+\]
+
+\textbf{Step 3 -- $y_n \xrightarrow{u} y(x)$ sol. di $(\text{P.I.})$}
+
+Mostriamo che la serie $y_0 + \underbrace{\sum_{k=0}^{+\infty} \big(y_{k+1}(x) - y_k(x)\big)}_{\sum_{k=0}^{+\infty} b_k(x)}$ conv. tot.
+
+Se è vero $\implies$ conv. anche unif., ma allora $S_{n-1}(x) \xrightarrow{u} S(x)$:
+\[
+y_0 + S_{n-1}(x) = y_0 + (y_1(x) - y_0) + (y_2(x) - y_1(x)) + \dots + (y_n(x) - y_{n-1}(x)) = y_n(x)
+\]
+Dallo Step 2:
+\[
+|b_n(x)| \le \underbrace{\frac{M L^n (b - a)^{n+1}}{(n+1)!}}_{M_n}
+\]
+$\sum_{n=0}^{+\infty} M_n$ conv. per il crit. della radice $\implies$
+\[
+\begin{aligned}
+&\implies y_n(x) = y_0 + \int_{x_0}^x f(t, y_{n-1}(t))\, dt \\
+&\phantom{{}\implies {}} y_n(x) \xrightarrow{u} y(x) \quad \text{in } [a, b]
+\end{aligned}
+\]
+Per il T.F.d.C.I. $y_n$ è continua $\implies y$ è continua \pencilnote{(Teo. di continuità del limite)}:
+\[
+\implies \boxed{y(x) = y_0 + \int_{x_0}^x f(t, y(t))\, dt}
+\]
+\pencilnote{(Per il teo. di passaggio al limite sotto il segno di integrale: in realtà sto usando che $f(t, y_{n-1}(t))$ conv. u. a $f(t, y(t))$, che è conseguenza di lipschitzianità.)}
+\[
+|f(t, y_{n-1}(t)) - f(t, y(t))| \le L |y_{n-1}(t) - y(t)|
+\]
+Passando al $\sup \implies \lim_{n \to \infty} \sup_{t \in [a, b]} L |y_{n-1}(t) - y(t)| = 0$.
+\end{proof}
+
 \begin{theorem}[Teorema di Peano (s.d.)]
-\pencilnote{(Da controllare)}
 Sia $\underline{f} : [a, b] \times \mathbb{R}^n \to \mathbb{R}^n$ continua in $[a, b] \times \mathbb{R}^n$.
 
-Allora $\forall (x_0, \underline{y}_0) \in [a, b] \times \mathbb{R}^n$, $\exists \underline{y}(x) = (y_1(x), y_2(x), \dots, y_n(x))$ che risolve il problema di Cauchy $(P)$ con $\underline{y} : [a, b] \to \mathbb{R}^n$.
+Allora $\forall (x_0, \underline{y}_0) \in [a, b] \times \mathbb{R}^n$, $\exists \underline{y}(x) = (y_1(x), y_2(x), \dots, y_n(x))$ che risolve il problema di Cauchy $(P)$ localmente (in un intorno di $x_0$).
+
+\pencilnote{(Peano vale nella tesi in cui la soluzione è locale.)}
 \end{theorem}
 
 \begin{prop*}
@@ -613,13 +719,6 @@ Sostituendo nell'equazione ottengo l'\underline{equazione caratteristica associa
     Sostituendo nell'equazione \pencilnote{($\lambda_0 = -\tfrac{a_1}{2} \implies 2\lambda_0 + a_1 = 0$)}:
     \[
     y_2'' + a_1 y_2' + a_0 y_2 = x e^{\lambda_0 x} \underbrace{(\lambda_0^2 + a_1 \lambda_0 + a_0)}_{= 0} + e^{\lambda_0 x} \underbrace{(2\lambda_0 + a_1)}_{= 0} = 0
-    \]
-    \[
-    \begin{aligned}
-    W(x) = \begin{vmatrix} e^{\lambda_0 x} & x e^{\lambda_0 x} \\ \lambda_0 e^{\lambda_0 x} & e^{\lambda_0 x} + \lambda_0 x e^{\lambda_0 x} \end{vmatrix} 
-    &\implies W(0) = \begin{vmatrix} 1 & 0 \\ \lambda_0 & 1 \end{vmatrix} = 1 \neq 0 \\
-    &\implies W(x) \neq 0 \quad \forall x \implies y_0(x) = c_1 e^{\lambda_0 x} + c_2 x e^{\lambda_0 x}
-    \end{aligned}
     \]
     \[
     \begin{aligned}
