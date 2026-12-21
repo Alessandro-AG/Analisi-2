@@ -151,7 +151,7 @@ S(x) = S(a) + \int_a^x G(t) \, dt
 \subsection{Serie di potenze}
 
 \begin{definition}
-Sia $\{a_n\}_{n \in \mathbb{N}_0}$ una successione numerica e sia $x_0 \in \mathbb{R}$. Si chiama \textbf{serie di potenze} di \textbf{punto iniziale} $x_0$ e \textbf{coefficienti} $a_n$ (detti anche termine generale) la seguente serie di funzioni:
+Sia $a_n$ una successione numerica e sia $x_0 \in \mathbb{R}$. Si chiama \textbf{serie di potenze} di \textbf{punto iniziale} $x_0$ e \textbf{coefficienti} $a_n$ (detti anche termine generale) la seguente serie di funzioni:
 \[
 \sum_{n=0}^{+\infty} a_n (x - x_0)^n = a_0 + a_1 (x - x_0) + a_2 (x - x_0)^2 + \dots + a_n (x - x_0)^n + \dots, \quad x \in \mathbb{R}
 \]
@@ -188,7 +188,7 @@ Si chiama \textbf{raggio di convergenza} della serie di potenze il valore
 \end{definition}
 
 \begin{oss}
-Risulta sempre $\rho \ge 0$ (con $\rho \in [0, +\infty]$).
+Risulta sempre $\rho \ge 0$
 \end{oss}
 
 \begin{example}
@@ -201,7 +201,7 @@ Consideriamo la serie geometrica $\sum_{n=0}^{\infty} x^n$.
 
 \subsection{Raggio di convergenza}
 
-\begin{theorem}
+\begin{theorem}[Teorema 1]
 Sia $\sum_{n=0}^{+\infty} a_n x^n$ una serie di potenze. Allora si ha:
 \begin{enumerate}
     \item[(i)] Se esiste $x_1 \neq 0$ tale che $x_1 \in X$ (cioè la serie converge in $x_1$), allora la serie converge \textbf{assolutamente} per ogni $x \in ]-\vert x_1 \vert, \vert x_1 \vert[$ e \textbf{totalmente} in $[-r, r]$ per ogni $0 < r < \vert x_1 \vert$.
@@ -228,7 +228,7 @@ e il secondo membro converge per ogni $x$ con $\vert x \vert < \vert x_1 \vert$ 
 
 Inoltre, fissato $0 < r < \vert x_1 \vert$, per ogni $x \in [-r, r]$ (ossia $\vert x \vert \le r$) si ha
 \[
-\vert a_n x^n \vert \le M \left( \frac{r}{\vert x_1 \vert} \right)^n =: M_n.
+\vert a_n x^n \vert \le M \left( \frac{r}{\vert x_1 \vert} \right)^n = M_n.
 \]
 Poiché $\sum_{n=0}^{+\infty} M_n$ converge essendo una serie geometrica numerica di ragione $\frac{r}{\vert x_1 \vert} < 1$, la serie di potenze converge totalmente in $[-r, r]$.
 
@@ -237,7 +237,7 @@ Poiché $\sum_{n=0}^{+\infty} M_n$ converge essendo una serie geometrica numeric
 Supponiamo, per fissare le idee, $x > 0$ \pencilnote{(il caso $x < 0$ è del tutto analogo)} con $\vert x \vert > \vert x_2 \vert$, e supponiamo \textbf{per assurdo} che la serie converga in $x$. Allora, per il punto (i), la serie dovrebbe convergere in tutto l'intervallo $]-\vert x \vert, \vert x \vert[$. Ma poiché $\vert x_2 \vert < \vert x \vert$, si ha $x_2 \in ]-\vert x \vert, \vert x \vert[$, quindi la serie convergerebbe anche in $x_2$, il che è assurdo.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}[Teorema 2]
 Sia $\sum_{n=0}^{\infty} a_n x^n$ una serie di potenze e sia $\rho$ il suo raggio di convergenza. Allora si ha:
 \begin{enumerate}
     \item[(i)] $\rho = 0 \iff$ la serie converge solo in $x = 0$ \pencilnote{(ovvero $X = \{0\}$)}.
@@ -288,7 +288,7 @@ Applichiamo il criterio della radice alla serie dei moduli $\sum_{n=0}^{+\infty}
 \end{proof}
 
 \begin{theorem}[Criterio di D'Alembert]
-Sia $\sum_{n=0}^{+\infty} a_n x^n$ una serie di potenze (con $a_n \neq 0$ definitivamente). Se esiste
+Sia $\sum_{n=0}^{+\infty} a_n x^n$ una serie di potenze. Se esiste
 \[
 \lim_{n \to +\infty} \left\vert \frac{a_{n+1}}{a_n} \right\vert = \ell,
 \]
@@ -303,9 +303,9 @@ dove si sottintende l'estensione dell'algebra dei limiti (ossia $\rho = +\infty$
 Ovvia, come conseguenza immediata del criterio del rapporto per le serie numeriche applicato alla serie dei moduli (oppure del legame tra criterio del rapporto e della radice).
 \end{proof}
 
-\subsection{Teorema di Abel (S.d.)}
+\subsection{Teorema di Abel}
 
-\begin{theorem}[Teorema di Abel]
+\begin{theorem}[Teorema di Abel (S.d)]
 Sia $\sum_{n=0}^{+\infty} a_n x^n$ una serie di pot. e sia $0 < \rho < +\infty$ il suo raggio di conv. Se la serie conv. in $x = \rho$ (o in $x = -\rho$) allora la serie conv. \underline{uniformemente} in ogni intervallo del tipo $[y, \rho]$ (o $[-\rho, y]$) con $-\rho < y < \rho$.
 
 Se conv. sia in $x = \rho$ che in $x = -\rho$ allora conv. unif. in $[-\rho, \rho]$.
@@ -328,11 +328,10 @@ $\sum_{n=1}^{+\infty} \frac{(x-1)^n}{n^2} \to x - 1 = y \to \sum_{n=1}^{+\infty}
 }
 
 \subsection{Continuità e convergenza totale}
-
 \[
-\sum_{n=0}^{+\infty} a_n x^n \to S(x) \text{ cont. in } ]-\rho, \rho[, \quad \rho > 0
+\sum_{n=0}^{+\infty} a_n x^n \to S(x) \text{ continua in } ]-\rho, \rho[, \quad \rho > 0
 \]
-\pencilnote{(cont. e tot. nel compatto)}.
+\pencilnote{(convergenza totale in ogni compatto di $]-\rho, \rho[$).}
 
 \subsection{Serie derivate}
 
@@ -365,7 +364,7 @@ Ma per il c. di Hadamard $\implies \frac{1}{\rho} = \lim_{n \to +\infty} \sqrt[n
 \]
 è una serie di pot., la uso come ``serie madre'' $\implies \sum_{n=0}^{\infty} a_n x^n$ ha lo stesso raggio di conv. (noto come serie delle der.)
 
-\begin{theorem}[Teo der. per serie verso serie di pot.]
+\begin{theorem}[Teo der. per serie versione serie di pot.]
 Sia $\sum_{n=0}^{\infty} a_n x^n$ una serie di pot. e sia $S(x)$ la sua somma in $]-\rho, \rho[$.
 
 Allora $S(x)$ è derivabile in $]-\rho, \rho[$ e risulta che
@@ -375,7 +374,7 @@ S'(x) = \sum_{n=1}^{+\infty} n a_n x^{n-1} \quad \text{in } ]-\rho, \rho[
 \pencilnote{(itero $\implies S(x) \in C^\infty(]-\rho, \rho[)$)}.
 \end{theorem}
 
-\begin{theorem}[Teo int. per serie verso serie di pot.]
+\begin{theorem}[Teo int. per serie versione serie di pot.]
 Sia $\sum_{n=0}^{\infty} a_n x^n$ con $\rho > 0$ e sia $S(x)$ la sua somma.
 
 Allora
@@ -481,6 +480,7 @@ Cons. il resto di Lagrange di $f$:
 \[
 R_n(x) = \frac{f^{(n+1)}(x_1)}{(n+1)!} (x - x_0)^{n+1}
 \]
+con $x_1$ compreso tra $x_0$ e $x$ \pencilnote{($x_0, x \in ]a, b[ \implies x_1 \in ]a, b[$)}.
 \[
 f(x) = \underbrace{P_n(f, x_0)}_{\text{pol. di Tay.}} + \underbrace{R_n(x)}_{\text{resto}}
 \]
