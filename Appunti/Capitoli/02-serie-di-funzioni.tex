@@ -109,6 +109,10 @@ $$\sum_{n=1}^{\infty} \int_a^b f_n(x) \, dx = \int_a^b \sum_{n=1}^{\infty} f_n(x
 \end{theorem}\begin{proof}
 Consideriamo la successione delle somme parziali degli integrali:
 $$I_n = \sum_{k=1}^{n} \int_a^b f_k(x) \, dx = \int_a^b f_1(x) \, dx + \dots + \int_a^b f_n(x) \, dx = \int_a^b \underbrace{\left[ f_1(x) + \dots + f_n(x) \right]}_{S_n(x)} \, dx.$$
+Per il teorema di passaggio al limite sotto il segno di integrale:
+\[
+\lim_{n \to \infty }I_{n} = \lim_{n \to \infty } \int_{a}^{b} S_{n}(x) \, dx = \int_{a}^{b} \lim_{n \to \infty } S_{n} (x) \, dx = \int_{a}^{b} S(x) \, dx
+\]
 \end{proof}
 
 \subsection{Teorema di derivazione per serie}
