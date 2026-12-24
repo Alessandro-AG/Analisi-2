@@ -1,4 +1,4 @@
-\section{Topologia in \texorpdfstring{$\mathbb{R}^n$ ($\mathbb{R}^2$)}{R n (R 2)}}
+\section{Topologia}
 
 \subsection{Lo spazio \texorpdfstring{$\mathbb{R}^n$}{R n}}
 
@@ -68,7 +68,7 @@ se $v_1 = (x_1, y_1)$, $v_2 = (x_2, y_2)$.
 
 \subsection{Intorni e classificazione dei punti}
 
-\begin{definition}
+\begin{definition}[Intorno sferico]
 Sia $v_0 = (x_0, y_0) \in \mathbb{R}^2$. Si chiama \underline{intorno sferico} di $v_0$ di raggio $\delta > 0$ il seg.:
 \[
 \begin{aligned}
@@ -78,7 +78,6 @@ I_\delta(v_0) &= \{ v \in \mathbb{R}^2, v = (x, y) : \vert v - v_0 \vert < \delt
 \end{aligned}
 \]
 \pencilnote{(senza ``bordo'')}
-\end{definition}
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
@@ -92,13 +91,29 @@ I_\delta(v_0) &= \{ v \in \mathbb{R}^2, v = (x, y) : \vert v - v_0 \vert < \delt
     \node[right] at (2.4,1.6) {\footnotesize \pencilnote{(senza ``bordo'')}};
 \end{tikzpicture}
 \end{center}
-
-\begin{definition}
-Sia $A \subseteq \mathbb{R}^2$, $(x_0, y_0) \in A$. $v_0 = (x_0, y_0)$ si dice \underline{punto interno} per $A$ se
-\[
-\exists I(x_0, y_0) = I(v_0) \subset A
-\]
 \end{definition}
+
+\begin{definition}[Punti interni, esterni e di frontiera]
+\begin{itemize}
+    \item Sia $A \subseteq \mathbb{R}^2$, $(x_0, y_0) \in A$. $v_0 = (x_0, y_0)$ si dice \underline{punto interno} per $A$ se
+    \[
+    \exists I(x_0, y_0) = I(v_0) \subset A
+    \]
+
+    \item Un punto $(x_0, y_0) \in \mathbb{R}^2$ si dice \underline{esterno} ad $A$ se
+    \[
+    \exists I_\delta(x_0, y_0) : I_\delta(x_0, y_0) \cap A = \emptyset
+    \]
+
+    \item $(x_0, y_0) \in \mathbb{R}^2$ si dice \underline{punto di frontiera} per $A$ se non è né interno né esterno ovvero $\forall I_\delta(x_0, y_0)$ si ha
+    \[
+    I_\delta(x_0, y_0) \cap A \neq \emptyset
+    \]
+    \[
+    I_\delta(x_0, y_0) \setminus A \neq \emptyset
+    \]
+    L'ins. di pti di frontiera si indica con \underline{$\partial A$} e si chiama \underline{frontiera}.
+\end{itemize}
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
@@ -121,32 +136,27 @@ Sia $A \subseteq \mathbb{R}^2$, $(x_0, y_0) \in A$. $v_0 = (x_0, y_0)$ si dice \
     \end{scope}
 \end{tikzpicture}
 \end{center}
+\end{definition}
 
-Un punto $(x_0, y_0) \in \mathbb{R}^2$ si dice \underline{esterno} ad $A$ se
-\[
-\exists I_\delta(x_0, y_0) : I_\delta(x_0, y_0) \cap A = \emptyset
-\]
-
+\begin{definition}[Punti isolati e di accumulazione]
 \begin{itemize}
-    \item $(x_0, y_0) \in \mathbb{R}^2$ si dice \underline{punto di frontiera} per $A$ se non è né interno né esterno ovvero $\forall I_\delta(x_0, y_0)$ si ha
-    \[
-    I_\delta(x_0, y_0) \cap A \neq \emptyset
-    \]
-    \[
-    I_\delta(x_0, y_0) \setminus A \neq \emptyset
-    \]
-    L'ins. di pti di frontiera si indica con \underline{$\partial A$} e si chiama \underline{frontiera}.
-
     \item $(x_0, y_0) \in \mathbb{R}^2$ si dice \underline{isolato} se $\exists I_\delta(x_0, y_0)$:
     \[
     I_\delta(x_0, y_0) \cap A = \{ (x_0, y_0) \}
     \]
-    \pencilnote{(i pti di front. non sono mai isolati)}
+    \item Sia $A \subseteq \mathbb{R}^2, A \neq \emptyset$. $(x_0, y_0)$ si dice \underline{punto di accumulazione} per $A$ se $\forall I_\delta(x_0, y_0)$ risulta
+    \[
+    I_\delta(x_0, y_0) \cap A \setminus \{ (x_0, y_0) \} \neq \emptyset
+    \]
+\end{itemize}
+\end{definition}
 
+\begin{definition}[Insiemi aperti e chiusi]
+\begin{itemize}
     \item Un ins. $A \subseteq \mathbb{R}^2, A \neq \emptyset$ si dice \underline{aperto} se tutti i suoi punti sono interni.
+    \pencilnote{(gli aperti non devono contenere i propri ``contorni'')}
 
     \item $C \subseteq \mathbb{R}^2$ si dice \underline{chiuso} se $\mathbb{R}^2 \setminus C$ è aperto.
-    \pencilnote{(gli aperti non devono contenere i propri ``contorni'')}
 \end{itemize}
 
 \begin{center}
@@ -170,13 +180,10 @@ Un punto $(x_0, y_0) \in \mathbb{R}^2$ si dice \underline{esterno} ad $A$ se
     \end{scope}
 \end{tikzpicture}
 \end{center}
+\end{definition}
 
+\begin{definition}[Insiemi limitati e compatti]
 \begin{itemize}
-    \item Sia $A \subseteq \mathbb{R}^2, A \neq \emptyset$. $(x_0, y_0)$ si dice \underline{pto di acc.} per $A$ se $\forall I_\delta(x_0, y_0)$ risulta
-    \[
-    I_\delta(x_0, y_0) \cap A \setminus \{ (x_0, y_0) \} \neq \emptyset
-    \]
-
     \item $A \subseteq \mathbb{R}^2, A \neq \emptyset$ si dice \underline{limitato} se $\exists I_R(v_0)$ tale che
     \[
     A \subset I_R(v_0)
@@ -195,6 +202,7 @@ Un punto $(x_0, y_0) \in \mathbb{R}^2$ si dice \underline{esterno} ad $A$ se
     \draw (-0.8,-0.8) -- (0.7,2.0);
 \end{tikzpicture}
 \end{center}
+\end{definition}
 
 \begin{note*}
 $\mathring{A} =$ \underline{parte interna} di $A$: è il più grande aperto contenuto in $A$.
@@ -229,6 +237,7 @@ E = \{ (x, y) \in \mathbb{R}^2 : \vert y \vert < x, \ x^2 + y^2 \le 3, \ x^2 > y
 \end{center}
 \end{example}
 
+
 \subsection{Insiemi connessi, convessi e stellati}
 
 \begin{definition}
@@ -259,7 +268,7 @@ $A \subseteq \mathbb{R}^2, A \neq \emptyset$ è connesso se lo è $\mathring{A}$
 \begin{definition}
 $A \subseteq \mathbb{R}^2, A \neq \emptyset$ si dice \underline{convesso} se $\forall$ coppia di suoi punti $P, Q \in A$, il seg. che li cong. è contenuto in $A$.
 
-È ovvio che $\text{conv.} \implies \text{conn.}$
+È ovvio che $\text{convesso} \implies \text{connesso}$
 \end{definition}
 
 \begin{definition}

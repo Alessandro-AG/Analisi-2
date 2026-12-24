@@ -36,8 +36,17 @@
 \usepackage{amsmath}
 \let\oldsum\sum
 \let\oldlim\lim
+\let\oldmax\max
+\let\oldmin\min
+\let\oldsup\sup
+\let\oldinf\inf
 \renewcommand{\sum}{\oldsum\limits}
 \renewcommand{\lim}{\oldlim\limits}
+\renewcommand{\max}{\oldmax\limits}
+\renewcommand{\min}{\oldmin\limits}
+\renewcommand{\sup}{\oldsup\limits}
+\renewcommand{\inf}{\oldinf\limits}
+
 
 \renewcommand{\notedate}{%
   Anno Accademico 2026/2027 \\[0.5em]
