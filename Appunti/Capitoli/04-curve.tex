@@ -86,7 +86,7 @@ T(t) = \frac{\varphi'(t)}{|\varphi'(t)|}, \qquad t \in ]a, b[.
     Posso vedere le funzioni come curve $\varphi(x) = (x, f(x))$.
 \end{oss}
 \begin{example}[Curve cartesiane]
-Sia $f : [a, b] \to \mathbb{R}$ con $f \in C^1([a, b])$ ($a < b$). Si chiama \underline{curva cartesiana} la curva
+Sia $f : [a, b] \to \mathbb{R}$ con $f \in C^1([a, b])$. Si chiama \underline{curva cartesiana} la curva
 \[
 \varphi : [a, b] \to \mathbb{R}^2, \quad t \mapsto \varphi(t) = (t, f(t)),
 \qquad\text{ovvero}\qquad
@@ -478,7 +478,7 @@ y = -\sin t
 \end{gather*}
 \pencilnote{(stesso sostegno)}
 
-\subsection{Curve equivalenti e versore tangente}
+\subsection{Curve equivalenti}
 
 \begin{definition}
 Siano $\varphi : [a, b] \to \mathbb{R}^2$ e $\psi : [c, d] \to \mathbb{R}^2$ due curve, esse si dicono \underline{eq.} se esiste $g : [a, b] \to [c, d]$ tale che:
@@ -487,7 +487,7 @@ Siano $\varphi : [a, b] \to \mathbb{R}^2$ e $\psi : [c, d] \to \mathbb{R}^2$ due
     \item $g'(t) \neq 0 \quad \forall t \in ]a, b[$ \pencilnote{($g$ è monotona e invertibile)}
     \item $\varphi(t) = \psi(g(t)) \quad \forall t \in [a, b]$
     
-    $\psi(\tau) = \varphi(g^{-1}(\tau)) \quad \forall \tau \in [c, d]$ dato $g^{-1}$ esiste per (2).
+    $\psi(\tau) = \varphi(g^{-1}(\tau)) \quad \forall \tau \in [c, d]$ dove $g^{-1}$ esiste per (2).
 \end{enumerate}
 $g$ prende il nome di \underline{diffeomorfismo} o \underline{cambiamento ammissibile di parametro} e scriveremo $\varphi \sim \psi$.
 \end{definition}
@@ -668,26 +668,28 @@ g' < 0 \to -\int_d^c \vert \psi'(\tau) \vert \, d\tau = \int_c^d \vert \psi'(\ta
 \[
 f(x) = \begin{cases}
 0 & \text{se } x = 0 \\
-x \sin\left(\frac{\pi}{2x}\right) & 0 < x \le 1
+x \sin\!\left(\frac{\pi}{2x}\right) & \text{se } 0 < x \le 1
 \end{cases}
 \]
-$f : [0, 1] \to \mathbb{R}$, $f \in C^0([0, 1])$ non $C^1$.
+$f : [0, 1] \to \mathbb{R}$, $f \in C^0([0, 1])$, non $C^1$.
 
-$\gamma(t) = (t, f(t))$
+$\gamma(t) = (t, f(t))$, $t \in [0, 1]$ \pencilnote{(non rettificabile)}.
 
-$t_0 = 1 > \dots > t_i = \frac{1}{2i+1} > \dots > t_{k-1} = \frac{1}{2k-1} > t_k = 0$ \pencilnote{($\to$ sfrutto parità di varie $f_i$)}
+$t_0 = 1 > \dots > t_i = \frac{1}{2i+1} > \dots > t_{k-1} = \frac{1}{2k-1} > t_k = 0$ \quad ($k \ge 2$)
 
-$P_i = (t_i, f(t_i)) = \left(t_i, t_i \sin\left(\frac{\pi}{2t_i}\right)\right)$
+$P_i = \left(\frac{1}{2i+1}, \frac{(-1)^i}{2i+1}\right)$ ($0 \le i < k$), \quad $P_k = (0, 0)$.
 
-Allora $l(\mathcal{P}) > \sum_{i=1}^{k} \frac{1}{i}$
+\[
+l(\mathcal{P}) > \sum_{i=1}^{k-1} \left(\frac{1}{2i+1} + \frac{1}{2i-1}\right) = \sum_{i=1}^{k-1} \frac{4i}{4i^2 - 1} > \sum_{i=1}^{k-1} \frac{1}{i} \xrightarrow{k \to +\infty} +\infty
+\]
 
 \begin{center}
-\begin{tikzpicture}[scale=0.95]
-    \draw[->] (-0.8,0) -- (2.5,0);
-    \draw[->] (0,-1.2) -- (0,1.3);
-    \draw[dashed, gray] (-0.7,-0.7) -- (1.3,1.3);
-    \draw[dashed, gray] (-0.7,0.7) -- (1.3,-1.3);
-    \draw[smooth, samples=250, domain=0.04:1.3] plot (\x, {\x * sin(90/\x)});
+\begin{tikzpicture}[scale=1.6]
+    \draw[->] (-0.25,0) -- (1.35,0);
+    \draw[->] (0,-1.2) -- (0,1.25);
+    \draw[dashed, gray] (0,0) -- (1,1);
+    \draw[dashed, gray] (0,0) -- (1,-1);
+    \draw[smooth, samples=250, domain=1:25] plot ({1/\x}, {sin(90*\x)/\x});
 \end{tikzpicture}
 \end{center}
 \end{example}
