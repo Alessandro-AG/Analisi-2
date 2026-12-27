@@ -78,16 +78,20 @@ La funzione $f$ si dice \underline{derivabile in $A$} se è derivabile (ovvero e
 
 \begin{oss}
 $f$ der. in $(x_0, y_0) \centernot\implies f$ cont. in $(x_0, y_0)$
+\end{oss}
 
-\pencilnote{Es.:
+\begin{example}
 \[
 f(x, y) = \begin{cases}
-\frac{xy}{x^2 + y^2} & \text{se } (x, y) \neq (0, 0) \\
+\dfrac{xy}{x^2 + y^2} & \text{se } (x, y) \neq (0, 0) \\[6pt]
 0 & \text{se } (x, y) = (0, 0)
 \end{cases}
 \]
-non è cont. in $(0, 0)$, ma $f_x(0, 0) = \lim_{h \to 0} \frac{f(h, 0) - f(0, 0)}{h} = 0 = f_y(0, 0)$.}
-\end{oss}
+Non è cont. in $(0, 0)$, ma
+\[
+f_x(0, 0) = \lim_{h \to 0} \frac{f(h, 0) - f(0, 0)}{h} = 0 = f_y(0, 0).
+\]
+\end{example}
 
 \begin{definition}
 Sia $v = (v_1, v_2)$ una \underline{direzione} ovvero $\vert v \vert = 1$.
@@ -235,7 +239,7 @@ mentre l'$o(\cdot)$ tende a $0$ per definizione.
 \begin{itemize}
     \item $f$ differenziabile $\implies$ $f$ derivabile \quad ($\impliedby$ non vale)
     \item $f$ differenziabile $\implies$ $f$ continua \quad ($\impliedby$ non vale)
-    \item $f$ differenziabile $\implies$ $\exists \frac{\partial f}{\partial v}$ $\forall v$ versore \quad \pencilnote{(?)} \quad ($\impliedby$ non vale)
+    \item $f$ differenziabile $\implies$ $\exists \frac{\partial f}{\partial v}$ $\forall v$ versore \quad ($\impliedby$ non vale)
 \end{itemize}
 \end{oss}
 
@@ -269,24 +273,18 @@ Allora se $f$ è differenziabile, si ha che $F$ è derivabile e risulta:
 \begin{proof}
 \[
 \begin{aligned}
-F'(t) &= \lim_{h \to 0} \frac{F(t + h) - F(t)}{h} \\
-&= \lim_{h \to 0} \frac{\overbrace{f(x(t + h), y(t + h)) - f(x(t), y(t))}^{\Delta f}}{h} \qquad \text{\pencilnote{($(x(t), y(t)) = (x_0, y_0)$)}} \\
-&= \lim_{h \to 0} \Bigg[ f_x(x(t), y(t))\overbrace{\frac{x(t + h) - x(t)}{h}}^{\to x'(t)} + f_y(x(t), y(t))\overbrace{\frac{y(t + h) - y(t)}{h}}^{\to y'(t)} \\
-&\qquad\quad + \frac{o\Big(\sqrt{(x(t + h) - x(t))^2 + (y(t + h) - y(t))^2}\Big)}{h} \Bigg]
+F'(t) &= \lim_{h \to 0} \frac{F(t + h) - F(t)}{h} = \lim_{h \to 0} \frac{\overbrace{f(x(t + h), y(t + h)) - f(x(t), y(t))}^{\Delta f}}{h} \quad \text{\pencilnote{($(x(t), y(t)) = (x_0, y_0)$)}} \\[4pt]
+&= \lim_{h \to 0} \Big[ f_x(x(t), y(t))\,\overbrace{\frac{x(t + h) - x(t)}{h}}^{\to x'(t)} + f_y(x(t), y(t))\,\overbrace{\frac{y(t + h) - y(t)}{h}}^{\to y'(t)} + \frac{o\big(\sqrt{(x(t + h) - x(t))^2 + (y(t + h) - y(t))^2}\big)}{h} \Big]
 \end{aligned}
 \]
 Devo dimostrare che $\lim_{h \to 0} \frac{o(\sqrt{u})}{h} = 0$ \pencilnote{(posto $u = (x(t + h) - x(t))^2 + (y(t + h) - y(t))^2$)}:
 \[
-\lim_{h \to 0} \frac{o(\sqrt{u})}{h} = \lim_{h \to 0} \underbrace{\frac{o(\sqrt{u})}{\sqrt{u}}}_{\text{\pencilnote{$\to 0$ per def. di $o(\sqrt{u})$}}} \cdot \underbrace{\frac{\sqrt{u}}{h}}_{\text{\pencilnote{devo dim. che sia limitata}}}
-\]
-Si può scrivere:
-\[
 \begin{aligned}
-\frac{\sqrt{u}}{h} &= \pm \sqrt{\left(\frac{x(t + h) - x(t)}{h}\right)^2 + \left(\frac{y(t + h) - y(t)}{h}\right)^2} \xrightarrow{h \to 0} \pm \sqrt{(x'(t))^2 + (y'(t))^2} = \pm |\gamma'(t)| \\
-&\implies \lim_{h \to 0} \underbrace{\frac{o(\sqrt{u})}{\sqrt{u}}}_{\text{infinitesima}} \cdot \underbrace{\frac{\sqrt{u}}{h}}_{\text{limitata}} = 0
+\lim_{h \to 0} \frac{o(\sqrt{u})}{h} &= \lim_{h \to 0} \underbrace{\frac{o(\sqrt{u})}{\sqrt{u}}}_{\text{\pencilnote{$\to 0$ per def. di $o(\sqrt{u})$}}} \;\cdot\; \underbrace{\frac{\sqrt{u}}{h}}_{\text{\pencilnote{devo dim. che sia limitata}}} \\[6pt]
+\text{Si può scrivere:}\quad \frac{\sqrt{u}}{h} &= \pm \sqrt{\left(\frac{x(t + h) - x(t)}{h}\right)^2 + \left(\frac{y(t + h) - y(t)}{h}\right)^2} \xrightarrow{h \to 0} \pm \sqrt{(x'(t))^2 + (y'(t))^2} = \pm |\gamma'(t)| \\[4pt]
+&\implies \lim_{h \to 0} \underbrace{\frac{o(\sqrt{u})}{\sqrt{u}}}_{\text{infinitesima}} \cdot \underbrace{\frac{\sqrt{u}}{h}}_{\text{limitata}} = 0 \quad \text{Dunque } F'(t) = f_x(x(t), y(t))\, x'(t) + f_y(x(t), y(t))\, y'(t).
 \end{aligned}
 \]
-Dunque $F'(t) = f_x(x(t), y(t))\, x'(t) + f_y(x(t), y(t))\, y'(t)$.
 \end{proof}
 
 \subsection{Conseguenze e prima interpretazione geometrica del gradiente}
@@ -331,15 +329,15 @@ Allora $\exists \frac{\partial f}{\partial v}(x_0, y_0)$ e vale:
 \end{theorem}
 
 \begin{proof}
-Sia $\gamma(t) = (x_0 + t v_1, y_0 + t v_2)$, $t \in [-\delta, \delta] \implies \gamma'(t) = v$.
+Sia $\gamma(t) = (x_0 + t v_1, y_0 + t v_2)$, $t \in [-\delta, \delta]$; si ha $\gamma(0) = (x_0, y_0)$ e $\gamma'(t) = v$.
 
 $F(t) = f(\gamma(t)) = f(x_0 + t v_1, y_0 + t v_2)$.
 
-Oss. che
+Oss. che \pencilnote{($F$ derivabile in $0$ per derivazione della composta)}
 \[
-\frac{\partial f}{\partial v}(x_0, y_0) \stackrel{?}{=} F'(0) = \lim_{h \to 0} \frac{F(h) - F(0)}{h} = \lim_{h \to 0} \frac{f(x_0 + h v_1, y_0 + h v_2) - f(x_0, y_0)}{h} = \frac{\partial f}{\partial v}(x_0, y_0) \ \checkmark
+F'(0) = \lim_{h \to 0} \frac{F(h) - F(0)}{h} = \lim_{h \to 0} \frac{f(x_0 + h v_1, y_0 + h v_2) - f(x_0, y_0)}{h} = \frac{\partial f}{\partial v}(x_0, y_0).
 \]
-Quindi $\langle \nabla f(x_0, y_0), \gamma'(0) \rangle = \langle \nabla f(x_0, y_0), v \rangle$.
+Quindi $\frac{\partial f}{\partial v}(x_0, y_0) = F'(0) = \langle \nabla f(x_0, y_0), \gamma'(0) \rangle = \langle \nabla f(x_0, y_0), v \rangle$.
 \end{proof}
 
 \begin{oss}
@@ -366,7 +364,7 @@ Dimostra che in $(0, 0)$ vale la formula del gradiente, ma $f$ non è differenzi
 
 \subsection{Seconda interpretazione geometrica del gradiente}
 
-$f$ sia diff. in $(x_0, y_0)$, $\vert \nabla f \vert \neq 0$:
+Sia $f$ differenziabile in $(x_0, y_0) \in A$ ($A$ aperto), con $\vert \nabla f(x_0, y_0) \vert \neq 0$:
 \[
 \pm v_g = \pm \frac{\nabla f(x_0, y_0)}{\vert \nabla f(x_0, y_0) \vert}
 \]
@@ -386,26 +384,33 @@ Dunque
 -\vert \nabla f(x_0, y_0) \vert \le \frac{\partial f}{\partial v}(x_0, y_0) \le \vert \nabla f(x_0, y_0) \vert
 \]
 \[
-\frac{\partial f}{\partial (-v_g)}(x_0, y_0) \le \frac{\partial f}{\partial v}(x_0, y_0) \le \frac{\partial f}{\partial v_g}(x_0, y_0) \implies
+\frac{\partial f}{\partial (-v_g)}(x_0, y_0) \le \frac{\partial f}{\partial v}(x_0, y_0) \le \frac{\partial f}{\partial v_g}(x_0, y_0)
 \]
-$\implies$ \underline{La direzione del gradiente è la direzione di massima pendenza}.
+$\implies$ \underline{La direzione del gradiente è la direzione di massima crescita} \pencilnote{(di massima decrescita per $-v_g$; uguaglianza in C.S. solo per $v = \pm v_g$)}.
 
 \begin{example}
 \pencilnote{
 \[
 f(x, y) = \begin{cases}
-\frac{x^2 y}{x^2 + y^2} & \text{se } (x, y) \neq (0, 0) \\
+\dfrac{x^2 y}{x^2 + y^2} & \text{se } (x, y) \neq (0, 0) \\[6pt]
 0 & \text{se } (x, y) = (0, 0)
 \end{cases}
 \]
-Verifica che se è diff. etc.
+Verifica se è diff. in $(0, 0)$, ecc.
 \begin{enumerate}
-    \item $0 \le \frac{\vert x^2 y \vert}{x^2 + y^2} \le \frac{x^2 \vert y \vert}{x^2} \to 0 \implies f$ è cont. in $(0, 0)$.
-    \item $\frac{\partial f}{\partial v}(0, 0) = \lim_{h \to 0} \frac{f(h v_1, h v_2) - f(0, 0)}{h} = \lim_{h \to 0} \frac{h^3 v_1^2 v_2}{h^2 \cdot h} = v_1^2 v_2 \implies f_x(0, 0) = 0 = f_y(0, 0)$ (se $v = (1, 0)$ o $(0, 1)$).
+    \item Per $(x, y) \neq (0, 0)$:
+    \[
+    0 \le \vert f(x, y) - f(0, 0) \vert = \frac{x^2}{x^2 + y^2}\vert y \vert \le \vert y \vert \xrightarrow{(x, y) \to (0, 0)} 0
+    \]
+    $\implies f$ è cont. in $(0, 0)$.
+    \item Per $v = (v_1, v_2)$ dir. generica:
+    \[
+    \frac{\partial f}{\partial v}(0, 0) = \lim_{h \to 0} \frac{f(h v_1, h v_2) - f(0, 0)}{h} = \lim_{h \to 0} \frac{h^3 v_1^2 v_2}{h^2(v_1^2 + v_2^2) \cdot h} = v_1^2 v_2
+    \]
+    $\implies f_x(0, 0) = 0 = f_y(0, 0)$ (per $v = (1, 0)$ e $(0, 1)$), cioè $\nabla f(0, 0) = (0, 0)$.
 \end{enumerate}
-Controlla che la f.d.g. non vale $\implies$ non è diff.}
+La f.d.g. non vale (es. per $v = \big(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\big)$, $\frac{\partial f}{\partial v}(0, 0) = \frac{1}{2\sqrt{2}} \neq 0 = \langle \nabla f(0, 0), v \rangle$) $\implies f$ non è diff. in $(0, 0)$.}
 \end{example}
-
 \subsection{Teorema del differenziale totale}
 
 \begin{theorem}[Teo del differenziale totale]
@@ -438,22 +443,22 @@ $f \in C^1(A) \implies f$ è diff. in $A$.
 Scegliamo 1 pto $(x_0, y_0)$ arbitrario $\in A$ e mostriamo che $f$ è diff. in $(x_0, y_0)$.
 
 $\implies$ Per Hp: $f$ è derivabile in $(x_0, y_0)$, quindi devo solo dim.:
-\begin{equation*}
-\lim_{(h, k) \to (0, 0)} \frac{f(x_0 + h, y_0 + k) - f(x_0, y_0) - f_x(x_0, y_0)\, h - f_y(x_0, y_0)\, k}{\sqrt{h^2 + k^2}} = 0 \tag{I}
-\end{equation*}
+\[
+\lim_{(h, k) \to (0, 0)} \underbrace{\frac{f(x_0 + h, y_0 + k) - f(x_0, y_0) - f_x(x_0, y_0)\, h - f_y(x_0, y_0)\, k}{\sqrt{h^2 + k^2}}}_{\text{(I)}} = 0
+\]
 Questo è vero se e solo se
-\begin{equation*}
-\lim_{(h, k) \to (0, 0)} \frac{\left| f(x_0 + h, y_0 + k) - f(x_0, y_0) - f_x(x_0, y_0)\, h - f_y(x_0, y_0)\, k \right|}{\sqrt{h^2 + k^2}} = 0 \tag{II}
-\end{equation*}
-Dimostro che il val. ass. $\to 0$. \pencilnote{($0 \le \text{II} \le ? \implies \text{se } ? \to 0 \text{ ho finito}$)}
+\[
+\lim_{(h, k) \to (0, 0)} \underbrace{\frac{\left| f(x_0 + h, y_0 + k) - f(x_0, y_0) - f_x(x_0, y_0)\, h - f_y(x_0, y_0)\, k \right|}{\sqrt{h^2 + k^2}}}_{\text{(II)}} = 0
+\]
+Dimostro che il val. ass. $\to 0$. \pencilnote{($0 \le \text{(II)} \le ? \implies \text{se } ? \to 0 \text{ ho finito}$)}
 
 Studio
 \begin{align*}
-f(x_0 + h, y_0 + k) - f(x_0, y_0) &= f(x_0 + h, y_0 + k) + f(x_0, y_0 + k) - f(x_0, y_0 + k) - f(x_0, y_0) = \\
-&= \underbrace{f(x_0 + h, y_0 + k) - f(x_0, y_0 + k)}_{\substack{y \text{ è bloccata, mi muovo solo lungo } x \\ g(x) = f(x, y_0 + k)}} + \underbrace{f(x_0, y_0 + k) - f(x_0, y_0)}_{\substack{x \text{ è bloccata} \implies p(y) = f(x_0, y)}} = \\
+f(x_0 + h, y_0 + k) - f(x_0, y_0)
+&= \underbrace{f(x_0 + h, y_0 + k) - f(x_0, y_0 + k)}_{\substack{y \text{ è bloccata, mi muovo solo lungo } x \\ g(x) = f(x, y_0 + k)}} + \underbrace{f(x_0, y_0 + k) - f(x_0, y_0)}_{\substack{x \text{ è bloccata} \implies p(y) = f(x_0, y)}} =\\
 &= g(x_0 + h) - g(x_0) + p(y_0 + k) - p(y_0) = *
 \end{align*}
-\pencilnote{Applico Lagrange ad entrambe (per Hp le der. sono cont.):}
+\pencilnote{Applico Lagrange ad entrambe (supponiamo $h, k > 0$, analogo negli altri casi; per Hp le der. sono cont.):}
 \begin{align*}
 &\implies \exists x_1 \in [x_0, x_0 + h] : h\, g'(x_1) = g(x_0 + h) - g(x_0) \\
 &\implies \exists y_1 \in [y_0, y_0 + k] : k\, p'(y_1) = p(y_0 + k) - p(y_0)
@@ -461,13 +466,13 @@ f(x_0 + h, y_0 + k) - f(x_0, y_0) &= f(x_0 + h, y_0 + k) + f(x_0, y_0 + k) - f(x
 \[
 * = h\, g'(x_1) + k\, p'(y_1) = h\, f_x(x_1, y_0 + k) + k\, f_y(x_0, y_1)
 \]
-Dunque $\text{II}$ diventa:
+Dunque per $\text{(II)}$ si ha:
 \begin{align*}
-&\lim_{(h, k) \to (0, 0)} \frac{\left| [f_x(x_1, y_0 + k) - f_x(x_0, y_0)]\, h + [f_y(x_0, y_1) - f_y(x_0, y_0)]\, k \right|}{\sqrt{h^2 + k^2}} \le \\
-&\le \lim_{(h, k) \to (0, 0)} \left| f_x(x_1, y_0 + k) - f_x(x_0, y_0) \right| \underbrace{\frac{|h|}{\sqrt{h^2 + k^2}}}_{\le 1} + \left| f_y(x_0, y_1) - f_y(x_0, y_0) \right| \underbrace{\frac{|k|}{\sqrt{h^2 + k^2}}}_{\le 1} \le \\
-&\le \lim_{(h, k) \to (0, 0)} \underbrace{\left| f_x(x_1, y_0 + k) - f_x(x_0, y_0) \right|}_{\to 0} + \underbrace{\left| f_y(x_0, y_1) - f_y(x_0, y_0) \right|}_{\to 0} = 0
+0 \le \text{(II)} &= \frac{\left| [f_x(x_1, y_0 + k) - f_x(x_0, y_0)]\, h + [f_y(x_0, y_1) - f_y(x_0, y_0)]\, k \right|}{\sqrt{h^2 + k^2}} \le \\
+&\le \left| f_x(x_1, y_0 + k) - f_x(x_0, y_0) \right| \underbrace{\frac{|h|}{\sqrt{h^2 + k^2}}}_{\le 1} + \left| f_y(x_0, y_1) - f_y(x_0, y_0) \right| \underbrace{\frac{|k|}{\sqrt{h^2 + k^2}}}_{\le 1} \le \\
+&\le \underbrace{\left| f_x(x_1, y_0 + k) - f_x(x_0, y_0) \right|}_{\to 0} + \underbrace{\left| f_y(x_0, y_1) - f_y(x_0, y_0) \right|}_{\to 0} \xrightarrow{(h, k) \to (0, 0)} 0
 \end{align*}
-\pencilnote{(tutte le der. continue $\implies$ porto il limite ``nella'' funzione)}
+\pencilnote{(tutte le der. continue $\implies$ porto il limite ``nella'' funzione; per confronto $\text{(II)} \to 0$).}
 \end{proof}
 
 \begin{esercizio}[Studio di funzione]
@@ -506,21 +511,21 @@ Sia $(x_0, y_0) \in A$.
 Sia $(x, y) \neq (x_0, y_0)$, $(x, y) \in A$.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.9]
+\begin{tikzpicture}[scale=1.1]
     \draw[dashed] plot[smooth cycle, tension=0.75] coordinates {(0,0) (2.6,-0.2) (3.4,1.3) (2.1,2.5) (0.3,2.2) (-0.4,1.0)};
-    \node[below right] at (3.0,0.3) {\footnotesize $A$};
+    \node[below right] at (3.2,0.0) {\footnotesize $A$};
     \coordinate (V0) at (0.4,0.5);
-    \coordinate (V1) at (1.5,0.4);
+    \coordinate (V1) at (1.6,0.48);
     \coordinate (V2) at (2.4,1.0);
     \coordinate (V3) at (1.1,1.3);
-    \coordinate (V)  at (1.7,2.0);
+    \coordinate (V)  at (1.5,1.9);
     \draw[thick] (V0) -- (V1) -- (V2) -- (V3) -- (V);
-    \fill (V0) circle (1.5pt) node[below] {\footnotesize $V_0 = (x_0, y_0)$};
-    \fill (V1) circle (1.5pt) node[below right] {\footnotesize $V_1$};
+    \fill (V0) circle (1.5pt) node[below right, xshift=-2pt, yshift=-3pt] {\footnotesize $V_0 = (x_0, y_0)$};
+    \fill (V1) circle (1.5pt) node[above left] {\footnotesize $V_1$};
     \fill (V2) circle (1.5pt) node[right] {\footnotesize $V_2$};
     \fill (V3) circle (1.5pt) node[left] {\footnotesize $V_3$};
     \fill (V)  circle (1.5pt) node[above] {\footnotesize $V = (x, y)$};
-    \node[below] at (1.5,-0.4) {\footnotesize \pencilnote{$A$ connesso e aperto}};
+    \node[below] at (1.5,-0.65) {\footnotesize \pencilnote{$A$ connesso e aperto}};
 \end{tikzpicture}
 \end{center}
 
@@ -547,7 +552,7 @@ Dunque, dall'ipotesi che $f$ assume un certo valore in $V_0 \implies$ assume lo 
 
 \begin{example}[Controesempio]
 \[
-f(x, y) = \operatorname{arctg} \frac{x}{y} + \operatorname{arctg} \frac{y}{x}
+f(x, y) = \operatorname{arctan} \frac{x}{y} + \operatorname{arctan} \frac{y}{x}
 \]
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
@@ -568,7 +573,7 @@ $\implies$ non si applica il teorema, anche se $\nabla f(x, y) = (0, 0)$.
 \begin{theorem}[Teo di Lagrange]
 Sia $f \in C^1(A)$, $A \subseteq \mathbb{R}^2$, $A \neq \emptyset$, aperto.
 
-Siano $P=(x_0, y_0)$ e $Q = (x_1, y_1) \in A$ tale che $\overline{PQ} \subseteq A$ \pencilnote{($A$ convesso)}.
+Siano $P=(x_0, y_0)$ e $Q = (x_1, y_1) \in A$ tali che $\overline{PQ} \subseteq A$.
 
 Allora $\exists (\bar{x}, \bar{y}) \in A$ (è sul segmento $\overline{PQ}$):
 \[
@@ -607,14 +612,13 @@ Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$ aperto.
 
 $(x_0, y_0) \in A$ si dice \underline{punto di minimo relativo} per $f$ se $\exists I_\delta(x_0, y_0)$ tale che:
 \[
-f(x, y) \ge f(x_0, y_0) \quad \forall (x, y) \in I_\delta(x_0, y_0)
+f(x, y) \ge f(x_0, y_0) \quad \forall (x, y) \in I_\delta(x_0, y_0) \qquad \Big(\text{cioè } \Delta f(x_0, y_0) = f(x, y) - f(x_0, y_0) \ge 0\Big)
 \]
+$(x_0, y_0) \in A$ si dice \underline{punto di massimo relativo} per $f$ se $\exists I_\delta(x_0, y_0)$ tale che:
 \[
-\Downarrow
+f(x, y) \le f(x_0, y_0) \quad \forall (x, y) \in I_\delta(x_0, y_0) \qquad \Big(\text{cioè } \Delta f(x_0, y_0) = f(x, y) - f(x_0, y_0) \le 0\Big)
 \]
-\[
-f(x, y) - f(x_0, y_0) \ge 0
-\]
+In entrambi i casi si parla di \underline{punto di estremo relativo} \pencilnote{(ovvero $\Delta f(x_0, y_0)$ ha segno costante in $I_\delta(x_0, y_0)$)}.
 \end{definition}
 
 \begin{theorem}[Condizione necessaria del 1° ordine]
@@ -672,33 +676,6 @@ f(x, y) = (x^2 - y^2)(1 - x^2)
 $T =$ triangolo di vertici $(-1, 1)$, $(1, 1)$, $(-1, -1)$.
 \end{esercizio}
 
-\subsubsection*{Recap}
-
-\begin{definition}
-Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, $A$ aperto. $(x_0, y_0) \in A$.
-
-Si dice \underline{pto di est. relativo} se:
-\[
-\exists I_\delta(x_0, y_0) : \Delta f(x_0, y_0)
-\begin{cases}
-\ge 0 \to \text{min rel} \\
-\le 0 \to \text{max rel}
-\end{cases}
-\quad \text{in } I_\delta(x_0, y_0)
-\]
-ovvero $(f(x, y) - f(x_0, y_0))$ ha segno.
-\end{definition}
-
-\begin{theorem}[Teo cond. nec. del 1° ordine]
-Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, $A$ aperto e se $(x_0, y_0) \in A$ è un estremo relativo. Allora se $\exists \nabla f(x_0, y_0) \implies$
-\[
-\begin{cases}
-f_x(x_0, y_0) = 0 \\
-f_y(x_0, y_0) = 0
-\end{cases}
-\]
-\end{theorem}
-
 \begin{example}[Controesempio]
 \[
 f(x, y) = x^2 - y^2
@@ -735,7 +712,7 @@ In un qualunque intorno $I_\delta(0, 0)$ la funzione $\Delta f(0, 0)$ non ha seg
 \end{example}
 
 \begin{esercizio}[EXE in $\mathbb{R}$]
-$f(x) : [a, b] \to \mathbb{R}$ deriv. in $[a, b]$:
+$f : [a, b] \to \mathbb{R}$ deriv. in $[a, b]$:
 \[
 f(x) = e^{x^2} - 3x^2 \quad \text{in } [0, 1]
 \]
@@ -746,13 +723,13 @@ Candidati \pencilnote{(ad estr. rel.)}:
     \item pti di non der.
 \end{enumerate}
 \[
-f'(x) = 2x e^{x^2} - 6x = 0 \implies e^{x^2} = 3 \implies x^2 = \log 3
+f'(x) = 2x e^{x^2} - 6x = 2x(e^{x^2} - 3) = 0 \implies x = 0 \;\lor\; (e^{x^2} = 3 \implies x^2 = \log 3)
 \]
 \[
-x = 0, \ x = 1 \to f(0) = 0, \quad f(1) = e - 3
+x = 0, \ x = 1 \to f(0) = 1 \ \text{(max ass.)}, \quad f(1) = e - 3 \ \text{(min ass.)}
 \]
 \[
-x = \pm\sqrt{\log 3} \to x = +\sqrt{\log 3}
+x = \pm\sqrt{\log 3} \notin [0, 1] \quad \text{\pencilnote{($3 > e \implies \log 3 > 1 \implies \sqrt{\log 3} > 1$)}}
 \]
 \end{esercizio}
 
@@ -851,7 +828,7 @@ f(P_3) = e^{1/2} \ \text{(max ass.)}
 \]
 \end{esercizio}
 
-\subsubsection*{Cond. necessaria del II° ordine (Analisi 1)}
+\subsubsection*{Cond. necessaria del II ordine (Analisi 1)}
 
 $f : [a, b] \to \mathbb{R}$, $f \in C^2([a, b])$, se $x_0$ è un estr. $\implies$
 \[
@@ -884,7 +861,7 @@ H_f(x, y) = \det D^2 f(x, y) = f_{xx} f_{yy} - f_{xy} f_{yx}
 \]
 si chiama \underline{Determinante Hessiano} o \underline{Hessiano}.
 
-Sulla diagonale magg.: derivate \underline{pure}; nel rest. della matrice: le \underline{miste}.
+Sulla diagonale maggiore: derivate \underline{pure}; nel resto della matrice: le \underline{miste}.
 \end{definition}
 
 \begin{esercizio}
@@ -968,20 +945,20 @@ Se $F$ è derivabile in $A$ (ovvero tutte le sue componenti $F_k$ ammettono deri
 \end{definition}
 
 \begin{prop}[Conseguenza di Schwarz]
-Come conseguenza di Schwarz, otteniamo: sia $f \in C^2(A)$, $A \subseteq \mathbb{R}^3$, aperto, $A \neq \emptyset$.
+Sia $A \subseteq \mathbb{R}^3$, aperto, $A \neq \emptyset$, e siano $f : A \to \mathbb{R}$ e $F = (F_1, F_2, F_3) : A \to \mathbb{R}^3$ di classe $C^2(A)$.
 \begin{enumerate}
-    \item $\operatorname{rot}(\nabla f) = 0 \quad (\text{I})$
-    \item $\operatorname{div}(\operatorname{rot} F) = 0 \quad (\text{II}) \quad \text{\pencilnote{($F \in C^2$)}}$
+    \item $\operatorname{rot}(\nabla f) = (0, 0, 0) \quad (\text{I})$
+    \item $\operatorname{div}(\operatorname{rot} F) = 0 \quad (\text{II})$
 \end{enumerate}
 \end{prop}
 
 \begin{proof}
 \begin{align*}
 \text{(I)}\quad \operatorname{rot}(\nabla f) &= \operatorname{rot}\left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z} \right) = \operatorname{rot}(f_x, f_y, f_z) = (f_{zy} - f_{yz}, f_{xz} - f_{zx}, f_{yx} - f_{xy}) = (0, 0, 0) \\[6pt]
-\text{(II)}\quad \operatorname{div}(\operatorname{rot} F) &= \operatorname{div}\left( \frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z}, \frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x}, \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} \right) = \\
+\text{(II)}\quad \operatorname{div}(\operatorname{rot} F) &= \operatorname{div}\left( \frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z}, \frac{\partial F_1}{\partial z} - \frac{\partial F_3}{\partial x}, \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} \right) \\
 &= \frac{\partial^2 F_3}{\partial x \partial y} - \frac{\partial^2 F_2}{\partial x \partial z} + \frac{\partial^2 F_1}{\partial y \partial z} - \frac{\partial^2 F_3}{\partial y \partial x} + \frac{\partial^2 F_2}{\partial z \partial x} - \frac{\partial^2 F_1}{\partial z \partial y} = 0
 \end{align*}
-\pencilnote{(poiché le comp. $F_x, F_y, F_z \in C^2$) per Schwarz.}
+per Schwarz \pencilnote{(poiché $f, F \in C^2(A)$)}.
 \end{proof}
 
 \subsection{Formula di Taylor}
@@ -1063,13 +1040,13 @@ f(x + h, y + k) = f(x, y) + f_x(x, y)\, h + f_y(x, y)\, k + \frac{1}{2} \left[ \
 \]
 La Th risulta dim. se
 \[
-\text{termine II° ordine di Lagrange} = \text{termine II° ordine di Peano} + o(h^2 + k^2)
+\text{termine II ordine di Lagrange} = \text{termine II ordine di Peano} + o(h^2 + k^2)
 \]
 \[
 \Updownarrow
 \]
 \[
-\frac{(\text{term. II° ordine Lagrange}) - (\text{term. II° ordine Peano})}{h^2 + k^2} \to 0 \qquad (\text{per } (h, k) \to (0, 0))
+\frac{(\text{term. II ordine Lagrange}) - (\text{term. II ordine Peano})}{h^2 + k^2} \to 0 \qquad (\text{per } (h, k) \to (0, 0))
 \]
 Quindi si ha:
 \begin{align*}
@@ -1178,7 +1155,7 @@ D^2 f = \begin{pmatrix} 6x & 0 \\ 0 & 6y \end{pmatrix}\Bigg|_{(0, 0)} = \begin{p
 $H_f \ge 0 \implies f_{xx} f_{yy} - f_{xy} f_{yx} \ge 0 \implies f_{xx} f_{yy} - f_{xy}^2 \ge 0 \implies f_{xx} f_{yy} \ge f_{xy}^2 \ge 0 \implies f_{xx}, f_{yy}$ devono essere concordi, dunque mi basta chiedere il segno di una sola delle due (scelgo $f_{xx}$).
 \end{oss}
 
-\begin{theorem}[Cond. suff. al II° ordine ($n = 2$)]
+\begin{theorem}[Cond. suff. al II ordine ($n = 2$)]
 Se $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, $A$ aperto, $f \in C^2(A)$:
 
 Se $(x_0, y_0) \in A$:

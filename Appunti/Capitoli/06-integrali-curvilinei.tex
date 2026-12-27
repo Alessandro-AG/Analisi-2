@@ -64,17 +64,17 @@ Se $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$ e aperto e 
 \end{prop}
 
 \begin{proof}
-Per HP $\exists g \in C^1([c, d])$ \pencilnote{($g'(\tau) \neq 0$)} : $\psi(t) = \gamma(g(t))$ $\forall t \in [c, d] \implies \int_\psi f \, ds = \int_c^d f(\psi(t)) \vert \psi'(t) \vert \, dt$.
+Per Hp $\exists g : [c, d] \to [a, b]$ diffeomorfismo di classe $C^1$ \pencilnote{($\implies g'(t) \neq 0$ $\forall t \in [c, d]$, quindi ha segno costante)} : $\psi(t) = \gamma(g(t))$ $\forall t \in [c, d]$. Per definizione $\int_\psi f \, ds = \int_c^d f(\psi(t)) \vert \psi'(t) \vert \, dt$.
 
-$\psi'(t) = \gamma'(g(t)) \cdot g'(t) \implies \vert \psi'(t) \vert = \vert \gamma'(g(t)) \vert \cdot \vert g'(t) \vert$, pongo $g(t) = \tau \to g'(t) \, dt = d\tau$ ottengo:
+$\psi'(t) = \gamma'(g(t))\, g'(t) \implies \vert \psi'(t) \vert = \vert \gamma'(g(t)) \vert \cdot \vert g'(t) \vert$; pongo $g(t) = \tau \implies g'(t) \, dt = d\tau$ e ottengo:
 \begin{itemize}
-    \item Se $g' > 0$:
+    \item Se $g'(t) > 0$ (quindi $g(c) = a,\, g(d) = b$):
     \[
-    \int_a^b f(\gamma(\tau)) \vert \gamma'(\tau) \vert \, d\tau = \int_\gamma f \, ds = \int_\psi f \, ds
+    \int_\psi f \, ds = \int_c^d f(\gamma(g(t))) \vert \gamma'(g(t)) \vert \cdot g'(t) \, dt = \int_a^b f(\gamma(\tau)) \vert \gamma'(\tau) \vert \, d\tau = \int_\gamma f \, ds
     \]
-    \item Se $g' < 0$: ottengo:
+    \item Se $g'(t) < 0$ (quindi $g(c) = b,\, g(d) = a$):
     \[
-    \int_c^d f(\gamma(g(t))) \vert \gamma'(g(t)) \vert \cdot (-g'(t)) \, dt = -\int_b^a f(\gamma(\tau)) \vert \gamma'(\tau) \vert \, d\tau = \int_a^b f(\gamma(\tau)) \vert \gamma'(\tau) \vert \, d\tau = \int_\gamma f \, ds = \int_\psi f \, ds
+    \int_\psi f \, ds = \int_c^d f(\gamma(g(t))) \vert \gamma'(g(t)) \vert \cdot (-g'(t)) \, dt = -\int_b^a f(\gamma(\tau)) \vert \gamma'(\tau) \vert \, d\tau = \int_a^b f(\gamma(\tau)) \vert \gamma'(\tau) \vert \, d\tau = \int_\gamma f \, ds
     \]
 \end{itemize}
 \end{proof}
