@@ -481,13 +481,13 @@ y = -\sin t
 \subsection{Curve equivalenti}
 
 \begin{definition}
-Siano $\varphi : [a, b] \to \mathbb{R}^2$ e $\psi : [c, d] \to \mathbb{R}^2$ due curve, esse si dicono \underline{eq.} se esiste $g : [a, b] \to [c, d]$ tale che:
+Siano $\varphi : [a, b] \to \mathbb{R}^2$ e $\psi : [c, d] \to \mathbb{R}^2$ due curve, esse si dicono \underline{equivalenti} se esiste $g : [a, b] \to [c, d]$ suriettiva tale che:
 \begin{enumerate}
     \item $g \in C^1([a, b])$
-    \item $g'(t) \neq 0 \quad \forall t \in ]a, b[$ \pencilnote{($g$ è monotona e invertibile)}
+    \item $g'(t) \neq 0 \quad \forall t \in [a, b]$ \pencilnote{($g$ è str. monotona $\implies$ iniettiva; con la suriettività è biettiva e $g^{-1} \in C^1([c, d])$)}
     \item $\varphi(t) = \psi(g(t)) \quad \forall t \in [a, b]$
     
-    $\psi(\tau) = \varphi(g^{-1}(\tau)) \quad \forall \tau \in [c, d]$ dove $g^{-1}$ esiste per (2).
+    $\psi(\tau) = \varphi(g^{-1}(\tau)) \quad \forall \tau \in [c, d]$ dove $g^{-1}$ esiste per (2) e la suriettività.
 \end{enumerate}
 $g$ prende il nome di \underline{diffeomorfismo} o \underline{cambiamento ammissibile di parametro} e scriveremo $\varphi \sim \psi$.
 \end{definition}
@@ -574,7 +574,7 @@ $\varphi \stackrel{\circ}{\sim} \psi$ se $\varphi \sim \psi$ e $g' > 0$ \penciln
 \end{definition}
 
 \begin{prop}
-Siano $\varphi : [a, b] \to \mathbb{R}^2$ e $\psi : [c, d] \to \mathbb{R}^2$ due curve equivalenti $\varphi \sim \psi$.
+Siano $\varphi : [a, b] \to \mathbb{R}^2$ e $\psi : [c, d] \to \mathbb{R}^2$ due curve regolari equivalenti $\varphi \sim \psi$.
 
 Se le curve hanno lo stesso orientamento \pencilnote{($\stackrel{\circ}{\sim}$)}, allora hanno lo stesso versore tangente, altrimenti sono opposti.
 \end{prop}

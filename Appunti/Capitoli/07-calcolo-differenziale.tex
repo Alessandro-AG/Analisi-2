@@ -960,13 +960,13 @@ Sia $A \subseteq \mathbb{R}^3$, aperto, $A \neq \emptyset$, e siano $f : A \to \
 \end{align*}
 per Schwarz \pencilnote{(poiché $f, F \in C^2(A)$)}.
 \end{proof}
-
+\newpage
 \subsection{Formula di Taylor}
 
-\begin{theorem}[Formula di Taylor con il resto di Lagrange]
+\begin{theorem}[Formula di Taylor con resto di Lagrange del II ordine]
 Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, $A$ aperto e sia $f \in C^2(A)$.
 
-Sia $P = (x, y) \in A$ e $(h, k) : (x + h, y + k) \in A$ e supponiamo che il segmento che congiunge $P$ e $P + (h, k)$ sia tutto contenuto in $A$.
+Siano $P = (x, y) \in A$ e $(h, k) \in \mathbb{R}^2$ tali che il segmento di estremi $P$ e $P + (h, k)$ sia contenuto in $A$.
 
 Allora $\exists \theta \in [0, 1]$:
 \[
@@ -1007,25 +1007,23 @@ F'(t) &= f_x(\gamma(t))\, h + f_y(\gamma(t))\, k = f_x(x + th, y + tk)\, h + f_y
 F''(t) &= f_{xx}(\gamma(t))\, h^2 + f_{xy}(\gamma(t))\, kh + f_{yx}(\gamma(t))\, hk + f_{yy}(\gamma(t))\, k^2 = \\
 &= f_{xx}(\gamma(t))\, h^2 + 2 f_{xy}(\gamma(t))\, kh + f_{yy}(\gamma(t))\, k^2 \qquad t \in [0, 1]
 \end{align*}
-Usando la formula di Taylor con il resto di Lagrange in $t = 0$ per $F$, si ha $\exists \theta \in [0, 1]$:
+Usando la formula di Taylor con il resto di Lagrange centrata in $t_0 = 0$ per $F$, per ogni $t \in [0, 1] \exists \theta \in (0, 1)$ (dipendente da $t$) tale che:
 \[
-F(t) = F(0) + F'(0) \cdot t + \frac{F''(\theta)}{2} t^2 \qquad t \in [0, 1]
+F(t) = F(0) + F'(0) \cdot t + \frac{F''(\theta)}{2} t^2
 \]
-per $t = 1$ si ha:
+In particolare, per $t = 1$ esiste $\theta \in (0, 1)$ tale che:
 \[
 F(1) = F(0) + F'(0) + \frac{F''(\theta)}{2}
 \]
 Sostituendo le loro espressioni si ottiene la formula di Taylor del 2° ordine con resto di Lagrange.
 \end{proof}
 
-\begin{theorem}[Form. di Taylor con il resto di Peano al II ordine]
-Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, e aperto e sia $f \in C^2(A)$.
+\begin{theorem}[Formula di Taylor con resto di Peano del II ordine]
+Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, $A$ aperto e sia $f \in C^2(A)$.
 
-Sia $P = (x, y) \in A$ e siano $(h, k) : (x + h, y + k) \in A$ e t.c. il segmento che collega $P$ e $P + (h, k)$ è contenuto in $A$.
-
-Allora vale la seg. formula di Taylor con il resto di Peano al II ordine:
+Sia $P = (x, y) \in A$. Allora, per $(h, k) \to (0, 0)$, vale la formula di Taylor con resto di Peano del II ordine:
 \[
-f(x + h, y + k) = f(x, y) + f_x(x, y)\, h + f_y(x, y)\, k + \frac{1}{2} \left[ f_{xx}(x, y)\, h^2 + 2 f_{xy}(x, y)\, hk + f_{yy}(x, y)\, k^2 \right] + o(h^2 + k^2)
+f(x + h, y + k) = f(x, y) + f_x(x, y)\, h + f_y(x, y)\, k + \frac{1}{2}\big[ f_{xx}(x, y)\, h^2 + 2 f_{xy}(x, y)\, hk + f_{yy}(x, y)\, k^2 \big] + o(h^2 + k^2)
 \]
 \end{theorem}
 
@@ -1088,7 +1086,7 @@ Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$ e aperto e
 \end{theorem}
 
 \begin{proof}
-\pencilnote{(In Analisi 1: $\underbrace{f(x) - f(x_0)}_{\Delta f \ge 0 \text{ in } I_\delta(x_0)} = f'(x_0)(x - x_0) + \dfrac{f''(x_0)}{2}(x - x_0)^2 + o(x - x_0)^2 \ge 0 \implies \dfrac{f(x) - f(x_0)}{(x - x_0)^2} = f''(x_0) + \dfrac{o((x - x_0)^2)}{(x - x_0)^2} \ge 0$).}
+\pencilnote{(In Analisi 1: $\underbrace{f(x) - f(x_0)}_{\Delta f \ge 0 \text{ in } I_\delta(x_0)} = f'(x_0)(x - x_0) + \dfrac{f''(x_0)}{2}(x - x_0)^2 + o((x - x_0)^2) \ge 0 \implies \dfrac{f(x) - f(x_0)}{(x - x_0)^2} = \dfrac{f''(x_0)}{2} + \dfrac{o((x - x_0)^2)}{(x - x_0)^2} \ge 0$).}
 
 Dim. il teo per il minimo. Hp: $(x_0, y_0)$ è un pto di min rel.
 \[
@@ -1128,7 +1126,9 @@ f(x_0 + h, y_0 + k) - f(x_0, y_0) = \langle \nabla f(x_0, y_0), (h, k) \rangle +
 \[
 F''(0) = f_{xx}(x_0, y_0)\, h^2 + 2 f_{xy}(x_0, y_0)\, hk + f_{yy}(x_0, y_0)\, k^2 \ge 0 \qquad \forall h, k
 \]
-\pencilnote{Nota bene: non c'è l'$o(h^2 + k^2)$, poiché vale $\forall h, k$.}
+
+\pencilnote{Nota: qui l'$o(h^2 + k^2)$ non c'è perché non lo stiamo cancellando da Taylor, ma usiamo direttamente $F''(0) \ge 0$ già trovata sopra.}
+
 \begin{itemize}
     \item Se $k = 0$ ho: $f_{xx}(x_0, y_0)\, h^2 \ge 0 \implies f_{xx}(x_0, y_0) \ge 0$
     \item Se $k \neq 0 \implies f_{xx}(x_0, y_0)\, \dfrac{h^2}{k^2} + 2 f_{xy}(x_0, y_0)\, \dfrac{h}{k} + f_{yy}(x_0, y_0) \ge 0$
