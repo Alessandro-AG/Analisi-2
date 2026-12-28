@@ -19,7 +19,7 @@ L &= \int_\gamma dL = \int_a^b \Big( F_1(\gamma(t))\, x'(t) + F_2(\gamma(t))\, y
 \[
 df(x_0, y_0, z_0) = \langle \nabla f(x_0, y_0, z_0), d\vec{r} \rangle = f_x(x_0, y_0, z_0)\, dx + f_y(x_0, y_0, z_0)\, dy + f_z(x_0, y_0, z_0)\, dz
 \]
-ha la stessa struttura di $dL$ (che è il differenziale di una funzione $f$ solo quando $\vec{F} = \nabla f$).}
+ha la stessa struttura di $dL$ (che è il differenziale di una funzione $f$ solo quando $F = \nabla f$).}
 
 \begin{definition}[Forma differenziale lineare]
 Sia $F$ un campo vettoriale continuo, $F : A \subseteq \mathbb{R}^n \to \mathbb{R}^n$, $A \neq \emptyset$, aperto.
@@ -109,8 +109,23 @@ F_n = g_{x_n}
 Se $A$ è connesso, allora tutte le primitive di $\omega$, se $\exists$, differiscono per una costante.
 \end{prop}
 
-\begin{proof}
-(vedi Analisi 1, per exe)
+\begin{proof} % Dimostrazione offerta da Lorenzo De Vero %
+Siano $g, h : A \to \mathbb{R}$ due primitive della forma differenziale $\omega$ (con $A \subseteq \mathbb{R}^n$ aperto connesso). Per definizione di primitiva, $g$ e $h$ sono di classe \(C^1\) su $A$, quindi differenziabili e vale
+\[
+\nabla g(x) = \nabla h(x) \qquad \forall\, x \in A
+\]
+(entrambi uguali al campo vettoriale associato a $\omega$). Definiamo la funzione $K : A \to \mathbb{R}$ ponendo
+\[
+K(x) := g(x) - h(x).
+\]
+Per linearità del gradiente si ha
+\[
+\nabla K(x) = \nabla g(x) - \nabla h(x) = 0 \qquad \forall\, x \in A.
+\]
+Poiché $A$ è un aperto connesso, per il teorema di caratterizzazione delle funzioni a gradiente nullo in un connesso esiste $c \in \mathbb{R}$ tale che $K(x) = c$ per ogni $x \in A$, ossia
+\[
+g(x) = h(x) + c \qquad \forall\, x \in A.
+\]
 \end{proof}
 
 \begin{esercizio}[EXE]

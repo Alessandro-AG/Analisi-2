@@ -1621,18 +1621,29 @@ Infine, essendo $g, F_x, F_y$ continue e $F_y(x, g(x)) > 0$, la formula $g'(x) =
 In $(x_0, y_0) \implies g'(x_0) = -\dfrac{F_x(x_0, y_0)}{F_y(x_0, y_0)}$.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.9]
-    \draw[->] (-0.4,0) -- (3.0,0) node[right] {$x$};
+\begin{tikzpicture}[
+    scale=0.9,
+    declare function={
+        g(\t)   = 1.25 + 0.5*(\t - 1.5) + 0.22*(\t - 1.5)^2;
+        tgt(\t) = 1.25 + 0.5*(\t - 1.5);
+    }
+]
+    \draw[->] (-0.4,0) -- (3.1,0) node[right] {$x$};
     \draw[->] (0,-0.4) -- (0,2.3) node[above] {$y$};
-    \draw (1.1,0.5) -- (1.1,2.0);
-    \draw (2.2,0.5) -- (2.2,2.0);
-    \draw[thick] (0.5,0.8) .. controls (1.2,1.15) and (1.8,1.35) .. (2.6,1.9) node[right] {\footnotesize $g(x)$};
-    \draw[dashed] (0.7,0.85) -- (2.5,1.75);
+
+    % Fascia simmetrica rispetto a x_0 = 1.5 (raggio 0.8)
+    \draw[gray!75] (0.7,0.45) -- (0.7,2.05);
+    \draw[gray!75] (2.3,0.45) -- (2.3,2.05);
+
+    % Curva y = g(x) e retta tangente in (x_0, y_0)
+    \draw[thick, smooth, samples=60, domain=0.45:2.55]
+        plot (\x,{g(\x)}) node[right] {\footnotesize $g(x)$};
+    \draw[dashed, gray!85!black] (0.55,{tgt(0.55)}) -- (2.55,{tgt(2.55)});
+
+    % Punto (x_0, y_0) e proiezioni
     \fill (1.5,1.25) circle (1.3pt);
-    \draw[dotted] (1.5,1.25) -- (1.5,0) node[below] {\footnotesize $x_0$};
+    \draw[dotted] (1.5,1.25) -- (1.5,0) node[anchor=base] at (1.5,-0.32) {\footnotesize $x_0$};
     \draw[dotted] (1.5,1.25) -- (0,1.25) node[left] {\footnotesize $y_0$};
-    \draw[dotted] (1.9,0) node[below] {\footnotesize $\bar{x}$} -- (1.9,0.2);
-    \draw[dotted] (2.1,0) node[below right] {\footnotesize $x$} -- (2.1,0.2);
 \end{tikzpicture}
 \end{center}
 \pencilnote{Retta tang. (Dini): $y = g(x_0) + g'(x_0)(x - x_0)$.}
