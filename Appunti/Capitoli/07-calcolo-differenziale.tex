@@ -1503,72 +1503,70 @@ h'(y) = -\frac{F_y(h(y), y)}{F_x(h(y), y)}, \qquad g'(x) = -\frac{F_x(x, g(x))}{
 \end{theorem}
 
 \begin{proof}
-Ovviamente $h(y_0) = x_0$, $g(x_0) = y_0$.
+Dimostriamo la (2) \pencilnote{(la (1) è analoga, con $h(y_0) = x_0$)}.
 
-Dimostriamo la (2) \pencilnote{(la (1) è analoga)}.
-
-Hp: $\begin{cases} F(x_0, y_0) = 0 \\ F_y(x_0, y_0) \neq 0 \end{cases} \implies$ (devo dim.) $\exists I_\delta(x_0), I_\sigma(y_0) : \exists! g(x), \ g : I_\delta(x_0) \to I_\sigma(y_0) \mid F(x, g(x)) = 0$.
+Hp: $\begin{cases} F(x_0, y_0) = 0 \\ F_y(x_0, y_0) \neq 0 \end{cases} \implies$ (devo dim.) $\exists I_\delta(x_0), I_\sigma(y_0) : \exists! g(x), \ g : I_\delta(x_0) \to I_\sigma(y_0) \mid F(x, g(x)) = 0 \ \forall x \in I_\delta(x_0)$.
 
 Più precisamente, si dimostra che:
 \begin{enumerate}
-    \item $\exists g(x) : I_\delta(x_0) \to I_\sigma(y_0)$
+    \item $\exists! g(x) : I_\delta(x_0) \to I_\sigma(y_0)$ t.c. $F(x, g(x)) = 0 \ \forall x \in I_\delta(x_0)$
     \item $g(x_0) = y_0$
     \item $g \in C^1$, \qquad $g'(x) = -\dfrac{F_x(x, g(x))}{F_y(x, g(x))}$
 \end{enumerate}
 
 %--------------------------------------------------------------
-\medskip
 \noindent\textbf{Passo 1: esistenza e unicità di $g$ (punti (1) e (2)).}
 
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
     \draw[->] (-0.4,0) -- (3.4,0) node[right] {$x$};
     \draw[->] (0,-0.4) -- (0,2.7) node[above] {$y$};
-    \draw (0.8,0.7) rectangle (2.6,2.1);
-    \draw[thick] (0.8,1.1) .. controls (1.5,1.35) and (2.0,1.5) .. (2.6,1.8);
-    \draw[dashed] (2.1,0.7) -- (2.1,2.1);
+    \draw (1.0,0.6) rectangle (2.4,2.2);
+    \draw[thick] (1.0,1.1) .. controls (1.5,1.3) and (1.9,1.5) .. (2.4,1.75);
+    \draw[dashed] (2.1,0.6) -- (2.1,2.2);
     \fill (1.7,1.4) circle (1.3pt);
     \draw[dotted] (1.7,1.4) -- (1.7,0) node[below] {\footnotesize $x_0$};
-    \draw[dotted] (0.8,0.7) -- (0.8,0) node[below left] {\footnotesize $x_0 - \delta$};
-    \draw[dotted] (2.6,0.7) -- (2.6,0) node[below right] {\footnotesize $x_0 + \delta$};
-    \draw[dotted] (0.8,1.4) -- (0,1.4) node[left] {\footnotesize $y_0$};
-    \draw[dotted] (0.8,2.1) -- (0,2.1) node[left] {\footnotesize $y_0 + \sigma$};
-    \draw[dotted] (0.8,0.7) -- (0,0.7) node[left] {\footnotesize $y_0 - \sigma$};
-    \node[above] at (1.2,2.1) {\footnotesize $+$};
-    \node[above] at (2.1,2.1) {\footnotesize $+$};
-    \node[below] at (1.2,0.7) {\footnotesize $-$};
-    \node[below] at (2.1,0.7) {\footnotesize $-$};
+    \draw[dotted] (1.0,0.6) -- (1.0,0) node[below] {\footnotesize $x_0 - \delta$};
+    \draw[dotted] (2.4,0.6) -- (2.4,0) node[below] {\footnotesize $x_0 + \delta$};
+    \draw[dotted] (1.7,1.4) -- (0,1.4) node[left] {\footnotesize $y_0$};
+    \draw[dotted] (1.0,2.2) -- (0,2.2) node[left] {\footnotesize $y_0 + \sigma$};
+    \draw[dotted] (1.0,0.6) -- (0,0.6) node[left] {\footnotesize $y_0 - \sigma$};
+    \node[above] at (1.3,2.2) {\footnotesize $+$};
+    \node[above] at (2.1,2.2) {\footnotesize $+$};
+    \node[below] at (1.3,0.6) {\footnotesize $-$};
+    \node[below] at (2.1,0.6) {\footnotesize $-$};
 \end{tikzpicture}
 \end{center}
 
 \begin{itemize}
-    \item Essendo $F_y(x_0, y_0) \neq 0 \implies$ ha un segno, supponiamo $F_y(x_0, y_0) > 0$.
-    \item Per il T.P.S., $\exists$ un intorno del tipo $I_\sigma(x_0) \times I_\sigma(y_0) \subseteq A$ t.c. $F_y(x, y) > 0$ $\forall (x, y) \in I_\sigma(x_0) \times I_\sigma(y_0)$ \pencilnote{(creo il quadrato con $F_y > 0$)}.
+    \item Essendo $F_y(x_0, y_0) \neq 0 \implies$ ha un segno, supponiamo $F_y(x_0, y_0) > 0$ (il caso $< 0$ è analogo).
+    \item Per il T.P.S. (restringendosi dentro l'intorno aperto dato dal T.P.S.), $\exists \sigma > 0$ t.c. il quadrato chiuso $[x_0 - \sigma, x_0 + \sigma] \times [y_0 - \sigma, y_0 + \sigma] \subseteq A$ e $F_y(x, y) > 0$ $\forall (x, y) \in [x_0 - \sigma, x_0 + \sigma] \times [y_0 - \sigma, y_0 + \sigma]$ \pencilnote{(creo il quadrato con $F_y > 0$)}.
     \item \pencilnote{(Costruisco i segni su un punto dei due lati)} Fissiamo $x_0$ e considero $F(x_0, y) = f(y)$ $\nearrow_{S}$ (st. crescente).
-    \item Quindi essendo $f'(y) > 0 \implies F(x_0, y_0 - \sigma) < 0$ e $F(x_0, y_0 + \sigma) > 0$.
-    \item Quindi per il TPS $\exists \delta \le \sigma$ t.c. $F(x, y_0 + \sigma) > 0$ in $I_\delta(x_0)$ e $F(x, y_0 - \sigma) < 0$ in $I_\delta(x_0)$ \pencilnote{(prolungo per tutti i lati)}.
+    \item Quindi essendo $f'(y) > 0$ e $f(y_0) = F(x_0, y_0) = 0 \implies F(x_0, y_0 - \sigma) < 0$ e $F(x_0, y_0 + \sigma) > 0$.
+    \item Quindi per il TPS applicato alle due funzioni continue $x \mapsto F(x, y_0 \pm \sigma)$ in $x_0$, $\exists \delta \le \sigma$ t.c. $F(x, y_0 + \sigma) > 0$ e $F(x, y_0 - \sigma) < 0$ in $[x_0 - \delta, x_0 + \delta]$ \pencilnote{(contenuto in entrambi gli intorni aperti; prolungo solo sui due lati orizzontali)}.
     \item Sia $x \in I_\delta(x_0)$:
     \[
     F(x, y_0 - \sigma) \cdot F(x, y_0 + \sigma) < 0 \qquad \text{per costruzione.}
     \]
     Se riguardo $F(x, y)$ come sola funzione di $y$ nell'intervallo $[y_0 - \sigma, y_0 + \sigma]$, \pencilnote{(per il teorema degli zeri e la stretta monotonia)}:
     \[
-    \exists! g(x) : f(g(x)) = 0 \implies \exists! g(x) : F(x, g(x)) = 0.
+    \exists! g(x) \in ]y_0 - \sigma, y_0 + \sigma[ : F(x, g(x)) = 0 \qquad \text{\pencilnote{(estremi esclusi, poiché $F(x, y_0 \pm \sigma) \neq 0$)}.}
     \]
+    \item Per $x = x_0$, poiché $y_0 \in I_\sigma(y_0)$ e $F(x_0, y_0) = 0$, per unicità $g(x_0) = y_0$.
 \end{itemize}
 
 %--------------------------------------------------------------
-\medskip
+
 \noindent\textbf{Passo 2: $g \in C^1$ e formula della derivata (punto (3)).}
 
-Per la derivata \pencilnote{(per averla devo avere $g \in C^1$)}:
+Per la derivata \pencilnote{(idea preliminare; per averla devo avere $g$ derivabile)}:
 \[
 \langle \nabla F(x, g(x)), (1, g'(x)) \rangle = 0 \iff F_x(x, g(x)) + g'(x) F_y(x, g(x)) = 0
 \]
 
 La (3) si dim. calcolando il rapp. incr.:
 \[
-x, \bar{x} \in I_\delta(x_0) \to \frac{g(x) - g(\bar{x})}{x - \bar{x}} \qquad \text{\pencilnote{($\implies$ non conosco $g(x) \implies$ uso $F!$)}}
+x, \bar{x} \in I_\delta(x_0), \ x \neq \bar{x} \to \frac{g(x) - g(\bar{x})}{x - \bar{x}} \qquad \text{\pencilnote{($\implies$ non conosco $g(x) \implies$ uso $F!$)}}
 \]
 $\implies F(x, g(x)) = F(\bar{x}, g(\bar{x})) = 0 \implies$ uso Lagrange:
 
@@ -1576,12 +1574,12 @@ $\implies F(x, g(x)) = F(\bar{x}, g(\bar{x})) = 0 \implies$ uso Lagrange:
 \begin{tikzpicture}[scale=0.85]
     \draw[->] (-0.3,0) -- (2.6,0);
     \draw[->] (0,-0.3) -- (0,1.8);
-    \coordinate (Q) at (0.7,0.6);
-    \coordinate (P) at (2.0,1.3);
-    \coordinate (M) at (1.35,0.95);
-    \draw (Q) -- (P);
-    \fill (Q) circle (1.3pt) node[below right] {\footnotesize $(\bar{x}, g(\bar{x}))$};
-    \fill (P) circle (1.3pt) node[above right] {\footnotesize $(x, g(x))$};
+    \coordinate (P) at (0.7,0.65);
+    \coordinate (Q) at (2.0,1.35);
+    \coordinate (M) at (1.35,1.0);
+    \draw (P) -- (Q);
+    \fill (P) circle (1.3pt) node[below right] {\footnotesize $(x, g(x))$};
+    \fill (Q) circle (1.3pt) node[above right] {\footnotesize $(\bar{x}, g(\bar{x}))$};
     \fill (M) circle (1.3pt) node[above left] {\footnotesize $(\xi, \eta)$};
 \end{tikzpicture}
 \end{center}
@@ -1589,9 +1587,11 @@ $\implies F(x, g(x)) = F(\bar{x}, g(\bar{x})) = 0 \implies$ uso Lagrange:
 \begin{equation*}
 F(x, g(x)) - F(\bar{x}, g(\bar{x})) = F_x(\xi, \eta)(x - \bar{x}) + F_y(\xi, \eta)(g(x) - g(\bar{x})) = 0 \tag{$*$}
 \end{equation*}
-$(\xi, \eta)$ si trova sul segmento di estremi $P(x, g(x))$, $Q = (\bar{x}, g(\bar{x}))$:
+Poiché $\overline{Q} = [x_0 - \delta, x_0 + \delta] \times [y_0 - \sigma, y_0 + \sigma]$ è convesso, il segmento tra $(x, g(x))$ e $(\bar{x}, g(\bar{x}))$ vi è interamente contenuto: ciò giustifica Lagrange ($F \in C^1$) e garantisce $F_y(\xi, \eta) > 0$ (autorizzando a dividere per $F_y(\xi, \eta)$).
+
+$(\xi, \eta)$ si trova sul segmento di estremi $P(x, g(x))$, $Q_0 = (\bar{x}, g(\bar{x}))$:
 \[
-\xi \in [x, \bar{x}], \quad \eta \in [g(x), g(\bar{x})] \qquad \xi \to \bar{x} \text{ se } x \to \bar{x}
+\xi \in [x, \bar{x}], \quad \eta \in [g(x), g(\bar{x})] \text{ \pencilnote{(supp. $x < \bar{x}$ e $g(x) \le g(\bar{x})$; altri ordini analoghi)}} \qquad \xi \to \bar{x} \text{ se } x \to \bar{x}
 \]
 $\eta \to ?$ se $x \to \bar{x}$, ovvero $\boxed{g(x) \to g(\bar{x}) \text{ se } x \to \bar{x}}$? \pencilnote{($g$ è continua?)}
 
@@ -1602,16 +1602,19 @@ g(x) - g(\bar{x}) = \frac{-F_x(\xi, \eta)(x - \bar{x})}{F_y(\xi, \eta)} \implies
 \[
 |g(x) - g(\bar{x})| = \frac{|F_x(\xi, \eta)|}{|F_y(\xi, \eta)|} \underbrace{|x - \bar{x}|}_{\to 0}
 \]
-\pencilnote{$\dfrac{|F_x(\xi, \eta)|}{|F_y(\xi, \eta)|}$: la chiamo $f(x, y) \to$ non devo avere forma indeterminata; è continua (perché $F_y > 0$) in un compatto $\implies$ uso Weierstrass $\implies \exists \max_Q f(x, y) = M$.}
+\pencilnote{$\dfrac{|F_x(\xi, \eta)|}{|F_y(\xi, \eta)|}$mi serve che il quoziente sia limitato (limitata per infinitesima tende a $0$); è continua (poiché $F_x, F_y$ sono continue da $F \in C^1(A)$ e $F_y > 0$) nel compatto $\overline{Q}$ (rettangolo chiuso) $\implies$ uso Weierstrass $\implies \exists \max_{\overline{Q}} \dfrac{|F_x(\xi, \eta)|}{|F_y(\xi, \eta)|} = M$.}
 
 Dunque
 \[
 |g(x) - g(\bar{x})| = \left| \frac{F_x(\xi, \eta)}{F_y(\xi, \eta)} \right| |x - \bar{x}| \le M \underbrace{|x - \bar{x}|}_{\to 0} \implies g(x) \to g(\bar{x})
 \]
-Quindi $g$ è continua in $\bar{x} \implies$
+Quindi $g$ è continua in $\bar{x}$ (ed essendo $\eta$ compreso tra $g(x)$ e $g(\bar{x})$, per i carabinieri $\eta \to g(\bar{x})$, quindi $(\xi, \eta) \to (\bar{x}, g(\bar{x}))$) $\implies$
 \[
-\frac{g(x) - g(\bar{x})}{x - \bar{x}} = -\frac{F_x(\xi, \eta)}{F_y(\xi, \eta)} \to -\frac{F_x(\bar{x}, g(\bar{x}))}{F_y(\bar{x}, g(\bar{x}))}
+\frac{g(x) - g(\bar{x})}{x - \bar{x}} = -\frac{F_x(\xi, \eta)}{F_y(\xi, \eta)} \xrightarrow{x \to \bar{x}} -\frac{F_x(\bar{x}, g(\bar{x}))}{F_y(\bar{x}, g(\bar{x}))} = g'(\bar{x})
 \]
+per continuità di $F_x, F_y$ e $F_y(\bar{x}, g(\bar{x})) > 0$.
+
+Infine, essendo $g, F_x, F_y$ continue e $F_y(x, g(x)) > 0$, la formula $g'(x) = -\dfrac{F_x(x, g(x))}{F_y(x, g(x))}$ mostra che anche $g'$ è continua, cioè $g \in C^1(I_\delta(x_0))$.
 \end{proof}
 
 \begin{oss}

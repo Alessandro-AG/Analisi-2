@@ -715,9 +715,9 @@ s : [a, b] \to [0, l(\gamma)], \qquad t \mapsto s(t) = \int_a^t |\gamma'(\tau)| 
 
 La funzione $s$ gode delle seguenti proprietà:
 \begin{enumerate}
-    \item $s : [a, b] \to [0, l(\gamma)]$ è ben definita e suriettiva \pencilnote{($c = 0, \ d = l(\gamma)$)};
     \item $s \in C^1([a, b])$ e $s'(t) = |\gamma'(t)| \quad \forall t \in [a, b]$ \pencilnote{(teo. fond. del calcolo integrale)};
-    \item $s'(t) > 0 \quad \forall t \in ]a, b[$ \pencilnote{($\leftarrow$ per regolarità; per Lagrange $s$ è str. crescente su $[a, b]$, quindi biettiva e invertibile con $s^{-1}$ continua su $[0, l(\gamma)]$)}.
+    \item $s'(t) > 0 \quad \forall t \in ]a, b[$ \pencilnote{($\leftarrow$ per regolarità)};
+    \item $s : [a, b] \to [0, l(\gamma)]$ è ben definita, suriettiva e iniettiva, quindi biettiva e invertibile con $s^{-1}$ continua su $[0, l(\gamma)]$ \pencilnote{($c = 0, \ d = l(\gamma)$; da (1) e (2), per il criterio di monotonia stretta $s$ è str. crescente su $[a, b]$, quindi $0 = s(a) \le s(t) \le s(b) = l(\gamma)$ e $s$ è iniettiva; per continuità e valori intermedi è suriettiva su $[0, l(\gamma)]$, e l'inversa di una continua str. monotona su un intervallo è continua)}.
 \end{enumerate}
 
 \underline{Definisco} la riparametrizzazione $\psi : [0, l(\gamma)] \to \mathbb{R}^2$ mediante
@@ -728,7 +728,7 @@ Derivando per $\tau \in ]0, l(\gamma)[$ \pencilnote{(dove $s^{-1}(\tau) \in ]a, 
 \[
 \psi'(\tau) = \gamma'(s^{-1}(\tau)) \cdot \frac{1}{s'(s^{-1}(\tau))} = \frac{\gamma'(s^{-1}(\tau))}{|\gamma'(s^{-1}(\tau))|}, \qquad \tau \in ]0, l(\gamma)[ \qquad \text{\pencilnote{(è un versore: $|\psi'(\tau)| = 1$)}}
 \]
-\pencilnote{(Si ha $\gamma \sim \psi$ tramite $s$ — con $s^{-1} \in C^1([0, l(\gamma)])$ e la formula valida su tutto $[0, l(\gamma)]$ — soltanto se $|\gamma'(t)| > 0$ anche negli estremi $a$ e $b$.)}
+\pencilnote{(Si ha $\gamma \sim \psi$ tramite $s$, con $s^{-1} \in C^1([0, l(\gamma)])$ e la formula valida su tutto $[0, l(\gamma)]$, se e solo se $|\gamma'(t)| > 0$ anche negli estremi $a$ e $b$.)}
 
 In forma differenziale, posso dire che:
 \[
