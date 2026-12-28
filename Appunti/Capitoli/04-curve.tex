@@ -404,7 +404,7 @@ x(\theta) = \rho(\theta) \cos\theta \\
 y(\theta) = \rho(\theta) \sin\theta
 \end{cases} \quad \theta \in [-\pi, \pi]
 \]
-\pencilnote{(è regolare; in $[0, 2\pi]$ non lo sarebbe)}
+\pencilnote{(è regolare con questa def. perché la cuspide in $(0, 0)$ cade agli estremi $\theta = \pm\pi$; in $[0, 2\pi]$ non lo sarebbe)}
 
 \begin{center}
 \begin{tikzpicture}[scale=0.95]
@@ -582,9 +582,9 @@ Se le curve hanno lo stesso orientamento \pencilnote{($\stackrel{\circ}{\sim}$)}
 \begin{proof}
 $\varphi \sim \psi \implies \exists g : [a, b] \to [c, d]$ diffeomorfismo \pencilnote{($g' > 0$ o $g' < 0$)} tale che $\varphi(t) = \psi(g(t))$.
 
-Sia $t_0 \in [a, b]$, calc. il vers. tang.: $T_\varphi(t_0)$.
+Sia $t_0 \in ]a, b[$, calc. il vers. tang.: $T_\varphi(t_0)$.
 
-Sia $P_0 = \varphi(t_0)$ e sia $\tau_0 : g(t_0) = \tau_0$ e $P_0 = \psi(\tau_0)$
+Sia $P_0 = \varphi(t_0)$ e sia $\tau_0 = g(t_0)$ \pencilnote{(poiché $g$ è continua, str. monotona e suriettiva su $[c, d]$, da $t_0 \in ]a, b[$ segue $\tau_0 \in ]c, d[$)}, così $P_0 = \psi(\tau_0)$:
 \[
 T_\varphi(t_0) = \frac{\varphi'(t_0)}{\vert \varphi'(t_0) \vert} = \frac{\frac{d}{dt}(\psi(g(t)))}{\left\vert \frac{d}{dt}(\psi(g(t))) \right\vert} \Bigg|_{t = t_0} = \frac{\psi'(\overbrace{g(t_0)}^{\tau_0}) g'(t_0)}{\vert \psi'(\underbrace{g(t_0)}_{\tau_0}) \vert \, \vert g'(t_0) \vert} = T_\psi(\tau_0) \frac{g'(t_0)}{\vert g'(t_0) \vert}
 \]
@@ -717,17 +717,19 @@ La funzione $s$ gode delle seguenti proprietà:
 \begin{enumerate}
     \item $s : [a, b] \to [0, l(\gamma)]$ è ben definita e suriettiva \pencilnote{($c = 0, \ d = l(\gamma)$)};
     \item $s \in C^1([a, b])$ e $s'(t) = |\gamma'(t)| \quad \forall t \in [a, b]$ \pencilnote{(teo. fond. del calcolo integrale)};
-    \item $s'(t) > 0 \quad \forall t \in ]a, b[$ \pencilnote{($\leftarrow$ per regolarità)}.
+    \item $s'(t) > 0 \quad \forall t \in ]a, b[$ \pencilnote{($\leftarrow$ per regolarità; per Lagrange $s$ è str. crescente su $[a, b]$, quindi biettiva e invertibile con $s^{-1}$ continua su $[0, l(\gamma)]$)}.
 \end{enumerate}
 
 \underline{Definisco} la riparametrizzazione $\psi : [0, l(\gamma)] \to \mathbb{R}^2$ mediante
 \[
 \psi(\tau) = \gamma(s^{-1}(\tau)), \qquad \tau \in [0, l(\gamma)].
 \]
-Per costruzione $\gamma \sim \psi$, e derivando si ottiene:
+Derivando per $\tau \in ]0, l(\gamma)[$ \pencilnote{(dove $s^{-1}(\tau) \in ]a, b[$ e quindi $s'(s^{-1}(\tau)) > 0$)} si ottiene:
 \[
-\psi'(\tau) = \gamma'(s^{-1}(\tau)) \cdot \frac{1}{s'(s^{-1}(\tau))} = \frac{\gamma'(s^{-1}(\tau))}{|\gamma'(s^{-1}(\tau))|} \qquad \text{\pencilnote{(è un versore: $|\psi'(\tau)| = 1$)}}
+\psi'(\tau) = \gamma'(s^{-1}(\tau)) \cdot \frac{1}{s'(s^{-1}(\tau))} = \frac{\gamma'(s^{-1}(\tau))}{|\gamma'(s^{-1}(\tau))|}, \qquad \tau \in ]0, l(\gamma)[ \qquad \text{\pencilnote{(è un versore: $|\psi'(\tau)| = 1$)}}
 \]
+\pencilnote{(Si ha $\gamma \sim \psi$ tramite $s$ — con $s^{-1} \in C^1([0, l(\gamma)])$ e la formula valida su tutto $[0, l(\gamma)]$ — soltanto se $|\gamma'(t)| > 0$ anche negli estremi $a$ e $b$.)}
+
 In forma differenziale, posso dire che:
 \[
 \underbrace{|\gamma'(t)|}_{\frac{ds}{dt}} \, dt = ds

@@ -220,10 +220,8 @@ Per il lemma, $A$ e $B$ sono \textbf{separati}.
     \[
         \iint_E x e^y \,dx\,dy, \qquad E = \{ 0 \le x \le 1,\ x^2 + y^2 \le 1,\ y \ge 0 \}.
     \]
-\end{esercizio}
 
-\begin{solution}
-    $E$ è il quarto di cerchio unitario nel primo quadrante, quindi può essere scritto in entrambi i modi:
+    $E$ è il quarto di cerchio unitario nel primo quadrante (insieme compatto), sul quale $f(x, y) = x e^y$ è continua; valgono dunque le formule di riduzione (Fubini--Tonelli). $E$ può essere descritto come dominio normale in entrambi i modi:
     \[
         E = \{ x \in [0,1],\ 0 \le y \le \sqrt{1 - x^2} \}
         \qquad \text{oppure} \qquad
@@ -231,22 +229,22 @@ Per il lemma, $A$ e $B$ sono \textbf{separati}.
     \]
 
     \medskip
-    \textbf{Prima parametrizzazione} (normale rispetto a $x$):
+    \textbf{Prima descrizione} (normale rispetto all'asse $x$):
     \[
         \iint_E x e^y \,dx\,dy
         = \int_0^1 \left[ x \int_0^{\sqrt{1-x^2}} e^y \,dy \right] dx
         = \int_0^1 x \left[ e^{\sqrt{1-x^2}} - e^0 \right] dx
         = \int_0^1 x\, e^{\sqrt{1-x^2}} \,dx - \int_0^1 x \,dx .
     \]
-    Nel primo integrale poniamo $t = \sqrt{1-x^2}$, da cui
+    Nel primo integrale effettuiamo due sostituzioni regolari di classe $C^1$ su $[0, 1]$: prima $u = 1 - x^2$ (con $du = -2x \,dx$, $x = 0 \mapsto u = 1$, $x = 1 \mapsto u = 0$) e poi $u = t^2$ con $t \in [0, 1]$ (con $du = 2t \,dt$, $u = 0 \mapsto t = 0$, $u = 1 \mapsto t = 1$). Otteniamo (essendo $\sqrt{t^2} = t$ per $t \in [0, 1]$):
     \[
-        dt = \frac{-2x}{2\sqrt{1-x^2}} \,dx = -\frac{x}{t} \,dx
-        \quad \Longrightarrow \quad -t \,dt = x \,dx,
-    \]
-    con $x = 0 \mapsto t = 1$ e $x = 1 \mapsto t = 0$. Quindi
-    \[
-        \int_0^1 x\, e^{\sqrt{1-x^2}} \,dx = \int_1^0 e^t (-t) \,dt = \int_0^1 t e^t \,dt
-        = \Big[ e^t (t - 1) \Big]_0^1 = 1,
+        \int_0^1 x\, e^{\sqrt{1-x^2}} \,dx
+        = \int_1^0 e^{\sqrt{u}} \left(-\frac{1}{2}\right) du
+        = \frac{1}{2} \int_0^1 e^{\sqrt{u}} \,du
+        = \frac{1}{2} \int_0^1 e^{\sqrt{t^2}} (2t) \,dt
+        = \int_0^1 t e^t \,dt
+        = \Big[ e^t (t - 1) \Big]_0^1
+        = 0 - (-1) = 1,
     \]
     e dunque
     \[
@@ -254,48 +252,56 @@ Per il lemma, $A$ e $B$ sono \textbf{separati}.
     \]
 
     \medskip
-    \textbf{Seconda parametrizzazione} (``l'altra'', normale rispetto a $y$):
+    \textbf{Seconda descrizione} (``l'altra'', normale rispetto all'asse $y$):
     \[
         \iint_E x e^y \,dx\,dy
         = \int_0^1 e^y \left[ \int_0^{\sqrt{1-y^2}} x \,dx \right] dy
         = \int_0^1 e^y \left[ \frac{x^2}{2} \right]_0^{\sqrt{1-y^2}} dy
-        = \int_0^1 e^y \, \frac{1 - y^2}{2} \,dy .
+        = \frac{1}{2} \int_0^1 e^y (1 - y^2) \,dy .
     \]
     Integrando due volte per parti:
     \[
         \frac{1}{2} \int_0^1 e^y (1 - y^2) \,dy
         = \frac{1}{2} \Big[ e^y (1 - y^2) + 2 e^y (y - 1) \Big]_0^1
         = \frac{1}{2} \Big[ e^y (-y^2 + 2y - 1) \Big]_0^1
-        = \frac{1}{2} \big( 0 + 1 \big) = \frac{1}{2},
+        = \frac{1}{2} \big( 0 - (-1) \big) = \frac{1}{2},
     \]
     in accordo con il primo calcolo.
-\end{solution}
+\end{esercizio}
 
 \begin{esercizio}
     Calcolare
     \[
         \iint_D \frac{\sin y}{y} \,dx\,dy, \qquad D = \{ 0 \le x \le 1,\ \pi x \le y \le \pi \}.
     \]
-\end{esercizio}
 
-\begin{solution}
+    $D$ è un triangolo compatto e, poiché $0 \le \pi x \le y$, l'unico punto di $D$ in cui $y = 0$ è $(0, 0)$. Posto
+    \[
+        g(y) = \begin{cases}
+            \dfrac{\sin y}{y} & \text{se } y \in (0, \pi] \\[6pt]
+            1 & \text{se } y = 0,
+        \end{cases}
+    \]
+    la funzione $(x, y) \mapsto g(y)$ estende con continuità l'integranda a tutto $D$ (dato che $\lim_{y \to 0^+} \frac{\sin y}{y} = 1$). Poiché il singolo punto $(0, 0)$ ha misura nulla, l'integrale non cambia e si applicano le formule di riduzione.
+
     Integrando prima in $y$ si avrebbe
     \[
-        \int_0^1 \left[ \int_{\pi x}^{\pi} \frac{\sin y}{y} \,dy \right] dx = \; ??
+        \int_0^1 \left[ \int_{\pi x}^{\pi} g(y) \,dy \right] dx = \; ??
     \]
-    ma $\dfrac{\sin y}{y}$ non ha una primitiva elementare. Conviene allora descrivere $D$ come dominio normale rispetto a $y$:
+    ma $\dfrac{\sin y}{y}$ non ha una primitiva elementare. Conviene allora descrivere $D$ come dominio normale rispetto all'asse $y$:
     \[
-        D = \left\{ 0 \le y \le \pi,\ 0 \le x \le \frac{y}{\pi} \right\}.
+        D = \left\{ 0 \le y \le \pi,\ 0 \le x \le \frac{y}{\pi} \right\}
     \]
-    Risulta
+    (la disuguaglianza $x \le 1$ è automatica poiché $y \le \pi \implies y/\pi \le 1$). Osservando che $g(y)\,\dfrac{y}{\pi} = \dfrac{\sin y}{\pi}$ per ogni $y \in [0, \pi]$ (compreso $y = 0$, dove entrambi i membri valgono $0$), risulta:
     \[
         \iint_D \frac{\sin y}{y} \,dx\,dy
-        = \int_0^{\pi} \left[ \frac{\sin y}{y} \int_0^{y/\pi} dx \right] dy
+        = \iint_D g(y) \,dx\,dy
+        = \int_0^{\pi} \left[ g(y) \int_0^{y/\pi} dx \right] dy
         = \int_0^{\pi} \frac{\sin y}{\pi} \,dy
         = \left[ -\frac{\cos y}{\pi} \right]_0^{\pi}
         = \frac{2}{\pi} .
     \]
-\end{solution}
+\end{esercizio}
 
 \subsection{Cambio di variabili negli integrali doppi}
 
@@ -1025,66 +1031,101 @@ Sia $f : E \subseteq \mathbb{R}^3 \to \mathbb{R}$ continua.
 \begin{tikzpicture}[scale=0.85]
     % Schema 1: Riduzione per fili
     \begin{scope}[shift={(-2.6,0)}]
-        \draw[->] (0,0) -- (2.3,0) node[right] {\footnotesize $y$};
+        \draw[->] (0,0) -- (2.5,0) node[right] {\footnotesize $y$};
         \draw[->] (0,0) -- (0,2.5) node[above] {\footnotesize $z$};
         \draw[->] (0,0) -- (-1.0,-0.85) node[below left] {\footnotesize $x$};
 
-        % Proiezione D
-        \draw[dashed] plot[smooth cycle, tension=0.75] coordinates {
-            (-0.3,-0.32) (0.45,-0.62) (1.35,-0.32) (0.6,-0.08)
-        };
-        \node[right] at (1.4,-0.32) {\footnotesize $D$};
+        \begin{scope}[shift={(0.50,0)}]
+            % Proiezione D
+            \fill[blue!10] plot[smooth cycle, tension=0.75] coordinates {
+                (-0.3,-0.32) (0.45,-0.62) (1.35,-0.32) (0.6,-0.08)
+            };
+            \draw[dashed] plot[smooth cycle, tension=0.75] coordinates {
+                (-0.3,-0.32) (0.45,-0.62) (1.35,-0.32) (0.6,-0.08)
+            };
+            \node[right] at (1.4,-0.32) {\footnotesize $D$};
 
-        % Cilindroide E
-        \fill[gray!12] (-0.3,0.8)
-            .. controls (0.15,0.25) and (0.8,0.85) .. (1.35,0.48)
-            -- (1.35,2.05)
-            .. controls (0.8,2.5) and (0.15,2.15) .. (-0.3,1.65)
-            -- cycle;
-        \draw[thick] (-0.3,0.8) .. controls (0.15,0.25) and (0.8,0.85) .. (1.35,0.48);
-        \draw[dashed] (-0.3,0.8) .. controls (0.2,1.12) and (0.85,0.9) .. (1.35,0.48);
-        \draw[thick] (-0.3,1.65) .. controls (0.2,1.28) and (0.8,2.2) .. (1.35,2.05);
-        \draw[thick] (-0.3,1.65) .. controls (0.15,2.15) and (0.8,2.5) .. (1.35,2.05);
-        \draw[thick] (-0.3,0.8) -- (-0.3,1.65);
-        \draw[thick] (1.35,0.48) -- (1.35,2.05);
+            % Cilindroide E e superfici inferiore/superiore
+            \fill[blue!10] (-0.3,0.8)
+                .. controls (0.15,0.25) and (0.8,0.85) .. (1.35,0.48)
+                -- (1.35,2.05)
+                .. controls (0.8,2.5) and (0.15,2.15) .. (-0.3,1.65)
+                -- cycle;
+            \fill[blue!14] (-0.3,0.8)
+                .. controls (0.15,0.25) and (0.8,0.85) .. (1.35,0.48)
+                .. controls (0.85,0.9) and (0.2,1.12) .. (-0.3,0.8)
+                -- cycle;
+            \fill[blue!14] (-0.3,1.65)
+                .. controls (0.2,1.28) and (0.8,2.2) .. (1.35,2.05)
+                .. controls (0.8,2.5) and (0.15,2.15) .. (-0.3,1.65)
+                -- cycle;
+            \draw[dashed] (-0.3,0.8) .. controls (0.2,1.12) and (0.85,0.9) .. (1.35,0.48);
 
-        % Filo verticale
-        \draw[thick] (0.55,0.58) -- (0.55,1.88);
-        \draw[dotted] (0.55,-0.35) -- (0.55,0.58);
-        \fill (0.55,-0.35) circle (1pt);
-        \fill (0.55,0.58) circle (1pt);
-        \fill (0.55,1.88) circle (1pt);
+            % Fili verticali secondari
+            \foreach \x/\yb/\yt in {-0.01/0.76/1.75, 0.23/0.75/1.86, 0.84/0.71/2.11, 1.10/0.63/2.13} {
+                \draw[blue!45] (\x,\yb) -- (\x,\yt);
+                \fill[blue!45] (\x,\yb) circle (0.7pt);
+                \fill[blue!45] (\x,\yt) circle (0.7pt);
+            }
 
-        \node[right] at (1.4,2.05) {\footnotesize $\beta(x, y)$};
-        \node[right] at (1.4,0.48) {\footnotesize $\alpha(x, y)$};
-        \node[below] at (0.55,-0.9) {\footnotesize Per fili};
+            % Contorno di E
+            \draw[thick] (-0.3,0.8) .. controls (0.15,0.25) and (0.8,0.85) .. (1.35,0.48);
+            \draw[thick] (-0.3,1.65) .. controls (0.2,1.28) and (0.8,2.2) .. (1.35,2.05);
+            \draw[thick] (-0.3,1.65) .. controls (0.15,2.15) and (0.8,2.5) .. (1.35,2.05);
+            \draw[thick] (-0.3,0.8) -- (-0.3,1.65);
+            \draw[thick] (1.35,0.48) -- (1.35,2.05);
+
+            % Filo verticale evidenziato
+            \draw[dotted, blue!75!black] (0.55,-0.35) -- (0.55,0.74);
+            \draw[very thick, blue!75!black] (0.55,0.74) -- (0.55,2.00);
+            \fill[blue!75!black] (0.55,-0.35) circle (1.3pt);
+            \fill[blue!75!black] (0.55,0.74) circle (1.4pt);
+            \fill[blue!75!black] (0.55,2.00) circle (1.4pt);
+
+            \node[right] at (1.4,2.05) {\footnotesize $\beta(x, y)$};
+            \node[right] at (1.4,0.48) {\footnotesize $\alpha(x, y)$};
+            \node[below] at (0.55,-0.9) {\footnotesize Per fili};
+        \end{scope}
     \end{scope}
 
     % Schema 2: Riduzione per strati
     \begin{scope}[shift={(2.6,0)}]
-        \draw[->] (0,0) -- (2.3,0) node[right] {\footnotesize $y$};
+        \draw[->] (0,0) -- (2.5,0) node[right] {\footnotesize $y$};
         \draw[->] (0,0) -- (0,2.5) node[above] {\footnotesize $z$};
         \draw[->] (0,0) -- (-1.0,-0.85) node[below left] {\footnotesize $x$};
 
-        % Cilindroide E
-        \fill[gray!12] (-0.3,0.8)
-            .. controls (0.15,0.25) and (0.8,0.85) .. (1.35,0.48)
-            -- (1.35,2.05)
-            .. controls (0.8,2.5) and (0.15,2.15) .. (-0.3,1.65)
-            -- cycle;
-        \draw[thick] (-0.3,0.8) .. controls (0.15,0.25) and (0.8,0.85) .. (1.35,0.48);
-        \draw[dashed] (-0.3,0.8) .. controls (0.2,1.12) and (0.85,0.9) .. (1.35,0.48);
-        \draw[thick] (-0.3,1.65) .. controls (0.2,1.28) and (0.8,2.2) .. (1.35,2.05);
-        \draw[thick] (-0.3,1.65) .. controls (0.15,2.15) and (0.8,2.5) .. (1.35,2.05);
-        \draw[thick] (-0.3,0.8) -- (-0.3,1.65);
-        \draw[thick] (1.35,0.48) -- (1.35,2.05);
+        \begin{scope}[shift={(0.50,0)}]
+            % Cilindroide E e superfici inferiore/superiore
+            \fill[blue!10] (-0.3,0.8)
+                .. controls (0.15,0.25) and (0.8,0.85) .. (1.35,0.48)
+                -- (1.35,2.05)
+                .. controls (0.8,2.5) and (0.15,2.15) .. (-0.3,1.65)
+                -- cycle;
+            \fill[blue!14] (-0.3,0.8)
+                .. controls (0.15,0.25) and (0.8,0.85) .. (1.35,0.48)
+                .. controls (0.85,0.9) and (0.2,1.12) .. (-0.3,0.8)
+                -- cycle;
+            \fill[blue!14] (-0.3,1.65)
+                .. controls (0.2,1.28) and (0.8,2.2) .. (1.35,2.05)
+                .. controls (0.8,2.5) and (0.15,2.15) .. (-0.3,1.65)
+                -- cycle;
+            \draw[dashed] (-0.3,0.8) .. controls (0.2,1.12) and (0.85,0.9) .. (1.35,0.48);
+            \draw[thick] (-0.3,0.8) .. controls (0.15,0.25) and (0.8,0.85) .. (1.35,0.48);
+            \draw[thick] (-0.3,1.65) .. controls (0.2,1.28) and (0.8,2.2) .. (1.35,2.05);
+            \draw[thick] (-0.3,1.65) .. controls (0.15,2.15) and (0.8,2.5) .. (1.35,2.05);
+            \draw[thick] (-0.3,0.8) -- (-0.3,1.65);
+            \draw[thick] (1.35,0.48) -- (1.35,2.05);
 
-        % Strato orizzontale E_z
-        \fill[gray!35] (0.52,1.25) ellipse (0.82 and 0.22);
-        \draw[thick] (0.52,1.25) ellipse (0.82 and 0.22);
-        \draw[dotted] (0,1.25) node[left] {\footnotesize $z$} -- (-0.3,1.25);
-        \node[right] at (1.38,1.25) {\footnotesize $E_z$};
-        \node[below] at (0.55,-0.9) {\footnotesize Per strati};
+            % Strato orizzontale E_z
+            \fill[blue!25] (0.525,1.25) ellipse (0.825 and 0.22);
+            \draw[thick, blue!75!black] (0.525,1.25) ellipse (0.825 and 0.22);
+            \node[right] at (1.40,1.25) {\footnotesize $E_z$};
+            \node[below] at (0.55,-0.9) {\footnotesize Per strati};
+        \end{scope}
+
+        % Quota z sull'asse z (fuori dal solido)
+        \draw[dotted, blue!75!black] (0,1.25) -- (0.20,1.25);
+        \fill[blue!75!black] (0,1.25) circle (1.2pt) node[left, black] {\footnotesize $z$};
     \end{scope}
 \end{tikzpicture}
 \end{center}

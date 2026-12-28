@@ -1172,9 +1172,9 @@ $f(x, y) = x^2 - y^2 \implies D^2 f = \begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatr
 \end{example}
 
 \begin{esercizio}
-$f(x, y) = x y^2 e^{x - y}$, \qquad $A = \mathbb{R}^2$
+$f(x, y) = x y^2 e^{x - y}$, \qquad $A = \mathbb{R}^2$.
 
-Class. i pti critici:
+Class. i pti critici \pencilnote{($f \in C^2(\mathbb{R}^2)$ e $e^{x - y} > 0$ ovunque)}:
 \[
 \begin{cases}
 f_x = 0 \\
@@ -1190,10 +1190,9 @@ y^2 e^{x - y} + x y^2 e^{x - y} = 0 \\
 y^2 (1 + x) = 0 \\
 xy (2 - y) = 0
 \end{cases}
-\implies
 \]
 \[
-\implies
+\iff
 \begin{cases}
 y = 0 \\
 \forall x \in \mathbb{R}
@@ -1201,56 +1200,46 @@ y = 0 \\
 \lor
 \begin{cases}
 1 + x = 0 \\
-2xy (2 - y) = 0
+xy (2 - y) = 0
 \end{cases}
-\xrightarrow{\text{supp. } y \neq 0 \text{ poiché } y = 0 \text{ già coperto a sx}}
+\iff
 \begin{cases}
-1 + x = 0 \\
-2 - y = 0
+y = 0 \\
+\forall x \in \mathbb{R}
+\end{cases}
+\lor
+\begin{cases}
+x = -1 \\
+y = 2
 \end{cases}
 \]
-\[
-P_x = (x, 0) \quad ; \quad Q(-1, 2)
-\]
-Es. per classificare $Q$ e $P_x$:
-\begin{itemize}
-    \item per $Q$ \pencilnote{(uso 2° teo)}: $H_f(Q) > 0, \ f_{xx}(Q) > 0 \implies Q$ è min rel
-    \item per $P_x$: $\implies$ è difficile (lo vedremo successivamente)
-\end{itemize}
-\end{esercizio}
+\pencilnote{(il caso $x = -1, y = 0$ è già coperto da $y = 0$)} $\implies P_x = (x, 0)$ e $Q = (-1, 2)$.
 
-\begin{solution*}[Risoluzione esercizio (23/10)]
-Riprendiamo $f(x, y) = x y^2 e^{x - y}$:
-\begin{align*}
-f_x &= y^2 e^{x - y} + x y^2 e^{x - y} \\
-f_y &= 2xy e^{x - y} - x y^2 e^{x - y}
-\end{align*}
 Calcoliamo le derivate seconde:
 \begin{align*}
 f_{xx} &= 2y^2 e^{x - y} + x y^2 e^{x - y} \\
 f_{xy} = f_{yx} &= 2y e^{x - y} - y^2 e^{x - y} + 2xy e^{x - y} - x y^2 e^{x - y} \\
 f_{yy} &= 2x e^{x - y} - 2xy e^{x - y} - 2xy e^{x - y} + x y^2 e^{x - y}
 \end{align*}
-Valutate in $P_x(x, 0)$:
-\[
-f_{xx}(x, 0) = 0, \qquad f_{xy}(x, 0) = 0, \qquad f_{yy}(x, 0) = 2x e^x
-\]
-\[
-\implies D^2 f(x, 0) = \begin{pmatrix} 0 & 0 \\ 0 & 2x e^x \end{pmatrix}, \qquad H_f(x, 0) = 0
-\]
 Valutate in $Q = (-1, 2)$:
-\begin{align*}
-f_{xx}(Q) &= 4 e^{-3} \\
-f_{yx}(Q) = f_{xy}(Q) &= e^{-3}(0) = 0 \\
-f_{yy}(Q) &= e^{-3}(2) = 2 e^{-3}
-\end{align*}
 \[
-D^2 f(Q) = \begin{pmatrix} 4 e^{-3} & 0 \\ 0 & 2 e^{-3} \end{pmatrix} \implies H_f(Q) > 0, \quad f_{xx} > 0 \implies \text{min rel}
+f_{xx}(Q) = 4 e^{-3}, \qquad f_{xy}(Q) = f_{yx}(Q) = 0, \qquad f_{yy}(Q) = 2 e^{-3}
 \]
-Per $P_x = (x, 0)$ usiamo la def.:
 \[
-\Delta f = f(x, y) - \underbrace{f(P_x)}_{= 0} = x y^2 e^{x - y} \ge 0 \iff x \ge 0
+D^2 f(Q) = \begin{pmatrix} 4 e^{-3} & 0 \\ 0 & 2 e^{-3} \end{pmatrix} \implies H_f(Q) = 8 e^{-6} > 0, \quad f_{xx}(Q) > 0 \implies Q \text{ è min rel.}
 \]
+Valutate in $P_x = (x, 0)$:
+\[
+f_{xx}(x, 0) = 0, \qquad f_{xy}(x, 0) = f_{yx}(x, 0) = 0, \qquad f_{yy}(x, 0) = 2x e^x
+\]
+\[
+\implies D^2 f(x, 0) = \begin{pmatrix} 0 & 0 \\ 0 & 2x e^x \end{pmatrix}, \qquad H_f(x, 0) = 0 \quad \text{\pencilnote{(caso dubbio: usiamo la def.)}}
+\]
+Fissato $P_{x_0} = (x_0, 0)$:
+\[
+\Delta f = f(x, y) - \underbrace{f(x_0, 0)}_{= 0} = x y^2 e^{x - y}
+\]
+Poiché $e^{x - y} > 0$ e $y^2 \ge 0$, si ha $\Delta f > 0 \iff x > 0 \land y \neq 0$, $\Delta f < 0 \iff x < 0 \land y \neq 0$ e $\Delta f = 0$ per $x = 0 \lor y = 0$.
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
     \draw[->] (-1.8,0) -- (1.8,0) node[right] {$x$};
@@ -1264,14 +1253,15 @@ Per $P_x = (x, 0)$ usiamo la def.:
     \node at (-0.85,-0.65) {\footnotesize $-$};
 \end{tikzpicture}
 \end{center}
+Scegliendo un intorno $I_\delta(x_0, 0)$ con $0 < \delta < |x_0|$ se $x_0 \neq 0$, la $x$ conserva il segno di $x_0$ \pencilnote{(per $x_0 = 0$, in ogni intorno $\Delta f$ cambia segno)}:
 \[
-P_x = (x, 0) : \begin{cases}
-x > 0 & \text{pti di min relativo} \\
-x < 0 & \text{pti di max relativo} \\
-x = 0 & \text{né min né max}
+P_{x_0} = (x_0, 0) : \begin{cases}
+x_0 > 0 & \text{pti di min relativo (non stretto)} \\
+x_0 < 0 & \text{pti di max relativo (non stretto)} \\
+x_0 = 0 & \text{né min né max}
 \end{cases}
 \]
-\end{solution*}
+\end{esercizio}
 
 
 
