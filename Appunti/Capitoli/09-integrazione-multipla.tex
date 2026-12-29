@@ -55,7 +55,7 @@ La risposta sta nel lavorare con insiemi del piano di un tipo particolare, che p
 \subsection{Partizioni in domini normali}
 
 \begin{definition}[Partizione in domini normali]
-    Sia $D$ un dominio normale. Si chiama \textbf{partizione di $D$ in domini normali} la seguente famiglia
+    Sia $D$ un dominio normale. Si chiama \textbf{partizione di $D$ in domini normali} la seguente:
     \[
         \mathcal{P} = \{ D_1, D_2, \dots, D_N \}
     \]
@@ -80,11 +80,13 @@ Per il lemma visto in precedenza esiste una partizione di $D$ in domini normali
     \mathcal{P} = \{ D_1, D_2, \dots, D_N \}.
 \]
 
-Poiché $f$ è limitata, possiamo porre
+Poiché $f$ è limitata, per ogni $i = 1, \dots, N$ possiamo porre
 \[
-    m_i = \inf_{D_i} f(x,y) < +\infty, \qquad
-    M_i = \sup_{D_i} f(x,y) < +\infty .
+    m_i = \inf_{(x,y) \in D_i} f(x,y)
+    \qquad \text{e} \qquad
+    M_i = \sup_{(x,y) \in D_i} f(x,y),
 \]
+entrambi finiti (ossia $m_i, M_i \in \mathbb{R}$).
 
 Allora possiamo definire le seguenti \textbf{somme integrali}:
 \begin{align*}
@@ -104,8 +106,8 @@ dove $m(D_i)$ indica l'area di $D_i$.
 
 Siano
 \begin{align*}
-    A &= \{ s(\mathcal{P}, f) \,,\; \mathcal{P} \text{ partizione} \} \sube \R, \\
-    B &= \{ S(\mathcal{P}, f) \,,\; \mathcal{P} \text{ partizione} \} \sube \R.
+    A &= \{ s(\mathcal{P}, f) \,:\; \mathcal{P} \text{ partizione} \} \sube \R, \\
+    B &= \{ S(\mathcal{P}, f) \,:\; \mathcal{P} \text{ partizione} \} \sube \R.
 \end{align*}
 Per il lemma, $A$ e $B$ sono \textbf{separati}.
 
@@ -145,26 +147,26 @@ Per il lemma, $A$ e $B$ sono \textbf{separati}.
           \[
               \iint_D f \,dx\,dy \le \iint_D g \,dx\,dy .
           \]
-    \item \textbf{Additività:} se $D = \displaystyle\bigcup_{i=1}^{k} D_i$ con $D_i$ normale $\forall i$ e $\overset{\circ}{D_i} \cap \overset{\circ}{D_j} = \emptyset$ per $i \neq j$, allora
+    \item \textbf{Additività:} se $D = \displaystyle\bigcup_{i=1}^{N} D_i$ con $D_i$ normale $\forall i$ e $\overset{\circ}{D_i} \cap \overset{\circ}{D_j} = \emptyset$ per $i \neq j$, allora
           \[
-              \iint_D f \,dx\,dy = \sum_{i=1}^{k} \iint_{D_i} f \,dx\,dy .
+              \iint_D f \,dx\,dy = \sum_{i=1}^{N} \iint_{D_i} f \,dx\,dy .
           \]
 \end{enumerate}
 
-\begin{theorem*}[Integrabilità delle funzioni continue]
+\begin{theorem}[Integrabilità delle funzioni continue]
     Se $f$ è continua, allora è integrabile.
-\end{theorem*}
+\end{theorem}
 
-\begin{prop*}[Teorema della media (stima)]
+\begin{prop}[Teorema della media (stima)]
     Se $f$ è continua, allora
     \[
         m(D) \cdot \min_D f \;\le\; \iint_D f \,dx\,dy \;\le\; m(D) \cdot \max_D f .
     \]
-\end{prop*}
+\end{prop}
 
 \subsection{Formule di riduzione}
 
-\begin{theorem*}[Formule di riduzione (s.d.)]
+\begin{theorem}[Formule di riduzione (s.d.)]
     Sia $D$ normale e sia $f : D \sube \R^2 \rarr \R$ continua.
 
     Se $D$ è normale rispetto a $x$, ovvero $D = \{ a \le x \le b,\ \alpha(x) \le y \le \beta(x) \}$, risulta
@@ -176,7 +178,7 @@ Per il lemma, $A$ e $B$ sono \textbf{separati}.
     \[
         \iint_D f(x,y) \,dx\,dy = \int_c^d \left[ \int_{\gamma(y)}^{\delta(y)} f(x,y) \,dx \right] dy .
     \]
-\end{theorem*}
+\end{theorem}
 
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
@@ -384,24 +386,24 @@ Lo \underline{Jacobiano} è:
 \pencilnote{($R$ rettangolo dato dal cambio)}
 \end{esercizio}
 
-\begin{definition}
+\begin{definition}[Dominio normale regolare]
 Sia $D \subseteq \mathbb{R}^2$ normale, si dice \underline{regolare} se
 \[
 \left. \begin{cases}
 \alpha(x), \beta(x) \text{ sono } C^1([a, b]) \text{ e} \\
-\alpha(x) < \beta(x) \quad \forall x
+\alpha(x) < \beta(x) \quad \forall x \in ]a,b[
 \end{cases} \right\} \text{ se } D \text{ è norm. rispetto a } x
 \]
 oppure
 \[
 \left. \begin{cases}
 \gamma(y), \delta(y) \text{ sono } C^1([c, d]) \text{ e} \\
-\gamma(y) < \delta(y) \quad \forall y
+\gamma(y) < \delta(y) \quad \forall y \in ]c,d[
 \end{cases} \right\} \text{ se } D \text{ è norm. risp. a } y
 \]
 \end{definition}
 
-\begin{definition}[Dominio regolare]
+\begin{definition}
 $D \subseteq \mathbb{R}^2$ si dice \underline{dominio regolare} se
 \[
 D = \bigcup_{i=1}^n D_i, \qquad \text{con } D_i \text{ normali regolari con } \mathring{D}_i \cap \mathring{D}_j = \emptyset \quad i \neq j
@@ -543,7 +545,7 @@ y = \rho \sin \theta
 \iint_D y(2 - x^2 - y^2)\, dx\, dy
 \]
 \[
-D = \left\{ (x, y) : y \ge 0, \ (x - 1)^2 + y^2 \le 1, \ x^2 + y^2 \ge 2 \right\} \qquad \text{\pencilnote{Ho ''simmetria radiale'' rispetto a 2 centri}}
+D = \left\{ (x, y) : y \ge 0, \ (x - 1)^2 + y^2 \le 1, \ x^2 + y^2 \ge 2 \right\} \qquad \text{\pencilnote{(Due circ. con centri diversi: $(0,0)$ e $(1,0)$)}}
 \]
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
@@ -568,8 +570,7 @@ D = \left\{ (x, y) : y \ge 0, \ (x - 1)^2 + y^2 \le 1, \ x^2 + y^2 \ge 2 \right\
 x = \rho \cos \theta \\
 y = \rho \sin \theta
 \end{cases}
-\qquad \text{\pencilnote{(Scelgo il cambio di var. centrato nell'origine così che $\theta$ vari tra 2 estremi non entrambi le circ.)}}
-\]
+\qquad \text{\pencilnote{(Centro nell'origine: semplifica l'integranda $x^2+y^2 = \rho^2$ e dà $\theta \in [0,\pi/4]$)}}\]
 \[
 \begin{cases}
 x^2 + y^2 = 2 \\
@@ -587,7 +588,7 @@ x = 1
 \end{cases}
 \implies \theta \in \left[0, \frac{\pi}{4}\right]
 \]
-$\implies$ per trovare la ``dipendenza'' \pencilnote{dip. da $\theta$} nella parte ``esterna'', sostituisco le eq. in $D$:
+$\implies$ per trovare gli estremi di $\rho$ \pencilnote{(in funzione di $\theta$)}, sostituisco le eq. in $D$:
 \[
 \rho^2 \ge 2 \implies \rho \ge \sqrt{2}, \qquad \rho^2 - 2\rho \cos \theta \le 0 \implies \rho \le 2 \cos \theta
 \]
@@ -682,7 +683,7 @@ Ora calcoliamo $\displaystyle\oint_{+\partial D} f(x, y)\, dy$ parametrizzando $
 \end{itemize}
 Sostituendo otteniamo:
 \[
-- = \int_{\gamma_1} f\, dy - \int_{-\gamma_3} f\, dy = \underbrace{\int_c^d \big[ f(\delta(t), t) - f(\gamma(t), t) \big]\, dt}_{\text{II}}
+* = \int_{\gamma_1} f\, dy - \int_{-\gamma_3} f\, dy = \underbrace{\int_c^d \big[ f(\delta(t), t) - f(\gamma(t), t) \big]\, dt}_{\text{II}}
 \]
 Le espressioni I e II risultano uguali.
 
@@ -726,35 +727,49 @@ Nel caso generale, sia $D = \displaystyle\bigcup_{i=1}^N D_i$ con ciascun $D_i$ 
 = \oint_{+\partial D} f\, dy
 \]
 \begin{center}
-\begin{tikzpicture}[scale=0.85]
-    \draw[thick] (0,0) rectangle (2.4,1.6);
-    \draw[thick] (1.2,0) -- (1.2,1.6);
-    \draw[thick] (0,0.8) -- (2.4,0.8);
-    \draw[->, thick] (1.12,0.3) -- (1.12,0.5);
-    \draw[->, thick] (1.28,0.5) -- (1.28,0.3);
-    \draw[->, thick] (0.5,0.88) -- (0.7,0.88);
-    \draw[->, thick] (0.7,0.72) -- (0.5,0.72);
-    \node at (0.6,0.4) {\tiny $D_1$};
-    \node at (1.8,0.4) {\tiny $D_2$};
-    \node at (0.6,1.2) {\tiny $D_3$};
-    \node at (1.8,1.2) {\tiny $D_4$};
+\begin{tikzpicture}[scale=1.0]
+    % Bordo esterno e suddivisione in D_1, D_2, D_3, D_4
+    \draw[thick] (0,0) rectangle (3.0,2.0);
+    \draw[thick] (1.5,0) -- (1.5,2.0);
+    \draw[thick] (0,1.0) -- (3.0,1.0);
+
+    % Frecce di percorrenza positiva (+dD_i, senso antiorario) sui lati interni
+    % Tra D_1 e D_2
+    \draw[->, thin] (1.40,0.32) -- (1.40,0.68);
+    \draw[->, thin] (1.60,0.68) -- (1.60,0.32);
+    % Tra D_3 e D_4
+    \draw[->, thin] (1.40,1.32) -- (1.40,1.68);
+    \draw[->, thin] (1.60,1.68) -- (1.60,1.32);
+    % Tra D_1 e D_3
+    \draw[->, thin] (0.93,0.90) -- (0.57,0.90);
+    \draw[->, thin] (0.57,1.10) -- (0.93,1.10);
+    % Tra D_2 e D_4
+    \draw[->, thin] (2.43,0.90) -- (2.07,0.90);
+    \draw[->, thin] (2.07,1.10) -- (2.43,1.10);
+
+    % Etichette dei sottodomini
+    \node at (0.75,0.45) {\footnotesize $D_1$};
+    \node at (2.25,0.45) {\footnotesize $D_2$};
+    \node at (0.75,1.55) {\footnotesize $D_3$};
+    \node at (2.25,1.55) {\footnotesize $D_4$};
 \end{tikzpicture}
 \end{center}
 Infatti, lungo i tratti di bordo interni comuni a due domini adiacenti, la frontiera viene percorsa in entrambi i versi opposti e i rispettivi contributi si elidono; l'unico contributo che rimane è quello della frontiera esterna $+\partial D$.
 \end{proof}
 
-\begin{theorem}[Teorema dei semplicemente connessi]\label{thm:semplicemente_connessi}
-\pencilnote{Teorema già citato nella lezione del 09-11, ma non dimostrato}
+\phantomsection\label{thm:semplicemente_connessi}
+\begin{theorem*}[Teorema dei semplicemente connessi]
+\pencilnote{Teorema già citato nella lezione del 09-11, ma non dimostrato (Teorema~\ref{thm:sempl-connessi-cap8})}
 
 Sia $A \subseteq \mathbb{R}^2$ un aperto \underline{semplicemente connesso} e sia $\omega = a(x, y)\, dx + b(x, y)\, dy \in C^1(A)$.
 
 Se $\omega$ è \underline{chiusa}, allora $\omega$ è \underline{esatta}.
-\end{theorem}
+\end{theorem*}
 
 \begin{proof}
-Sia $\gamma$ una curva chiusa regolare e semplice con sostegno contenuto in $A$. Per il teorema di caratterizzazione delle forme esatte, basta dimostrare che $\displaystyle\oint_\gamma \omega = 0$.
+Sia $\gamma$ una curva chiusa, semplice e regolare a tratti con sostegno in $A$, che racchiude un dominio regolare $D$. Per il teorema di caratterizzazione delle forme esatte, basta dimostrare che $\displaystyle\oint_\gamma \omega = 0$.
 
-Poiché $A$ è semplicemente connesso, la regione $D$ racchiusa da $\gamma$ è tutta contenuta in $A$ (ed è un dominio regolare con $\gamma = \pm\partial D$). Applicando le formule di Gauss--Green (a meno del verso di percorrenza di $\gamma$):
+Poiché $A$ è semplicemente connesso, si ha $D \subseteq A$ (con $\gamma = \pm\partial D$). Applicando le formule di Gauss--Green (a meno del verso di percorrenza di $\gamma$):
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
     \draw[dashed] (1.5,1.0) ellipse (1.7 and 1.1);
@@ -773,6 +788,13 @@ Poiché $A$ è semplicemente connesso, la regione $D$ racchiusa da $\gamma$ è t
 \]
 poiché $\omega$ è chiusa ($\dfrac{\partial b}{\partial x} = \dfrac{\partial a}{\partial y}$). Dunque $\displaystyle\oint_\gamma \omega = 0$ e $\omega$ è esatta.
 \end{proof}
+% NOTA (semplificazione nella dimostrazione):
+% Il teorema di caratterizzazione delle forme esatte richiede \oint_\gamma \omega = 0 per OGNI curva chiusa regolare a tratti \gamma in A, non solo per quelle semplici che racchiudono un dominio regolare D. Qui si trascurano due casi:
+%   1) \gamma può avere infinite autointersezioni (non spezzabili in finiti cappi);
+%   2) anche se \gamma è semplice, la regione D racchiusa può non essere scomponibile in un numero finito di domini normali regolari (Gauss-Green non è diretto).
+%
+% Come si completa rigorosamente (via poligonali): si partiziona \gamma in finiti archetti, ciascuno contenuto in un rettangolo aperto Q_j \subseteq A. Poiché \omega è chiusa, su ogni Q_j è localmente esatta (dimostrabile direttamente, senza usare questo teorema), quindi ogni archetto si può sostituire con una spezzata di un tratto orizzontale e uno verticale di uguale integrale. Eliminati eventuali tratti sovrapposti percorsi in versi opposti, la poligonale chiusa ortogonale ottenuta si spezza in finite poligonali chiuse semplici P_i; per semplice connessione di A (usata nella caratterizzazione piana "senza buchi"), ciascuna P_i racchiude un dominio D_i \subseteq A scomponibile in finiti rettangoli (dunque regolare), su cui si applicano rigorosamente le formule di Gauss-Green.
+
 
 \begin{oss}
 Nelle formule di Gauss--Green, scegliendo $f(x, y) = x$ (così $\dfrac{\partial f}{\partial x} = 1$) oppure $f(x, y) = y$ (così $\dfrac{\partial f}{\partial y} = 1$), si ottiene l'area di $D$ tramite un integrale curvilineo lungo la frontiera.

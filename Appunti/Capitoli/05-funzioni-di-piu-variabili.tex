@@ -194,6 +194,12 @@ Sia $(x_0, y_0) \in A$. $f$ si dice \underline{continua} in $(x_0, y_0)$ se
 \]
 \end{definition}
 
+\begin{definition}
+$f$ si dice \underline{continua in $A$} se lo è in tutti i punti di $A$, ovvero
+\[
+\forall \varepsilon > 0 \ \forall (x_0, y_0) \in A \ \exists \delta > 0 : |f(x, y) - f(x_0, y_0)| < \varepsilon \quad \forall (x, y) \in I_\delta(x_0, y_0) \cap A
+\]
+\end{definition}
 \pencilnote{Insiemi particolari se $f$ è continua ($c \in \mathbb{R}$):
 \begin{itemize}
     \item $\{ f(x, y) > c \}$ (o $< c$) aperti (sopralivelli o sottolivelli)
@@ -214,3 +220,30 @@ Sia $(x_0, y_0) \in A$. $f$ si dice \underline{continua} in $(x_0, y_0)$ se
     \draw[->] (0.68,0.96) -- (1.45,1.05) node[right] {\footnotesize \pencilnote{curva di livello}};
 \end{tikzpicture}
 \end{center}
+
+
+\begin{prop}
+Somma, prodotto, differenza, rapporto (dove il denominatore non si annulla) e composta di funzioni continue sono ancora funzioni continue.
+\end{prop}
+
+\begin{theorem}[Teorema di Weierstrass]
+Sia $K \subseteq \mathbb{R}^2$ un compatto (non vuoto) e sia $f : K \to \mathbb{R}$ una funzione continua. Allora $f$ è dotata di massimo e minimo assoluti, ovvero
+\[
+\exists (x_1, y_1), (x_2, y_2) \in K : m = f(x_1, y_1) \le f(x, y) \le f(x_2, y_2) = M \quad \forall (x, y) \in K
+\]
+\end{theorem}
+
+\begin{theorem}[Teorema dei valori intermedi]
+Sia $A \subseteq \mathbb{R}^2$, $A \neq \emptyset$, un insieme compatto e connesso, e sia $f : A \to \mathbb{R}$ continua. Allora $f$ assume tutti i valori compresi tra il suo minimo e il suo massimo.
+\end{theorem}
+
+\begin{definition}
+Sia $A \subseteq \mathbb{R}^2$, $A$ aperto e non vuoto. $f : A \to \mathbb{R}$ si dice \underline{uniformemente continua} in $A$ se
+\[
+\forall \varepsilon > 0 \ \exists \delta_\varepsilon > 0 : \forall (x, y), (x_0, y_0) \in A, \ \|(x, y) - (x_0, y_0)\| < \delta_\varepsilon \implies |f(x, y) - f(x_0, y_0)| < \varepsilon
+\]
+\end{definition}
+
+\begin{theorem}[Teorema di Cantor]
+Sia $K \subseteq \mathbb{R}^2$ un compatto e sia $f : K \to \mathbb{R}$ continua. Allora $f$ è uniformemente continua su $K$.
+\end{theorem}
