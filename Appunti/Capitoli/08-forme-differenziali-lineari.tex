@@ -363,9 +363,19 @@ $1) \overset{\text{a}}{\implies} 2) \overset{\text{b}}{\implies} 3) \overset{\te
     \]
     \pencilnote{oppure la vedo come derivata in $0$ rispetto a $t$.}
 
-    Chiamo $G(x) = \displaystyle\int_0^x g(t) \, dt$, dove $F_1(x_1 + t, x_2, \dots, x_n)$ la vedo come una $g(t)$ $\implies$
     \[
-    \lim_{h \to 0} \frac{1}{h} \int_0^h F_1(x_1 + t, \dots, x_n) \, dt = G'(0) \underset{\text{T.F.d.C.I.}}{=} F_1(x)
+    \text{Sia } g(t) = F_1(x_1 + t, x_2, \dots, x_n) \text{ e sia } G(y) = \int_0^y g(t) \, dt.
+    \]
+    \[
+    \begin{aligned}
+    \implies \lim_{h \to 0} \frac{1}{h} \int_0^h F_1(x_1 + t, x_2, \dots, x_n) \, dt
+    &= \lim_{h \to 0} \frac{1}{h} \int_0^h g(t) \, dt \\
+    &= \lim_{h \to 0} \frac{G(h) - G(0)}{h - 0} \\
+    &= G'(0) \underset{\text{T.F.d.C.I.}}{=} g(0) = F_1(x_1, x_2, \dots, x_n)
+    \end{aligned}
+    \]
+    \[
+    \implies f_{x_1}(x) = F_1(x).
     \]
 \end{itemize}
 \end{proof}
@@ -557,6 +567,10 @@ $\implies$ dimostro che $\displaystyle\oint_\gamma \omega = \oint_{\gamma_0} \om
         \draw[->] (0,-1.5) -- (0,1.5);
         \draw[thick] (0,0) circle (0.55);
         \draw[thick] (0,0) circle (1.15);
+        \draw[->, thick] (0,1.15) -- (-0.1,1.15);
+        \draw[->, thick] (0,0.55) -- (-0.1,0.55);
+        \draw[->, thick] (0,-1.15) -- (0.1,-1.15);
+        \draw[->, thick] (0,-0.55) -- (0.1,-0.55);
         \node[above right] at (0.35,0.35) {\footnotesize $\gamma_0$};
         \node[above right] at (0.8,0.8) {\footnotesize $\gamma$};
     \end{scope}
