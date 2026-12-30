@@ -30,7 +30,7 @@ La funzione $f$ si dice \underline{derivabile in $(x_0, y_0)$} se esistono (fini
 \[
 \nabla f(x_0, y_0) = (f_x(x_0, y_0), f_y(x_0, y_0))
 \]
-si chiama \underline{gradiente di $f$ in $(x_0, y_0)$} \pencilnote{($\nabla$: simbolo ``nabla'')}.
+si chiama \underline{gradiente di $f$ in $(x_0, y_0)$} \pencilnote{($\nabla$: simbolo "nabla")}.
 
 La funzione $f$ si dice \underline{derivabile in $A$} se è derivabile (ovvero esiste il gradiente) in ogni punto $(x_0, y_0) \in A$.
 \end{definition}
@@ -254,7 +254,7 @@ mentre l'$o(\cdot)$ tende a $0$ per definizione.
 \end{aligned}
 \]
 
-\pencilnote{Si chiamerà ``forma differenziale'' la seguente espressione:
+\pencilnote{Si chiamerà "forma differenziale" la seguente espressione:
 \[
 \omega = F_1(x, y)\, dx + F_2(x, y)\, dy
 \]}
@@ -289,9 +289,14 @@ Devo dimostrare che $\lim_{h \to 0} \frac{o(\sqrt{u})}{h} = 0$ \pencilnote{(post
 
 \subsection{Conseguenze e prima interpretazione geometrica del gradiente}
 
-$f$ diff. in $A \subseteq \mathbb{R}^2$, $\vert \nabla f \vert \neq 0$ \pencilnote{(sulla curva di livello)}.
+Sia $f$ diff. in $A \subseteq \mathbb{R}^2$, $A$ aperto. Consideriamo una linea di livello $\{ f(x, y) = c \}$ con $\|\nabla f\| \neq 0$ sulla linea di livello.
 
-Considero il paraboloide $z = f(x, y) = x^2 + y^2$, $f$ è diff.
+Considero come esempio il paraboloide $z = f(x, y) = x^2 + y^2$: $f$ è diff. in $\mathbb{R}^2$; infatti $\exists\,\nabla f(x, y) = (2x, 2y)$ e $\forall (x_0, y_0) \in \mathbb{R}^2$:
+\[
+\lim_{(h, k) \to (0, 0)} \frac{(x_0 + h)^2 + (y_0 + k)^2 - x_0^2 - y_0^2 - 2x_0 h - 2y_0 k}{\sqrt{h^2 + k^2}}
+= \lim_{(h, k) \to (0, 0)} \sqrt{h^2 + k^2} = 0.
+\]
+Per $c > 0$, sulla linea di livello $\{ f(x, y) = c \}$ si ha $\|\nabla f\| \neq 0$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
@@ -307,16 +312,20 @@ Considero il paraboloide $z = f(x, y) = x^2 + y^2$, $f$ è diff.
 \end{tikzpicture}
 \end{center}
 
-Sia $\{ f(x, y) = c \}$ una linea di livello:
+Consideriamo ora una curva \underline{regolare} $\gamma : [a, b] \to A \subseteq \mathbb{R}^2$,
+$\gamma(t) = (x(t), y(t))$ \pencilnote{(quindi $\gamma'(t) \neq 0$)}, che parametrizza $\{ f(x, y) = c \}$. Definiamo:
 \[
-F(t) = f(\gamma(t)) = c \to F'(t) = 0 \implies \langle \nabla f(\gamma(t)), \gamma'(t) \rangle = 0
+F(t) = f(\gamma(t)) = c \qquad \text{(quindi $F$ è costante)}.
 \]
-Dunque \underline{il gradiente è ortogonale al vett. tang.} \pencilnote{(oppure uno dei due è nullo)}:
+Per il teorema di derivazione delle funzioni composte:
+\[
+F'(t) = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle = 0 \qquad \text{(poiché $F$ è costante)}.
+\]
+Poiché $\nabla f(\gamma(t)) \neq 0$ (per ipotesi) e $\gamma'(t) \neq 0$ (per regolarità di $\gamma$),possiamo affermare che il gradiente è \underline{ortogonale} al vett. tang.:
 \[
 \nabla f(\gamma(t)) \perp \gamma'(t)
 \]
-\pencilnote{(Non mi dà il ``verso'') (Mi dà la direzione).}
-
+\pencilnote{(Non mi dà il "verso", mi dà la direzione. Se $f \in C^1(A)$, l'esistenza locale di $\gamma(t)$ regolare è assicurata dal Teorema del Dini.)}
 \begin{theorem}[Formula del gradiente]
 Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, aperto, diff. in $(x_0, y_0) \in A$.
 
@@ -472,7 +481,7 @@ Dunque per $\text{(II)}$ si ha:
 &\le \left| f_x(x_1, y_0 + k) - f_x(x_0, y_0) \right| \underbrace{\frac{|h|}{\sqrt{h^2 + k^2}}}_{\le 1} + \left| f_y(x_0, y_1) - f_y(x_0, y_0) \right| \underbrace{\frac{|k|}{\sqrt{h^2 + k^2}}}_{\le 1} \le \\
 &\le \underbrace{\left| f_x(x_1, y_0 + k) - f_x(x_0, y_0) \right|}_{\to 0} + \underbrace{\left| f_y(x_0, y_1) - f_y(x_0, y_0) \right|}_{\to 0} \xrightarrow{(h, k) \to (0, 0)} 0
 \end{align*}
-\pencilnote{(tutte le der. continue $\implies$ porto il limite ``nella'' funzione; per confronto $\text{(II)} \to 0$).}
+\pencilnote{(tutte le der. continue $\implies$ porto il limite "nella" funzione; per confronto $\text{(II)} \to 0$).}
 \end{proof}
 
 \begin{esercizio}[Studio di funzione]
@@ -718,7 +727,7 @@ f(x) = e^{x^2} - 3x^2 \quad \text{in } [0, 1]
 \]
 Candidati \pencilnote{(ad estr. rel.)}:
 \begin{enumerate}
-    \item $x = 0, \ x = 1$ \quad ``Tappi''
+    \item $x = 0, \ x = 1$ \quad "Tappi"
     \item $f'(x) = 0$
     \item pti di non der.
 \end{enumerate}
@@ -768,7 +777,7 @@ y = 0
 \end{cases}
 \implies P(1, 0) \notin C
 \]
-\pencilnote{In $\mathbb{R}^2$ i ``tappi'' $\to$ curve (frontiera).}
+\pencilnote{In $\mathbb{R}^2$ i "tappi" $\to$ curve (frontiera).}
 
 \textbf{Su $C_1$} (intero disco di raggio $2$): $\partial C_1 = \gamma$, $\gamma(t) = (2\cos t, 2\sin t)$, $t \in [0, 2\pi]$:
 \[
@@ -1051,7 +1060,7 @@ Quindi si ha:
 &\left[ f_{xx}(x + \theta h, y + \theta k) - f_{xx}(x, y) \right] \frac{h^2}{h^2 + k^2} + 2 \left[ f_{xy}(x + \theta h, y + \theta k) - f_{xy}(x, y) \right] \frac{hk}{h^2 + k^2} + \\
 &+ \left[ f_{yy}(x + \theta h, y + \theta k) - f_{yy}(x, y) \right] \frac{k^2}{h^2 + k^2}
 \end{align*}
-Ma $(h, k) \to (0, 0)$. Dunque, poiché $f \in C^2 \implies$ le derivate sono continue $\implies$ le $[\dots]$ vanno a $0$. Allora devo dim. che le ``fraz'' sono limitate:
+Ma $(h, k) \to (0, 0)$. Dunque, poiché $f \in C^2 \implies$ le derivate sono continue $\implies$ le $[\dots]$ vanno a $0$. Allora devo dim. che le "fraz" sono limitate:
 \[
 \frac{h^2}{h^2 + k^2} \le 1, \qquad \frac{k^2}{h^2 + k^2} \le 1 \qquad \text{e} \qquad -1 \le \frac{2hk}{h^2 + k^2} \le 1
 \]
@@ -1494,7 +1503,7 @@ coincide con il grafico di una funzione:
 \end{enumerate}
 \pencilnote{(Es. $F(x, y) = ax + by + c$, $\nabla F = (a, b)$: se $b = F_y = 0 \implies$ non posso scrivere $y = g(x) = mx + q$, ma poiché $\nabla F \neq (0, 0)$ ho $a = F_x \neq 0$ e posso scrivere $x = h(y) = -\tfrac{c}{a}$. Tutte cose che sai già, ma adesso è chiaro il perché.)}
 
-$h$ e $g$ si dicono definite ``implicitamente'' da $F(x, y) = 0$ al punto $(x_0, y_0)$, e si dicono \underline{funzioni implicite}.
+$h$ e $g$ si dicono definite "implicitamente" da $F(x, y) = 0$ al punto $(x_0, y_0)$, e si dicono \underline{funzioni implicite}.
 
 Inoltre $h, g \in C^1$ e risulta:
 \[
@@ -1676,7 +1685,7 @@ F_y = -2y = 0
     \draw[dashed] (0.85,0.85) circle (0.25);
 \end{tikzpicture}
 \end{center}
-In $(0, 0)$ non ho un grafico, negli altri punti ho la ``doppia scelta''.
+In $(0, 0)$ non ho un grafico, negli altri punti ho la "doppia scelta".
 \end{esercizio}
 
 \begin{esercizio}[ESE 3]
