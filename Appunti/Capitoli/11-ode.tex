@@ -15,7 +15,7 @@ y^{(n)} = f\big(x, y, y', \dots, y^{(n-1)}\big)
 \]
 con $f : D \subseteq \mathbb{R}^{n+1} \to \mathbb{R}$.
 
-Fissato un punto $(x_0, y_0, y_0^{(1)}, y_0^{(2)}, \dots, y_0^{(n-1)}) \in \mathbb{R}^{n+1}$, si chiama \underline{Problema di Cauchy} il sistema:
+Fissato un punto $(x_0, y_0, y_0^{(1)}, y_0^{(2)}, \dots, y_0^{(n-1)}) \in D$, si chiama \underline{Problema di Cauchy} il sistema:
 \[
 \begin{cases}
 y^{(n)} = f\big(x, y, y', \dots, y^{(n-1)}\big) \\
@@ -90,7 +90,7 @@ y_a(x) = \begin{cases}
 (x + a)^3 & \text{se } x \le -a
 \end{cases}
 \]
-è continua e derivabile ovunque (con derivata $y_a'(x)$ nulla in $[-a, a]$) e risolve il problema di Cauchy, generando infinite soluzioni (il cosiddetto \underline{pennello di Peano}).
+è continua e derivabile ovunque (in particolare $y_a \in C^1(\mathbb{R})$, con derivata $y_a'(x)$ nulla in $[-a, a]$) e risolve il problema di Cauchy, generando infinite soluzioni (il cosiddetto \underline{pennello di Peano}).
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
@@ -144,9 +144,9 @@ y_2' = f_2(x, y_1, y_2, \dots, y_n) \\
 y_n' = f_n(x, y_1, y_2, \dots, y_n)
 \end{cases}
 \]
-Posti $y(x) = (y_1(x), \dots, y_n(x))$ e $f = (f_1, \dots, f_n)$, allora possiamo scrivere:
+Posti $\underline{y}(x) = (y_1(x), \dots, y_n(x))$ e $\underline{f} = (f_1, \dots, f_n)$, allora possiamo scrivere:
 \[
-y'(x) = f(x, y)
+\underline{y}'(x) = \underline{f}(x, \underline{y})
 \]
 \end{definition}
 
@@ -166,7 +166,7 @@ y_2' = y_3 \\
 \vdots \\
 y_{n-2}' = y_{n-1} \\
 y_{n-1}' = y_n \\
-y_n' = f(x, y_1, y_2, \dots, y_n) = f(x, y)
+y_n' = f(x, y_1, y_2, \dots, y_n) = f(x, \underline{y})
 \end{cases}
 \]
 
@@ -197,7 +197,7 @@ y_3' = -2y_2 + 3x^2 y_1 - 5x^2 \cos x = f_3
 \end{cases}
 \]
 \[
-f(x, y_1, y_2, y_3) = \big(y_2,\; y_3,\; -2y_2 + 3x^2 y_1 - 5x^2 \cos x\big)
+\underline{f}(x, y_1, y_2, y_3) = \big(y_2,\; y_3,\; -2y_2 + 3x^2 y_1 - 5x^2 \cos x\big)
 \]
 \end{esercizio}
 
@@ -206,11 +206,11 @@ f(x, y_1, y_2, y_3) = \big(y_2,\; y_3,\; -2y_2 + 3x^2 y_1 - 5x^2 \cos x\big)
 \begin{definition}[Problema di Cauchy per un sistema del 1° ordine]
 \[
 (P) \quad \begin{cases}
-y'(x) = f(x, y(x)) \\
-y(x_0) = y_0
+\underline{y}'(x) = \underline{f}(x, \underline{y}(x)) \\
+\underline{y}(x_0) = \underline{y}_0
 \end{cases}
 \]
-dove $y_0 = (y_{0,1}, y_{0,2}, \dots, y_{0,n})$ con
+dove $\underline{y}_0 = (y_{0,1}, y_{0,2}, \dots, y_{0,n})$ con
 \[
 \begin{cases}
 y_1(x_0) = y_{0,1} \\
@@ -220,6 +220,175 @@ y_n(x_0) = y_{0,n}
 \end{cases}
 \]
 \end{definition}
+
+\begin{theorem}[Teorema di esistenza e unicità locale per il problema di Cauchy]
+Si consideri il seguente problema di Cauchy:
+\begin{equation*}
+\begin{cases}
+\underline{y}' = \underline{f}(x, \underline{y}) \\
+\underline{y}(x_0) = \underline{y}_0
+\end{cases} \tag{$P$}
+\end{equation*}
+dove $x_0 \in \mathbb{R}$, $\underline{y}_0 \in \mathbb{R}^n$ e $\underline{f} : I \times J \to \mathbb{R}^n$, dove $I$ è un intorno di $x_0$ e $J$ è un intorno di $\underline{y}_0$. In particolare:
+\[
+I = \{ x \in \mathbb{R} : |x - x_0| \le a,\ a > 0 \}, \qquad J = \{ \underline{y} \in \mathbb{R}^n : |\underline{y} - \underline{y}_0| \le b,\ b > 0 \}
+\]
+Per $n = 1$:
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[->] (-0.4,0) -- (3.4,0) node[right] {\footnotesize $x$};
+    \draw[->] (0,-0.4) -- (0,2.6) node[above] {\footnotesize $y$};
+    \draw[thick] (0.9,0.7) rectangle (2.7,1.9);
+    \node at (1.8,1.3) {\footnotesize $I \times J$};
+    \draw (0.9,0.06) -- (0.9,-0.06) node[below] {\footnotesize $x_0 - a$};
+    \draw (1.8,0.06) -- (1.8,-0.06) node[below] {\footnotesize $x_0$};
+    \draw (2.7,0.06) -- (2.7,-0.06) node[below] {\footnotesize $x_0 + a$};
+    \draw (0.06,0.7) -- (-0.06,0.7) node[left] {\footnotesize $y_0 - b$};
+    \draw (0.06,1.3) -- (-0.06,1.3) node[left] {\footnotesize $y_0$};
+    \draw (0.06,1.9) -- (-0.06,1.9) node[left] {\footnotesize $y_0 + b$};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+    \item $\underline{f}$ è continua in $I \times J$;
+    \item sia $\underline{f}$ lipschitziana in $\underline{y} \in J$ uniformemente rispetto a $x \in I$, ovvero:
+    \[
+    \exists L > 0 : \left| \underline{f}(x, \underline{y}_1) - \underline{f}(x, \underline{y}_2) \right| \le L \left| \underline{y}_1 - \underline{y}_2 \right| \qquad \forall x \in I, \quad \forall \underline{y}_1, \underline{y}_2 \in J
+    \]
+\end{itemize}
+Allora $\exists \delta > 0 :$ il problema $(P)$ ha un'unica soluzione definita in $I_\delta = \{ x \in \mathbb{R} : |x - x_0| \le \delta \}$.
+\end{theorem}
+
+\begin{theorem}[Teorema di esistenza e unicità globale per il problema di Cauchy]
+Sia $\underline{f} : [a, b] \times \mathbb{R}^n \to \mathbb{R}^n$:
+\begin{itemize}
+    \item sia $\underline{f}$ continua in $[a, b] \times \mathbb{R}^n$;
+    \item sia $\underline{f}$ \underline{lipschitziana} in $\underline{y}$ uniformemente rispetto a $x$, ovvero:
+    \[
+    \exists L > 0 : \left| \underline{f}(x, \underline{y}_1) - \underline{f}(x, \underline{y}_2) \right| \le L \left| \underline{y}_1 - \underline{y}_2 \right| \qquad \forall x \in [a, b], \quad \forall \underline{y}_1, \underline{y}_2 \in \mathbb{R}^n
+    \]
+\end{itemize}
+Allora $\forall (x_0, \underline{y}_0) \in [a, b] \times \mathbb{R}^n$, $\exists! \underline{y}(x) = (y_1(x), y_2(x), \dots, y_n(x))$ che risolve il problema di Cauchy $(P)$ con $\underline{y} : [a, b] \to \mathbb{R}^n$.
+\end{theorem}
+
+\begin{proof}
+\pencilnote{($n = 1$, si dimostra solo l'esistenza)}
+
+\textbf{Step 1 - Passaggio alla formulazione integrale}
+
+\textbf{Claim:}
+\[
+\begin{gathered}
+\exists \text{ soluzione di } \begin{cases} y' = f(x, y) \\ y(x_0) = y_0 \end{cases} \text{ di classe } C^1 \ (y \in C^1) \\
+\iff \exists\, y = y(x) \text{ continua in } [a, b] : y(x) = y_0 + \int_{x_0}^x f(t, y(t))\, dt \quad (\text{P.I.})
+\end{gathered}
+\]
+Si dimostra così:
+\begin{itemize}
+    \item[$(\implies)$] $\displaystyle\int_{x_0}^x y'(t)\, dt = \int_{x_0}^x f(t, y(t))\, dt \xrightarrow{\text{T.F.d.C.I.}} y(x) = y_0 + \int_{x_0}^x f(t, y(t))\, dt$
+    \item[$(\Longleftarrow)$] nell'altro verso posso derivare (applicando il T.F.d.C.I.).
+\end{itemize}
+Quindi ora devo dimostrare $\exists$ del problema $(\text{P.I.})$.
+
+\textbf{Step 2 - Applico: Metodo delle approssimazioni successive (costruzione della successione approssimante)}
+
+Pongo:
+\[
+\begin{aligned}
+y_0(x) &= y_0 \\
+y_1(x) &= y_0 + \int_{x_0}^x f(t, y_0(t))\, dt \\
+&\;\;\vdots \\
+y_n(x) &= y_0 + \int_{x_0}^x f(t, y_{n-1}(t))\, dt
+\end{aligned}
+\qquad x \in [a, b]
+\]
+Chiamo $M = \max_{[a, b]} |f(x, y_0)|$:
+\[
+\begin{aligned}
+|y_1(x) - y_0(x)| &= \left| \int_{x_0}^x f(t, y_0(t))\, dt \right| \le \left| \int_{x_0}^x |f(t, y_0(t))|\, dt \right| \le M |x - x_0| \\
+|y_2(x) - y_1(x)| &\le \left| \int_{x_0}^x |f(t, y_1(t)) - f(t, y_0(t))|\, dt \right| \le L \left| \int_{x_0}^x |y_1(t) - y_0(t)|\, dt \right| \le L M \left| \int_{x_0}^x |t - x_0|\, dt \right| \le L M \frac{|x - x_0|^2}{2}
+\end{aligned}
+\]
+In generale:
+\[
+\underbrace{|y_{n+1}(x) - y_n(x)|}_{|b_n(x)|} \le \frac{M L^n}{(n+1)!} |x - x_0|^{n+1}
+\]
+
+\textbf{Step 3 - $y_n \xrightarrow{u} y(x)$ sol. di $(\text{P.I.})$}
+
+Mostriamo che la serie $y_0 + \underbrace{\sum_{k=0}^{+\infty} \big(y_{k+1}(x) - y_k(x)\big)}_{\sum_{k=0}^{+\infty} b_k(x)}$ conv. tot.
+
+Se è vero $\implies$ conv. anche unif., ma allora $S_{n-1}(x) \xrightarrow{u} S(x)$:
+\[
+y_0 + S_{n-1}(x) = y_0 + (y_1(x) - y_0) + (y_2(x) - y_1(x)) + \dots + (y_n(x) - y_{n-1}(x)) = y_n(x)
+\]
+Dallo Step 2:
+\[
+|b_n(x)| \le \underbrace{\frac{M L^n (b - a)^{n+1}}{(n+1)!}}_{M_n}
+\]
+$\sum_{n=0}^{+\infty} M_n$ conv. per il crit. della radice $\implies$
+\[
+\begin{aligned}
+&\implies y_n(x) = y_0 + \int_{x_0}^x f(t, y_{n-1}(t))\, dt \\
+&\phantom{{}\implies {}} y_n(x) \xrightarrow{u} y(x) \quad \text{in } [a, b]
+\end{aligned}
+\]
+Per il T.F.d.C.I. $y_n$ è continua $\implies y$ è continua \pencilnote{(Teo. di continuità del limite)}:
+\[
+\implies \boxed{y(x) = y_0 + \int_{x_0}^x f(t, y(t))\, dt}
+\]
+\pencilnote{(Per il teo. di passaggio al limite sotto il segno di integrale: in realtà sto usando che $f(t, y_{n-1}(t))$ conv. unif. a $f(t, y(t))$, che è conseguenza di lipschitzianità.)}
+\[
+|f(t, y_{n-1}(t)) - f(t, y(t))| \le L |y_{n-1}(t) - y(t)|
+\]
+Passando al $\sup \implies \lim_{n \to \infty} \sup_{t \in [a, b]} L |y_{n-1}(t) - y(t)| = 0$.
+\end{proof}
+
+\begin{theorem}[Teorema di Peano (s.d.)]
+Sia $\underline{f} : [a, b] \times \mathbb{R}^n \to \mathbb{R}^n$ continua in $[a, b] \times \mathbb{R}^n$.
+
+Allora $\forall (x_0, \underline{y}_0) \in [a, b] \times \mathbb{R}^n$, $\exists \underline{y}(x) = (y_1(x), y_2(x), \dots, y_n(x))$ che risolve il problema di Cauchy $(P)$ localmente (in un intorno di $x_0$).
+
+\pencilnote{(Peano vale nella tesi in cui la soluzione è locale.)}
+\end{theorem}
+
+\begin{prop}
+Sia $\underline{f} = (f_1, \dots, f_n)$ e sia $\underline{f} : [a, b] \times \mathbb{R}^n \to \mathbb{R}^n$ continua, con
+\[
+\frac{\partial f_i}{\partial y_j} \text{ continue su } [a, b] \times \mathbb{R}^n \qquad \forall i, j = 1, \dots, n.
+\]
+Allora $\underline{f}$ è \underline{localmente lipschitziana} in $\underline{y}$ uniformemente rispetto a $x \in [a, b]$, ovvero:
+\[
+\forall C \subseteq \mathbb{R}^n \text{ compatto e convesso}, \quad \exists L > 0 : \left| \underline{f}(x, \underline{y}_1) - \underline{f}(x, \underline{y}_2) \right| \le L \left| \underline{y}_1 - \underline{y}_2 \right| \qquad \forall x \in [a, b], \quad \forall \underline{y}_1, \underline{y}_2 \in C.
+\]
+\end{prop}
+
+\begin{proof}
+\pencilnote{Accennata a lezione, qui rielaborata e completata.}
+
+Consideriamo $C \subseteq \mathbb{R}^n$ compatto e convesso, $x \in [a, b]$ e $\underline{y}_1, \underline{y}_2 \in C$.
+
+Poiché $C$ è convesso, il segmento che congiunge $\underline{y}_1$ e $\underline{y}_2$ è contenuto in $C$. Applicando il teorema di Lagrange per ogni componente $i = 1, \dots, n$, esiste $\underline{\xi}_i$ sul segmento tale che:
+\[
+f_i(x, \underline{y}_1) - f_i(x, \underline{y}_2) = \left\langle \nabla_{\underline{y}} f_i(x, \underline{\xi}_i), \underline{y}_1 - \underline{y}_2 \right\rangle \qquad i = 1, \dots, n
+\]
+Passando ai moduli (per Cauchy-Schwarz):
+\[
+\left| f_i(x, \underline{y}_1) - f_i(x, \underline{y}_2) \right| \le \left| \nabla_{\underline{y}} f_i(x, \underline{\xi}_i) \right| \cdot \left| \underline{y}_1 - \underline{y}_2 \right|
+\]
+La funzione $(x, \underline{y}) \mapsto \left| \nabla_{\underline{y}} f_i(x, \underline{y}) \right|$ è continua su $[a, b] \times C \implies$ per Weierstrass
+\[
+\exists M_i = \max_{[a, b] \times C} \left| \nabla_{\underline{y}} f_i \right| < +\infty
+\]
+Dunque $\forall (x, \underline{y}_1), (x, \underline{y}_2) \in [a, b] \times C$ si ha $\left| f_i(x, \underline{y}_1) - f_i(x, \underline{y}_2) \right| \le M_i \left| \underline{y}_1 - \underline{y}_2 \right|$, per cui:
+\[
+    \left| \underline{f}(x, \underline{y}_1) - \underline{f}(x, \underline{y}_2) \right|
+    = \sqrt{\sum_{i=1}^n \left| f_i(x, \underline{y}_1) - f_i(x, \underline{y}_2) \right|^2}
+    \le \sqrt{\sum_{i=1}^n M_i^2 \, \left| \underline{y}_1 - \underline{y}_2 \right|^2}
+    = \left(\sqrt{\sum_{i=1}^n M_i^2}\right) \left| \underline{y}_1 - \underline{y}_2 \right| .
+\]
+Posto $L = \sqrt{\sum_{i=1}^n M_i^2}$ (o un qualunque $L > 0$ nel caso banale in cui tutte le $M_i$ siano nulle, indipendente da $x$, $\underline{y}_1$ e $\underline{y}_2$), si ottiene $\left| \underline{f}(x, \underline{y}_1) - \underline{f}(x, \underline{y}_2) \right| \le L \left| \underline{y}_1 - \underline{y}_2 \right|$ per ogni $x \in [a, b]$ e $\underline{y}_1, \underline{y}_2 \in C$, che è la tesi.
+\end{proof}
+
 \subsection{Equazioni a variabili separabili e riconducibili}
 
 \subsubsection*{Equazioni a variabili separabili}
