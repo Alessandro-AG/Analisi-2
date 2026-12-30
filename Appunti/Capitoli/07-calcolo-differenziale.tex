@@ -289,14 +289,14 @@ Devo dimostrare che $\lim_{h \to 0} \frac{o(\sqrt{u})}{h} = 0$ \pencilnote{(post
 
 \subsection{Conseguenze e prima interpretazione geometrica del gradiente}
 
-Sia $f$ diff. in $A \subseteq \mathbb{R}^2$, $A$ aperto. Consideriamo una linea di livello $\{ f(x, y) = c \}$ con $\|\nabla f\| \neq 0$ sulla linea di livello.
+Sia $f$ diff. in $A \subseteq \mathbb{R}^2$, $A$ aperto. Consideriamo una linea di livello $\{ f(x, y) = c \}$ con $| \nabla f | \neq 0$ sulla linea di livello.
 
 Considero come esempio il paraboloide $z = f(x, y) = x^2 + y^2$: $f$ è diff. in $\mathbb{R}^2$; infatti $\exists\,\nabla f(x, y) = (2x, 2y)$ e $\forall (x_0, y_0) \in \mathbb{R}^2$:
 \[
 \lim_{(h, k) \to (0, 0)} \frac{(x_0 + h)^2 + (y_0 + k)^2 - x_0^2 - y_0^2 - 2x_0 h - 2y_0 k}{\sqrt{h^2 + k^2}}
 = \lim_{(h, k) \to (0, 0)} \sqrt{h^2 + k^2} = 0.
 \]
-Per $c > 0$, sulla linea di livello $\{ f(x, y) = c \}$ si ha $\|\nabla f\| \neq 0$.
+Per $c > 0$, sulla linea di livello $\{ f(x, y) = c \}$ si ha $| \nabla f | \neq 0$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
