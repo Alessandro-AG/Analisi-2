@@ -1,4 +1,3 @@
-% !TeX root = ../analisi_2.tex
 
 \section{Successioni di funzioni}
 
@@ -365,6 +364,7 @@ oppure: \(f_{n}(x) \conv{P} f(x)\) in I
         \item \(f_{n}\conv{U}f \text{ in } I \iff \forall \epsilon > 0 \exists \nu_{\epsilon}>0: |f_{n}(x)-f(x)|<\epsilon \forall n>\nu_{\epsilon}, \forall x \in I\)
     \end{enumerate}
     Th: \(\forall \epsilon>0 \exists \delta_{\epsilon}>0 : \forall x \in I, |x-x_{0}|<\delta_{\epsilon}\implies |f(x)-f(x_{0})|<\epsilon\)
+
     Sia \(\epsilon'>0\) e consideriamo (fissato un \(\overline{n}\) che superi la soglia)
     \begin{align*}
     &|f(x)-f(x_{0})|=|f(x)+f_{\overline{n}}(x)-f_{\overline{n}}(x)+f_{\overline{n}}(x_{0})-f_{\overline{n}}(x_{0})-f(x_{0})| \underset{\text{Dis. Tri.}}{\leq} \\ 
@@ -402,7 +402,7 @@ Ci chiediamo dunque se sia possibile cambiare l'ordine degli operatori, ovvero: 
     \pencilnote{Sia \(I_{n} = \int_{a}^{b} f_{n} (x) dx\), essa rappresenta la successione degli integrali, che essendo definiti, sono una successione numerica.}
     Per dimostrare che \(I_{n}\to I\) useremo il Teorema dei carabinieri:
     \[
-    0\leq |I_{n} - I| \leq | \int_{a}^{b} f_{n}(x) - f(x) dx| \leq \int_{a}^{b} |f_{n}(x) - f(x)| dx \leq (\max_{[a,b]}|f_{n}(x) - f(x)|)(b-a)
+    0\leq |I_{n} - I| = | \int_{a}^{b} f_{n}(x) - f(x) dx| \leq \int_{a}^{b} |f_{n}(x) - f(x)| dx \leq (\max_{[a,b]}|f_{n}(x) - f(x)|)(b-a)
     \]
     \pencilnote{Il massimo esiste perchè la differenza è continua in un compatto}
     A questo punto, considerando che il max esiste, esso è il sup. Sfruttiamo l'unif conv che ci dice che se \(n \to +\infty \implies sup \to 0 \) dunque:
