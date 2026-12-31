@@ -514,3 +514,42 @@
 %================================
 % FINE TEMPLATE
 %================================
+
+
+%================================
+% EVITA TITOLI ORFANI A FINE PAGINA
+%================================
+\usepackage{needspace}
+
+\newif\ifavoidorphanheadings
+\avoidorphanheadingstrue   % <-- cambia in \avoidorphanheadingsfalse per disattivare tutto
+% <-- cambia in \avoidorphanheadingstrue per attivare tutto
+
+
+\ifavoidorphanheadings
+    \AddToHook{env/theorem/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/theorem*/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/prop/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/prop*/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/corollary/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/corollary*/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/lemma/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/lemma*/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/claim/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/claim*/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/definition/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/definition*/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/example/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/example*/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/esercizio/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/esercizio*/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/note/begin}{\needspace{4\baselineskip}}
+    \AddToHook{env/note*/begin}{\needspace{4\baselineskip}}
+    \AddToHook{env/solution/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/solution*/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/proof/begin}{\needspace{5\baselineskip}}
+    \AddToHook{env/oss/begin}{\needspace{3\baselineskip}}
+    \AddToHook{env/oss*/begin}{\needspace{3\baselineskip}}
+    \AddToHook{cmd/section/before}{\ifavoidorphanheadings\needspace{12\baselineskip}\fi}
+    \AddToHook{cmd/subsection/before}{\ifavoidorphanheadings\needspace{10\baselineskip}\fi}
+\fi
