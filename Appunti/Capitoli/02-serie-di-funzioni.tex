@@ -356,13 +356,14 @@ Ma per il c. di Hadamard $\implies \frac{1}{\rho} = \lim_{n \to +\infty} \sqrt[n
 
 \subsection{Serie degli integrali}
 
+Sia $\displaystyle\sum_{n=0}^{\infty} a_n x^n$ una serie di potenze con raggio di convergenza $\rho > 0$. Per $|x| < \rho$, integriamo su $[0, x]$:
 \[
-\sum_{n=0}^{\infty} a_n x^n \xrightarrow{\text{serie degli integrali}} \implies \text{integro tra } [0, x], \quad \vert x \vert < \rho, \ \rho > 0 \implies
+\sum_{n=0}^{+\infty} a_n \int_0^x t^n \, dt
+= \sum_{n=0}^{+\infty} a_n \frac{x^{n+1}}{n+1}
+= \sum_{n=1}^{+\infty} \frac{a_{n-1}}{n}\, x^n .
 \]
-\[
-\implies \sum_{n=0}^{+\infty} a_n \int_0^x t^n \, dt = \sum_{n=0}^{+\infty} a_n \frac{x^{n+1}}{n+1} = \sum_{n=1}^{+\infty} a_{n-1} \frac{x^n}{n} \implies
-\]
-è una serie di pot., la uso come "serie madre" $\implies \sum_{n=0}^{\infty} a_n x^n$ ha lo stesso raggio di conv. (noto come serie delle der.)
+Questa è ancora una serie di potenze. Derivandola si torna a $\sum_{n=0}^{\infty} a_n x^n$, cioè la \underline{serie delle der.} della "serie madre".
+Per la proprietà delle serie derivate, le due serie hanno \underline{lo stesso raggio di convergenza} $\rho$.
 
 \begin{theorem}[Teo der. per serie versione serie di pot.]
 Sia $\sum_{n=0}^{\infty} a_n x^n$ una serie di pot. e sia $S(x)$ la sua somma in $]-\rho, \rho[$.
@@ -426,33 +427,32 @@ e^{-1/x^2} \cdot \frac{2}{x^3} & \text{se } x \neq 0 \\
 Se scrivessi serie di Taylor in $x_0 = 0 \implies$ avrei $f(x) = 0 \to$ falso per $x \neq 0$.
 \end{example}
 
-\begin{theorem}[Teorema di analiticità della somma di una serie di pot.]
-Sia $x_0 \in \mathbb{R}$ e sia $\sum_{n=0}^{\infty} a_n (x - x_0)^n$ una serie di pot. con $\rho > 0$ e sia $f(x)$ la somma in $]x_0 - \rho, x_0 + \rho[$.
-
-Allora $f \in C^\infty(]x_0 - \rho, x_0 + \rho[)$ e la serie di partenza è la sua serie di Taylor centrata in $x_0$, ovvero
-\[
-a_n = \frac{f^{(n)}(x_0)}{n!}
-\]
+\begin{theorem}[Analiticità della somma di una serie di potenze]
+Sia $x_0 \in \mathbb{R}$ e sia $\sum_{n=0}^{+\infty} a_n (x - x_0)^n$ una serie di potenze con raggio di convergenza $\rho > 0$ e somma $f(x) = \sum_{n=0}^{+\infty} a_n (x - x_0)^n$ in $]x_0 - \rho, x_0 + \rho[$ (ovvero per $|x - x_0| < \rho$). Allora:
+\begin{enumerate}
+    \item $f \in C^\infty(]x_0 - \rho, x_0 + \rho[)$;
+    \item la serie di potenze coincide con la serie di Taylor di $f$ di punto iniziale $x_0$, ovvero $a_n = \frac{f^{(n)}(x_0)}{n!}$ $\forall n \in \mathbb{N}_0$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In $]x_0 - \rho, x_0 + \rho[$ si ha
+Valutando la somma in $x = x_0$, si annullano tutti i termini tranne quello per $n = 0$: $f(x_0) = a_0 \implies a_0 = \frac{f^{(0)}(x_0)}{0!}$ (con la convenzione $f^{(0)} = f$).
+
+Per il teorema di derivazione per le serie di potenze, in $]x_0 - \rho, x_0 + \rho[$ la somma $f(x)$ è derivabile e la serie derivata ha lo stesso raggio di convergenza $\rho$:
 \[
-f(x) = \sum_{n=0}^{+\infty} a_n (x - x_0)^n \implies f(x_0) = a_0
+f'(x) = \sum_{n=1}^{+\infty} n a_n (x - x_0)^{n-1}.
 \]
+Iterando il procedimento $k$ volte ($\forall k \ge 1$), si ottiene:
 \[
-f'(x) = \sum_{n=1}^{+\infty} a_n n (x - x_0)^{n-1} \implies f'(x_0) = a_1 \cdot 1 = a_1
+f^{(k)}(x) = \sum_{n=k}^{+\infty} \frac{n!}{(n-k)!}\, a_n (x - x_0)^{n-k}
 \]
-\[
-f''(x) = \sum_{n=2}^{+\infty} a_n n(n-1)(x - x_0)^{n-2} \implies f''(x_0) = 2 a_2 \implies \frac{f''(x_0)}{2} = a_2
-\]
-\pencilnote{Si dim. per induzione.}
+che è ancora una serie di potenze con raggio di convergenza $\rho$. Dunque $f$ è derivabile (e quindi continua) infinite volte su $]x_0 - \rho, x_0 + \rho[$, il che prova che $f \in C^\infty(]x_0 - \rho, x_0 + \rho[)$.
+
+Infine, valutando in $x = x_0$ per $k \ge 1$, sopravvive solo il termine $n = k$: $f^{(k)}(x_0) = k!\, a_k \implies a_k = \frac{f^{(k)}(x_0)}{k!}$. Unendo questo risultato al caso $k = 0$, si ottiene la tesi $\forall n \in \mathbb{N}_0$.
 \end{proof}
 
 \begin{definition}
-Sia $f : ]a, b[ \to \mathbb{R}$ e $f \in C^\infty(]a, b[)$.
-
-Sia $x_0 \in ]a, b[$, $f$ si dice \underline{analitica} in $x_0$ se
+Sia $f : ]a, b[ \to \mathbb{R}$ con $f \in C^\infty(]a, b[)$ e sia $x_0 \in ]a, b[$. $f$ si dice \underline{analitica} in $x_0$ se
 \[
 \exists I(x_0) \text{ intorno di } x_0 : \quad f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(x_0)}{n!} (x - x_0)^n \quad \text{in } I(x_0).
 \]
@@ -468,24 +468,12 @@ $\log(1+x) \xrightarrow{\text{der.}} \frac{1}{1+x} = \sum_{n=0}^{\infty} (-x)^n 
 \subsection{Criterio di analiticità}
 
 \begin{theorem}[Criterio di analiticità]
-Sia $f \in C^\infty(]a, b[)$. Se $\exists M, L > 0$ tali che
-\[
-\vert f^{(k)}(x) \vert \le M L^k \qquad \forall x \in ]a, b[, \ \forall k \in \mathbb{N}
-\]
-allora $f$ è analitica in $]a, b[$.
+Sia $f \in C^\infty(]a, b[)$. Se $\exists M, L > 0$ tali che $\vert f^{(k)}(x) \vert \le M L^k$ $\forall x \in ]a, b[, \ \forall k \in \mathbb{N}$, allora $f$ è analitica in $]a, b[$.
 \end{theorem}
 
 \begin{proof}
-Cons. il resto di Lagrange di $f$:
+Cons. $f(x) = \underbrace{P_n(f, x_0)}_{\text{pol. di Tay.}} + \underbrace{R_n(x)}_{\text{resto}}$, con resto di Lagrange $R_n(x) = \frac{f^{(n+1)}(x_1)}{(n+1)!} (x - x_0)^{n+1}$, dove $x_1$ è compreso tra $x_0$ e $x$ \pencilnote{($x_0, x \in ]a, b[ \implies x_1 \in ]a, b[$)}. Allora:
 \[
-R_n(x) = \frac{f^{(n+1)}(x_1)}{(n+1)!} (x - x_0)^{n+1}
+\vert R_n(x) \vert = \frac{\vert f^{(n+1)}(x_1) \vert \, \vert x - x_0 \vert^{n+1}}{(n+1)!} \stackrel{\text{Hp}}{\le} \frac{M L^{n+1} (b - a)^{n+1}}{(n+1)!} \to 0 \qquad \text{\pencilnote{(per le gerarchie).}}
 \]
-con $x_1$ compreso tra $x_0$ e $x$ \pencilnote{($x_0, x \in ]a, b[ \implies x_1 \in ]a, b[$)}.
-\[
-f(x) = \underbrace{P_n(f, x_0)}_{\text{pol. di Tay.}} + \underbrace{R_n(x)}_{\text{resto}}
-\]
-\[
-\vert R_n(x) \vert = \frac{\vert f^{(n+1)}(x_1) \vert \, \vert x - x_0 \vert^{n+1}}{(n+1)!} \stackrel{\text{Hp}}{\le} \frac{M L^{n+1} (b - a)^{n+1}}{(n+1)!} \to 0
-\]
-\pencilnote{(per le gerarchie)}.
 \end{proof}

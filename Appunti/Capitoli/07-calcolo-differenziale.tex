@@ -970,27 +970,20 @@ Sia $A \subseteq \mathbb{R}^3$, aperto, $A \neq \emptyset$, e siano $f : A \to \
 per Schwarz \pencilnote{(poiché $f, F \in C^2(A)$)}.
 \end{proof}
 
+\needspace{10\baselineskip} % regola il numero di righe se serve
 \subsection{Formula di Taylor}
-
 \begin{theorem}[Formula di Taylor con resto di Lagrange del II ordine]
-Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, $A \neq \emptyset$, $A$ aperto e sia $f \in C^2(A)$.
-
-Siano $P = (x, y) \in A$ e $(h, k) \in \mathbb{R}^2$ tali che il segmento di estremi $P$ e $P + (h, k)$ sia contenuto in $A$.
-
-Allora $\exists \theta \in [0, 1]$:
+Sia $f : A \subseteq \mathbb{R}^2 \to \mathbb{R}$, con $A \neq \emptyset$ aperto e $f \in C^2(A)$. Siano $P = (x, y) \in A$ e $(h, k) \in \mathbb{R}^2$ tali che il segmento di estremi $P$ e $P + (h, k)$ sia contenuto in $A$. Allora esiste $\theta \in ]0, 1[$ tale che:
 \[
 \begin{aligned}
-f(x + h, y + k) ={}& f(x, y) + f_x(x, y)\, h + f_y(x, y)\, k \\
-&+ \frac{1}{2} \left[
-f_{xx}(x + \theta h, y + \theta k)\, h^2 \right.\\
-&\qquad \left. + 2 f_{xy}(x + \theta h, y + \theta k)\, hk \right.\\
-&\qquad \left. + f_{yy}(x + \theta h, y + \theta k)\, k^2
-\right]
+&f(x+h,y+k) = \\
+&=f(x,y) + f_x(x,y)\,h + f_y(x,y)\,k
++ \tfrac{1}{2}\bigl[f_{xx}(x+\theta h,y+\theta k)\,h^2 + 2f_{xy}(x+\theta h,y+\theta k)\,hk + f_{yy}(x+\theta h,y+\theta k)\,k^2\bigr]
 \end{aligned}
 \]
-In not. vettoriale: $\underbrace{x}_{\text{vettore}} = (x, y)$, $v = (h, k)$
+In notazione vettoriale, posto $x = (x, y)$ e $v = (h, k)$:
 \[
-f(x + v) = f(x) + \langle \nabla f(x), v \rangle + \frac{1}{2} \langle D^2 f(x + \theta v)\, v, v \rangle
+f(x + v) = f(x) + \langle \nabla f(x), v \rangle + \tfrac{1}{2}\langle D^2 f(x + \theta v)\, v, v \rangle.
 \]
 \end{theorem}
 

@@ -69,65 +69,41 @@ n \in \mathbb{N} \longmapsto f_n(x).
 
 
 \begin{example}
-
-Consideriamo la successione di funzioni
-
-\[
-f_n(x) = \frac{x}{n},
-\qquad x \in \mathbb{R}.
-\]
-
-I primi elementi della successione sono:
-
-\begin{align*}
-f_1(x) &= x,\\
-f_2(x) &= \frac{x}{2},\\
-&\vdots\\
-f_n(x) &= \frac{x}{n}.
-\end{align*}
-
-Fissando un valore di $x$, otteniamo una successione numerica.
-Ad esempio:
-
-\[
-f_n(1) = \frac{1}{n},
-\qquad
-f_n(2) = \frac{2}{n}.
-\]
-
-In generale:
-
-\[
-f_n(x) = \frac{x}{n}.
-\]
-
-\begin{figure}[H]
+    \noindent
+    \begin{minipage}[c]{0.52\linewidth}
+    Consideriamo la successione di funzioni $f_n(x) = \frac{x}{n}$ con $x \in \mathbb{R}$, i cui primi termini sono
+    {\small\[
+    f_1(x) = x, \quad f_2(x) = \frac{x}{2}, \quad \dots, \quad f_n(x) = \frac{x}{n}.
+    \]}
+    Fissando un valore di $x$, otteniamo una successione numerica: ad esempio $f_n(1) = \frac{1}{n}$ e $f_n(2) = \frac{2}{n}$.
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.46\linewidth}
     \centering
-    \begin{tikzpicture}[scale=0.95]
+    \begin{tikzpicture}[scale=1.1, >=stealth, line cap=round, line join=round]
         % Assi cartesiani
-        \draw[->] (-2.7,0) -- (3.2,0) node[right] {$x$};
-        \draw[->] (0,-2.2) -- (0,2.4) node[above] {$y$};
+        \draw[->] (-2.3,0) -- (2.9,0) node[right] {\footnotesize $x$};
+        \draw[->] (0,-1.6) -- (0,1.7) node[above] {\footnotesize $y$};
 
-        % Elementi della successione f_n(x) = x/n
-        \draw (-2.0,-2.0) -- (2.0,2.0) node[right] {\footnotesize $f_1(x) = x$};
-        \draw (-2.4,-1.2) -- (2.4,1.2) node[right] {\footnotesize $f_2(x) = \frac{x}{2}$};
-        \draw (-2.4,-0.8) -- (2.4,0.8) node[right] {\footnotesize $f_3(x) = \frac{x}{3}$};
-        \draw (-2.4,-0.4) -- (2.4,0.4);
-        \node[right] at (2.45,0.45) {\footnotesize $\vdots$};
+        % Elementi della successione f_n(x) = x/n: tratti sempre piu' scuri al crescere di n
+        \draw[black!45, semithick] (-1.4,-1.4) -- (1.4,1.4)   node[right, black, font=\scriptsize] {$f_1$};
+        \draw[black!60, semithick] (-2.2,-1.1) -- (2.2,1.1)   node[right, black, font=\scriptsize] {$f_2$};
+        \draw[black!75, semithick] (-2.2,-0.733) -- (2.2,0.733) node[right, black, font=\scriptsize] {$f_3$};
+        \draw[black!90, semithick] (-2.2,-0.367) -- (2.2,0.367) node[right, black, font=\scriptsize] {$f_6$};
+
+        % Successione numerica per x = 1
+        \draw[dotted, gray] (1,0) -- (1,1);
+        \foreach \n in {1,2,3,6} \fill (1,{1/\n}) circle (1pt);
+        \node[below, font=\scriptsize] at (1,0) {$1$};
 
         % Limite puntuale f(x) = 0
-        \draw[very thick, blue!70!black] (-2.4,0) -- (2.4,0);
-        \node[below, blue!70!black] at (2.15,-0.05) {\footnotesize $f(x) = 0$};
+        \draw[very thick, blue!70!black] (-2.2,0) -- (2.2,0);
+        \node[below, blue!70!black, font=\scriptsize] at (2.0,0) {$f(x)=0$};
 
-        % Freccia di convergenza per n -> +infty
-        \draw[->, gray!80!black] (1.1,0.95) to[bend left=20] (1.1,0.04);
-        \node[below, gray!80!black] at (1.1,-0.03) {\tiny $n \to +\infty$};
+        % Verso di convergenza
+        \draw[->, gray!70!black, thick] (-1.2,1.3) -- (-1.2,0.25)
+            node[pos=0.5, right=1pt, font=\scriptsize] {$n \to +\infty$};
     \end{tikzpicture}
-    \caption{Grafico della successione di funzioni
-    $f_n(x)=\frac{x}{n}$.}
-    \label{fig:succ_funz_1}
-\end{figure}
-
+    \end{minipage}
 \end{example}
 
 
@@ -204,109 +180,98 @@ oppure: \(f_{n}(x) \conv{P} f(x)\) in I
 \end{example}
 
 \begin{example}
-    \[
-    f_{n}(x) = x^n, \; x \in [0,1]
-    \]
-    \[
-    f_{n}(x) \conv{P} f(x) = \begin{cases}
-        0, & x \in [0,1[,\\
-        1, & x=1
-    \end{cases}
-    \]
-    \begin{figure}[H]
+    \noindent
+    \begin{minipage}[c]{0.40\linewidth}
+    {\small\[
+    \begin{gathered}
+        f_{n}(x) = x^n \;\; (x \in [0,1]) \\[3pt]
+        \Downarrow \\[2pt]
+        f_{n}(x) \conv{P} f(x) = \begin{cases}
+            0, & x \in [0,1[,\\
+            1, & x=1
+        \end{cases}
+    \end{gathered}
+    \]}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.58\linewidth}
     \centering
-    \begin{tikzpicture}[x=4.2cm, y=3.2cm]
-        % Assi cartesiani e griglia del quadrato unitario
-        \draw[->] (-0.12,0) -- (1.18,0) node[right] {$x$};
-        \draw[->] (0,-0.12) -- (0,1.18) node[above] {$y$};
-        \node[below left] at (0,0) {\footnotesize $0$};
-        \draw[dotted] (1,0) node[below] {\footnotesize $1$} -- (1,1) -- (0,1) node[left] {\footnotesize $1$};
+    \begin{tikzpicture}[x=3.5cm, y=2.7cm, >=stealth, line cap=round, line join=round]
+        % Assi e quadrato unitario
+        \draw[->] (-0.10,0) -- (1.16,0) node[right] {\footnotesize $x$};
+        \draw[->] (0,-0.10) -- (0,1.16) node[above] {\footnotesize $y$};
+        \draw[dotted, gray] (1,0) -- (1,1) -- (0,1);
+        \node[below left=-1pt, font=\scriptsize] at (0,0) {$0$};
+        \node[below=1pt, font=\scriptsize] at (1,0) {$1$};
+        \node[left=1pt, font=\scriptsize] at (0,1) {$1$};
 
-        % Elementi della successione f_n(x) = x^n su [0, 1]
-        \draw (0,0) -- (1,1);
-        \node[above left=-1pt] at (0.42,0.42) {\footnotesize $f_1(x) = x$};
+        % Successione f_n(x) = x^n: tratti sempre piu' scuri al crescere di n
+        \foreach \n/\c in {1/45,2/58,3/68,6/80,15/92}
+            \draw[black!\c, semithick] plot[domain=0:1, samples=90] (\x,{\x^\n});
 
-        \draw plot[domain=0:1, samples=60] (\x, {\x^2});
-        \node[above=-1pt, rotate=38] at (0.55,0.3025) {\footnotesize $f_2(x) = x^2$};
+        % Etichette sulle curve (interrompono il tratto)
+        \foreach \n/\px in {1/0.20,2/0.548,3/0.749,6/0.903,15/0.923}
+            \node[fill=white, inner sep=0.8pt, font=\scriptsize] at (\px,{\px^\n}) {$f_{\n}$};
 
-        \draw plot[domain=0:1, samples=60] (\x, {\x^3});
-        \node[above=-1.5pt, rotate=46] at (0.69,0.328) {\footnotesize $f_3(x) = x^3$};
-
-        \draw plot[domain=0:1, samples=70] (\x, {\x^6});
-        \node[above=-1.5pt, rotate=58] at (0.82,0.304) {\footnotesize $f_6(x) = x^6$};
-
-        \draw plot[domain=0:1, samples=80] (\x, {\x^15});
-
-        % Limite puntuale f(x) = 0 su [0, 1) e f(1) = 1
+        % Limite puntuale: f = 0 su [0,1[ e f(1) = 1
         \draw[very thick, blue!70!black] (0,0) -- (1,0);
-        \fill[white] (1,0) circle (1.8pt);
-        \draw[thick, blue!70!black] (1,0) circle (1.8pt);
-        \fill[blue!70!black] (1,1) circle (2pt) node[above right, blue!70!black] {\footnotesize $f(1) = 1$};
-        \node[below, blue!70!black] at (0.42,-0.02) {\footnotesize $f(x)$};
+        \filldraw[fill=white, draw=blue!70!black, thick] (1,0) circle (1.6pt);
+        \fill[blue!70!black] (1,1) circle (1.8pt);
+        \node[anchor=south west, blue!70!black, font=\scriptsize] at (1.02,1.01) {$f(1)=1$};
+        \node[below=5pt, blue!70!black, font=\scriptsize] at (0.42,0) {$f(x)=0$};
 
-        % Freccia di convergenza per n -> +infty
-        \draw[->, gray!80!black] (0.85,0.23) to[bend left=15] (0.95,0.04);
-        \node[below, gray!80!black] at (0.76,-0.02) {\tiny $n \to +\infty$};
+        % Verso di convergenza
+        \draw[->, gray!70!black, thick] (0.08,0.80) -- (0.32,0.60)
+            node[pos=0.5, above right=-1pt, font=\scriptsize] {$n \to +\infty$};
     \end{tikzpicture}
-    \caption{Grafico della successione di funzioni
-    $f_n(x)=x^n$.}
-    \label{fig:succ_funz_2}
-\end{figure}
-
+    \end{minipage}
 \end{example}
 
-
-    \begin{example}
-        \[
-        f_{n}(x) = x^\frac{1}{n}, \; x \in [0,1]
-        \]
-        \[
-        f_{n}(x)\conv{P}f(x) = \begin{cases}
-            1, & x \in ]0,1]\\
-            0, & x =0
+\begin{example}
+    \noindent
+    \begin{minipage}[c]{0.40\linewidth}
+    {\small\[
+    \begin{gathered}
+        f_{n}(x) = x^{\frac{1}{n}} \;\; (x \in [0,1]) \\[3pt]
+        \Downarrow \\[2pt]
+        f_{n}(x) \conv{P} f(x) = \begin{cases}
+            1, & x \in ]0,1],\\
+            0, & x=0
         \end{cases}
-        \]
-    \begin{figure}[H]
+    \end{gathered}
+    \]}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.58\linewidth}
     \centering
-    \begin{tikzpicture}[x=4.2cm, y=3.2cm]
-        % Assi cartesiani e griglia del quadrato unitario
-        \draw[->] (-0.12,0) -- (1.18,0) node[right] {$x$};
-        \draw[->] (0,-0.12) -- (0,1.18) node[above] {$y$};
-        \node[below left] at (0,0) {\footnotesize $0$};
-        \draw[dotted] (1,0) node[below] {\footnotesize $1$} -- (1,1) -- (0,1) node[left] {\footnotesize $1$};
+    \begin{tikzpicture}[x=3.5cm, y=2.7cm, >=stealth, line cap=round, line join=round]
+        % Assi e quadrato unitario
+        \draw[->] (-0.10,0) -- (1.16,0) node[right] {\footnotesize $x$};
+        \draw[->] (0,-0.10) -- (0,1.16) node[above] {\footnotesize $y$};
+        \draw[dotted, gray] (1,0) -- (1,1) -- (0,1);
+        \node[below left=-1pt, font=\scriptsize] at (0,0) {$0$};
+        \node[below=1pt, font=\scriptsize] at (1,0) {$1$};
+        \node[left=1pt, font=\scriptsize] at (0,1) {$1$};
 
-        % Elementi della successione f_n(x) = x^(1/n) su [0, 1] (parametrizzati x = t^n)
-        \draw (0,0) -- (1,1);
-        \node[below right=-1pt] at (0.52,0.52) {\footnotesize $f_1(x) = x$};
+        % Successione f_n(x) = x^(1/n) (curve parametrizzate con x = t^n, y = t)
+        \foreach \n/\c in {1/45,2/58,3/68,6/80,15/92}
+            \draw[black!\c, semithick] plot[domain=0:1, samples=90] ({\x^\n},\x);
 
-        \draw plot[domain=0:1, samples=60] ({\x^2}, {\x});
-        \node[below right=-2pt, rotate=26] at (0.58,0.7616) {\footnotesize $f_2(x) = x^{\frac{1}{2}}$};
+        % Etichette sulle curve (interrompono il tratto)
+        \foreach \n/\t in {1/0.20,2/0.548,3/0.749,6/0.903,15/0.923}
+            \node[fill=white, inner sep=0.8pt, font=\scriptsize] at ({\t^\n},\t) {$f_{\n}$};
 
-        \draw plot[domain=0:1, samples=65] ({\x^3}, {\x});
-        \node[above left=-2pt, rotate=38] at (0.262,0.64) {\footnotesize $f_3(x) = x^{\frac{1}{3}}$};
-
-        \draw plot[domain=0:1, samples=75] ({\x^6}, {\x});
-        \node[above left=-2pt, rotate=25] at (0.193,0.76) {\footnotesize $f_6(x) = x^{\frac{1}{6}}$};
-
-        \draw plot[domain=0:1, samples=85] ({\x^15}, {\x});
-
-        % Limite puntuale f(0) = 0 e f(x) = 1 su (0, 1]
+        % Limite puntuale: f = 1 su ]0,1] e f(0) = 0
         \draw[very thick, blue!70!black] (0,1) -- (1,1);
-        \fill[white] (0,1) circle (1.8pt);
-        \draw[thick, blue!70!black] (0,1) circle (1.8pt);
-        \fill[blue!70!black] (0,0) circle (2pt) node[below right, blue!70!black] {\footnotesize $f(0) = 0$};
-        \node[above, blue!70!black] at (0.62,1.02) {\footnotesize $f(x) = 1$};
+        \filldraw[fill=white, draw=blue!70!black, thick] (0,1) circle (1.6pt);
+        \fill[blue!70!black] (0,0) circle (1.8pt);
+        \node[anchor=north west, blue!70!black, font=\scriptsize] at (0.03,-0.04) {$f(0)=0$};
+        \node[above=4pt, blue!70!black, font=\scriptsize] at (0.62,1) {$f(x)=1$};
 
-        % Freccia di convergenza per n -> +infty
-        \draw[->, gray!80!black] (0.14,0.77) to[bend left=15] (0.05,0.96);
-        \node[above, gray!80!black] at (0.24,1.02) {\tiny $n \to +\infty$};
+        % Verso di convergenza
+        \draw[->, gray!70!black, thick] (0.92,0.28) -- (0.70,0.48)
+            node[pos=0.5, below left=-1pt, font=\scriptsize] {$n \to +\infty$};
     \end{tikzpicture}
-    \caption{Grafico della successione di funzioni
-    $f_n(x)=x^\frac{1}{n}$.}
-    \label{fig:succ_funz_3}
-\end{figure}
-        
-    \end{example}
+    \end{minipage}
+\end{example}
 
 \subsection{Convergenza uniforme}
 
